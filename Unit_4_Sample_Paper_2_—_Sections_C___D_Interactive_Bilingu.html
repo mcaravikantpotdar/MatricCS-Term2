@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Class 10 Computer Science (HPBOSE) — Unit 4 Sample Paper 2: Sections C &amp; D Interactive Explainer</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --error-container: #fceae7;
+
+      /* Semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --warning: #944b00;
+      --warning-container: #fff3d6;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Excel preview palette tokens */
+      --excel-grid-line: #d4d7d9;
+      --excel-header-bg: #e8e7e5;
+      --excel-header-active: #d2e2f1;
+      --excel-table-stripe: #eef4fa;
+      --excel-fill-yellow: #fff3bf;
+      --excel-fill-green: #e6f4ec;
+      --excel-fill-blue: #d2e2f1;
+      --excel-fill-grey: #e8e7e5;
+      --excel-font-blue: #1a569e;
+      --excel-font-green: #00703c;
+
+      /* Fonts (Public Sans + Devanagari fallback + IBM Plex Mono for Excel formulas) */
+      --font-headline: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape (Handbook: strictly square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    /* Page layout: flush-left readable backbone */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index header (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: var(--space-md) 0 var(--space-sm) 0;
+      max-width: 28ch;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    .lead {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 64ch;
+      margin-bottom: var(--space-md);
+    }
+    .hint {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .hindi-text {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Links */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Inset callouts (Handbook Treatment 2) */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
+    }
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+      background: var(--warning-container);
+    }
+
+    /* Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--tertiary);
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--active-option {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+      font-weight: 700;
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Form Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .field-input,
+    .field-select {
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 1rem;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Key figures row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .figure-card {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .figure-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Quick jump index */
+    .toc-box {
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+      margin: var(--space-md) 0;
+    }
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+    }
+    .toc-list li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Bilingual Side-by-Side Container */
+    .bilingual-wrapper {
+      container-type: inline-size;
+      margin: var(--space-md) 0;
+    }
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+    @container (min-width: 620px) {
+      .bilingual-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-xl);
+      }
+      .bilingual-col--hi {
+        border-left: 1px solid var(--outline-variant);
+        padding-left: var(--space-lg);
+      }
+    }
+    .lang-kicker {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Language Mode Overrides */
+    body.mode-en .bilingual-col--hi,
+    body.mode-en .hi-inline {
+      display: none;
+    }
+    body.mode-en .bilingual-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    body.mode-hi .bilingual-col--en,
+    body.mode-hi .en-inline {
+      display: none;
+    }
+    body.mode-hi .bilingual-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    body.mode-hi .bilingual-col--hi {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Question Section Backbone */
+    .section-divider {
+      border-top: 4px solid var(--primary);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .question-block {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Lab Container */
+    .lab-box {
+      border: 2px solid var(--on-surface);
+      background: var(--background);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+      container-type: inline-size;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (min-width: 720px) {
+      .lab-split {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    /* Code / Formula display */
+    .formula-code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.95em;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-sm);
+    }
+    .formula-fx {
+      font-weight: 700;
+      color: var(--tertiary);
+      border-right: 1px solid var(--outline-variant);
+      padding-right: var(--space-sm);
+    }
+
+    /* Simulated MS Excel Worksheet Table */
+    .excel-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .excel-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+    }
+    .excel-grid th,
+    .excel-grid td {
+      border: 1px solid var(--excel-grid-line);
+      padding: var(--space-xs) var(--space-sm);
+      min-width: 76px;
+      height: 38px;
+    }
+    .excel-grid thead th {
+      background: var(--excel-header-bg);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .excel-row-num {
+      background: var(--excel-header-bg);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: center;
+      width: 40px;
+      min-width: 40px !important;
+    }
+    .excel-cell-selected {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      background: var(--excel-header-active);
+      font-weight: 700;
+    }
+    .excel-cell-locked {
+      background: var(--warning-container);
+      outline: 2px dashed var(--warning);
+      outline-offset: -2px;
+    }
+    .excel-cell-error {
+      background: var(--error-container);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .excel-cell-shifted {
+      background: var(--positive-container);
+      font-weight: 700;
+    }
+    .excel-cell-clickable {
+      cursor: pointer;
+    }
+    .excel-cell-clickable:hover {
+      background: var(--surface-container-low);
+    }
+    .excel-mini-input {
+      width: 100%;
+      min-width: 60px;
+      border: 1px solid var(--outline-variant);
+      padding: 4px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      background: var(--background);
+    }
+
+    /* Excel Table styled mode (Ctrl+T) */
+    .excel-table-styled thead tr.tbl-header-row th,
+    .excel-table-styled tbody tr.tbl-header-row td {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .excel-table-styled tbody tr.tbl-stripe td {
+      background: var(--excel-table-stripe);
+    }
+    .filter-arrow {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.75rem;
+      background: var(--background);
+      color: var(--on-surface);
+      padding: 0 4px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Handbook Ruled Tables (for Model Answers & Comparisons) */
+    .ruled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-md) 0;
+    }
+    .ruled-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .ruled-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .ruled-table .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Trend Bars Comparison (Q12) */
+    .trend-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: var(--space-sm);
+    }
+    .trend-bar-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 70px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+    .trend-bar-track {
+      height: 14px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .trend-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .trend-bar-fill--linear {
+      background: var(--data-2);
+    }
+
+    /* Formatting Playground classes (zero inline hex!) */
+    .fmt-cell-preview {
+      height: 68px;
+      padding: 6px 10px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .fmt-font-calibri { font-family: 'Public Sans', sans-serif; }
+    .fmt-font-arial { font-family: Arial, Helvetica, sans-serif; }
+    .fmt-font-times { font-family: Georgia, 'Times New Roman', serif; }
+    .fmt-size-10 { font-size: 0.8125rem; }
+    .fmt-size-11 { font-size: 0.9375rem; }
+    .fmt-size-12 { font-size: 1.0625rem; }
+    .fmt-size-14 { font-size: 1.25rem; }
+    .fmt-size-16 { font-size: 1.4375rem; }
+    .fmt-color-black { color: var(--on-surface); }
+    .fmt-color-blue { color: var(--excel-font-blue); }
+    .fmt-color-red { color: var(--error); }
+    .fmt-color-green { color: var(--excel-font-green); }
+    .fmt-fill-none { background: var(--background); }
+    .fmt-fill-blue { background: var(--excel-fill-blue); }
+    .fmt-fill-yellow { background: var(--excel-fill-yellow); }
+    .fmt-fill-green { background: var(--excel-fill-green); }
+    .fmt-fill-grey { background: var(--excel-fill-grey); }
+    .fmt-border-none td { border: 1px solid var(--excel-grid-line); }
+    .fmt-border-all td.fmt-target { border: 2px solid var(--on-surface); }
+    .fmt-border-outside table { border: 2px solid var(--on-surface); }
+    .fmt-border-thick td.fmt-target { border: 3px solid var(--on-surface); }
+    .fmt-h-left { text-align: left; }
+    .fmt-h-center { text-align: center; }
+    .fmt-h-right { text-align: right; }
+    .fmt-v-top { vertical-align: top; }
+    .fmt-v-middle { vertical-align: middle; }
+    .fmt-v-bottom { vertical-align: bottom; }
+
+    /* Calendar Grid for NETWORKDAYS (Q15 / Q18 OR) */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: var(--space-sm);
+    }
+    .cal-day-hdr {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 2px;
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .cal-day {
+      border: 1px solid var(--outline-variant);
+      padding: 6px 4px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+    }
+    .cal-day--out {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      opacity: 0.55;
+    }
+    .cal-day--work {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+      font-weight: 700;
+    }
+    .cal-day--weekend {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+    .cal-day--holiday {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+      font-weight: 700;
+    }
+    .cal-sub {
+      font-size: 0.6875rem;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+    }
+
+    /* Collapsible OR & Model Answer blocks */
+    details.model-answer {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    details.model-answer summary {
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.model-answer summary:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+    details.model-answer[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Mastery bar */
+    .mastery-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Token highlight helpers for formulas */
+    .tok-lock {
+      background: var(--warning-container);
+      color: var(--warning);
+      font-weight: 700;
+      padding: 0 2px;
+    }
+    .tok-rel {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .lab-box {
+        padding: var(--space-md);
+      }
+      .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid" id="top">
+
+    <!-- TOP INDEX HEADER -->
+    <header>
+      <div class="index-header">
+        <span>HPBOSE Class 10 Computer Science • Unit 4 (MS Excel 2010)</span>
+        <span>Sample Paper 2 — Sections C &amp; D Self-Study Guide</span>
+      </div>
+
+      <h1>Digital Data Tabulation: Sections C &amp; D Visual Explainer</h1>
+      <p class="lead">
+        <span class="en-inline">Master every 3-mark Short Answer (Section C) and 5-mark Case Study (Section D) from Sample Paper 2—including all internal OR choices—through side-by-side simple English &amp; Hindi explanations and interactive Excel laboratories.</span>
+      </p>
+      <p class="lead hindi-text hi-inline" lang="hi">
+        अभ्यास-पत्र 2 के खंड C (लघु उत्तरीय, 3 अंक) और खंड D (केस स्टडी, 5 अंक)—सभी आंतरिक अथवा (OR) विकल्पों सहित—को सरल हिंदी व अंग्रेज़ी में साथ-साथ पढ़कर और लाइव MS Excel प्रयोगशालाओं में बदलकर पूरी तरह समझें।
+      </p>
+
+      <!-- Language Display Switch -->
+      <div class="btn-row" role="group" aria-label="Language display mode">
+        <span class="field-label">View / भाषा मोड:</span>
+        <button type="button" class="button button--active-option" id="btn-lang-both" onclick="setLanguageMode('both')">EN + HI Side-by-Side (दोनों)</button>
+        <button type="button" class="button button--secondary" id="btn-lang-en" onclick="setLanguageMode('en')">English Only</button>
+        <button type="button" class="button button--secondary" id="btn-lang-hi" onclick="setLanguageMode('hi')">केवल हिंदी (Hindi Only)</button>
+      </div>
+
+      <!-- Key Exam Figures -->
+      <div class="figures-grid">
+        <div class="figure-card">
+          <div class="figure-label">Section C / खंड C (Q11–Q16)</div>
+          <div class="figure-value">6 × 3 = 18 Marks</div>
+          <div class="hint">Short Answer, Step-by-Step Procedures &amp; Assertion–Reason (+ OR choices)</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Section D / खंड D (Q17–Q18)</div>
+          <div class="figure-value">2 × 5 = 10 Marks</div>
+          <div class="hint">Source &amp; Case-Study Applications combining multiple Excel tools (+ OR)</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Self-Study Progress / प्रगति</div>
+          <div class="figure-value" id="mastery-counter">0 / 8 Mastered</div>
+          <div class="hint" id="mastery-hint">Tick each question below once you test its simulator.</div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Index -->
+      <nav class="toc-box" aria-label="Questions index">
+        <div class="field-label">Jump to any question / सीधे प्रश्न पर जाएँ:</div>
+        <ul class="toc-list">
+          <li><span class="step-badge">Q11</span> <a href="#q11">Cell Referencing (Relative, Absolute, Mixed) — 3M</a></li>
+          <li><span class="step-badge">Q12</span> <a href="#q12">Fill Handle, Growth &amp; Linear Trends — 3M</a></li>
+          <li><span class="step-badge">Q13</span> <a href="#q13">Delete Cells vs. Delete Key &amp; Insert Cells — 3M</a></li>
+          <li><span class="step-badge">Q14</span> <a href="#q14">Cell Fill Color, Borders &amp; Alignment — 3M</a></li>
+          <li><span class="step-badge">Q15</span> <a href="#q15">TODAY, NOW, DATE, TIME &amp; NETWORKDAYS — 3M</a></li>
+          <li><span class="step-badge">Q16</span> <a href="#q16">Assertion–Reason &amp; Excel Tables (Ctrl + T) — 3M</a></li>
+          <li><span class="step-badge">Q17</span> <a href="#q17">Case Study 1: Growth, Date Stamp &amp; Align — 5M</a></li>
+          <li><span class="step-badge">Q18</span> <a href="#q18">Case Study 2: Sales Bonus ($B$1) &amp; Workdays — 5M</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- SECTION C BANNER                                                    -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="sec-c-heading" class="section-divider">
+      <span class="status-tag">Section C • 6 Questions × 3 Marks = 18 Marks</span>
+      <h2 id="sec-c-heading">Section C: Short Answer Questions &amp; Interactive Labs</h2>
+      <p>
+        <span class="en-inline">Each 3-mark question asks you to explain an Excel mechanism clearly, give syntax or Ribbon steps, and handle a "what happens if…" scenario. Experiment with every live grid below before checking the model answer.</span>
+        <span class="hi-inline hindi-text" lang="hi">खंड C के प्रत्येक 3-अंक वाले प्रश्न में आपको Excel की कार्यप्रणाली, सही सिंटैक्स या रिबन के चरण लिखने होते हैं। मॉडल उत्तर देखने से पहले नीचे दी गई लाइव प्रयोगशाला में मान बदलकर ज़रूर देखें।</span>
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Q11: CELL REFERENCING                                               -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q11">
+      <div class="question-header">
+        <span class="step-badge">Q11</span>
+        <span class="status-tag">3 Marks • Book p. 139–141</span>
+        <span class="status-tag status-tag--positive" id="badge-q11" hidden>Mastered</span>
+      </div>
+      <h2>Cell Referencing: Relative, Absolute &amp; Mixed (<span class="formula-code">$</span>)</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Main &amp; OR Questions</span>
+            <p><strong>Main (3M):</strong> Define <strong>Relative</strong>, <strong>Absolute</strong>, and <strong>Mixed</strong> cell references in MS Excel with one formula example each. <em>(1 + 1 + 1 = 3 Marks)</em></p>
+            <p><strong>— OR — (3M):</strong> Cell <span class="formula-code">C1</span> contains the mixed reference formula <span class="formula-code">=A1+B$1</span>. What does the formula become when copied down to <span class="formula-code">C2</span>, and when copied right to <span class="formula-code">D1</span>? Explain the role of the <span class="formula-code">$</span> sign.</p>
+            <div class="inset">
+              <strong>Simple Analogy:</strong> Think of <span class="formula-code">$</span> as a <strong>padlock</strong>. Put <span class="formula-code">$</span> before a column letter (<span class="formula-code">$A</span>) to lock the column. Put <span class="formula-code">$</span> before a row number (<span class="formula-code">$1</span>) to lock the row. No <span class="formula-code">$</span> means the address moves freely when copied!
+            </div>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा (OR) प्रश्न</span>
+            <p><strong>मुख्य प्रश्न (3 अंक):</strong> MS Excel में <strong>रिलेटिव (Relative)</strong>, <strong>एब्सोल्यूट (Absolute)</strong> और <strong>मिक्स्ड (Mixed)</strong> सेल रेफरेंस को एक-एक उदाहरण सहित परिभाषित कीजिए। <em>(1 + 1 + 1 = 3 अंक)</em></p>
+            <p><strong>— अथवा (OR) — (3 अंक):</strong> यदि सेल <span class="formula-code">C1</span> में मिक्स्ड रेफरेंस फ़ॉर्मूला <span class="formula-code">=A1+B$1</span> है, तो इसे नीचे <span class="formula-code">C2</span> में और दाएँ <span class="formula-code">D1</span> में कॉपी करने पर यह क्या बन जाएगा? <span class="formula-code">$</span> चिह्न की भूमिका समझाइए।</p>
+            <div class="inset">
+              <strong>आसान समझ:</strong> <span class="formula-code">$</span> को एक <strong>ताले (Padlock)</strong> की तरह समझें। कॉलम अक्षर से पहले <span class="formula-code">$</span> (<span class="formula-code">$A</span>) लगाने से कॉलम लॉक हो जाता है, और पंक्ति संख्या से पहले <span class="formula-code">$</span> (<span class="formula-code">$1</span>) लगाने से पंक्ति लॉक हो जाती है। बिना <span class="formula-code">$</span> वाला हिस्सा कॉपी करने पर बदल जाता है।
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: LIVE REFERENCE EVALUATOR -->
+      <div class="lab-box" aria-labelledby="lab1-title">
+        <div class="lab-header">
+          <h3 id="lab1-title">Try-Changing-It Lab 1: Live Cell Reference &amp; Copy Simulator</h3>
+          <span class="hint">Permute locks (<span class="formula-code">$</span>) and click where you want to copy <span class="formula-code">C1</span>!</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Reference presets">
+          <span class="field-label">Presets:</span>
+          <button type="button" class="button button--secondary" onclick="applyRefPreset('rel')">Relative (=A1+B1)</button>
+          <button type="button" class="button button--secondary" onclick="applyRefPreset('abs')">Absolute (=$A$1+B1)</button>
+          <button type="button" class="button button--secondary" onclick="applyRefPreset('mixRow')">Paper OR (=A1+B$1)</button>
+          <button type="button" class="button button--secondary" onclick="applyRefPreset('mixCol')">Col Lock (=$A1+B1)</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="ref-mode-1">1st Term Lock (A1) / पहला पद:</label>
+            <select class="field-select" id="ref-mode-1" onchange="updateRefLab()">
+              <option value="rel">A1 (Relative — Both move)</option>
+              <option value="abs">$A$1 (Absolute — Both locked)</option>
+              <option value="col">$A1 (Mixed — Column A locked)</option>
+              <option value="row">A$1 (Mixed — Row 1 locked)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ref-mode-2">2nd Term Lock (B1) / दूसरा पद:</label>
+            <select class="field-select" id="ref-mode-2" onchange="updateRefLab()">
+              <option value="rel">B1 (Relative — Both move)</option>
+              <option value="abs">$B$1 (Absolute — Both locked)</option>
+              <option value="col">$B1 (Mixed — Column B locked)</option>
+              <option value="row" selected>B$1 (Mixed — Row 1 locked)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ref-target">Copy Formula from C1 to / कॉपी करें:</label>
+            <select class="field-select" id="ref-target" onchange="updateRefLab()">
+              <option value="C1">Stay in C1 (Origin)</option>
+              <option value="C2" selected>C2 (1 row down / 1 पंक्ति नीचे)</option>
+              <option value="C3">C3 (2 rows down / 2 पंक्ति नीचे)</option>
+              <option value="D1">D1 (1 column right / 1 कॉलम दाएँ)</option>
+              <option value="D2">D2 (1 down &amp; 1 right / नीचे व दाएँ)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div>
+            <div class="formula-bar">
+              <span class="formula-fx">fx (<span id="ref-active-cell">C2</span>)</span>
+              <span id="ref-formula-display">=A2+B$1</span>
+            </div>
+            <div class="excel-scroll">
+              <table class="excel-grid" aria-label="Interactive cell reference worksheet">
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">A</th>
+                    <th scope="col">B</th>
+                    <th scope="col">C (Formula)</th>
+                    <th scope="col">D (Copied Right)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" class="excel-row-num">1</th>
+                    <td><input type="number" class="excel-mini-input" id="ref-val-A1" value="10" aria-label="Cell A1 value" oninput="updateRefLab()"></td>
+                    <td><input type="number" class="excel-mini-input" id="ref-val-B1" value="5" aria-label="Cell B1 value" oninput="updateRefLab()"></td>
+                    <td id="ref-grid-C1" class="excel-cell-clickable" onclick="selectRefTarget('C1')">15</td>
+                    <td id="ref-grid-D1" class="excel-cell-clickable" onclick="selectRefTarget('D1')">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="excel-row-num">2</th>
+                    <td><input type="number" class="excel-mini-input" id="ref-val-A2" value="20" aria-label="Cell A2 value" oninput="updateRefLab()"></td>
+                    <td><input type="number" class="excel-mini-input" id="ref-val-B2" value="8" aria-label="Cell B2 value" oninput="updateRefLab()"></td>
+                    <td id="ref-grid-C2" class="excel-cell-clickable excel-cell-selected" onclick="selectRefTarget('C2')">—</td>
+                    <td id="ref-grid-D2" class="excel-cell-clickable" onclick="selectRefTarget('D2')">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="excel-row-num">3</th>
+                    <td><input type="number" class="excel-mini-input" id="ref-val-A3" value="30" aria-label="Cell A3 value" oninput="updateRefLab()"></td>
+                    <td><input type="number" class="excel-mini-input" id="ref-val-B3" value="12" aria-label="Cell B3 value" oninput="updateRefLab()"></td>
+                    <td id="ref-grid-C3" class="excel-cell-clickable" onclick="selectRefTarget('C3')">—</td>
+                    <td id="ref-grid-D3">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hint">Tip: You can edit the numbers in Columns A &amp; B or click cells C1, C2, C3, D1, D2 directly!</p>
+          </div>
+
+          <div class="inset" id="ref-explanation-box">
+            <strong>What changed &amp; Why / क्या बदला और क्यों:</strong>
+            <p id="ref-explain-en">Copying from C1 to C2 moves +1 row down and 0 columns right. The locked part <code>B$1</code> stays at row 1, while <code>A1</code> shifts to <code>A2</code>.</p>
+            <p id="ref-explain-hi" class="hindi-text" lang="hi">C1 से C2 में कॉपी करने पर 1 पंक्ति नीचे बढ़े। लॉक किया गया भाग <code>B$1</code> पंक्ति 1 पर स्थिर रहा, जबकि <code>A1</code> बदलकर <code>A2</code> हो गया।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODEL ANSWER Q11 -->
+      <details class="model-answer">
+        <summary>View 3-Mark Exam Model Answer (Main + OR) / परीक्षा के लिए मॉडल उत्तर देखें</summary>
+        <table class="ruled-table">
+          <thead>
+            <tr>
+              <th scope="col">Reference Type</th>
+              <th scope="col">English Definition &amp; Example (1 Mark each)</th>
+              <th scope="col" class="hindi-text" lang="hi">सरल हिंदी व्याख्या व उदाहरण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Relative Reference</strong><br>(Default Mode)</td>
+              <td>Cell addresses automatically change when copied to another cell. Example: <span class="formula-code">=A2+B2</span> copied one row down becomes <span class="formula-code">=A3+B3</span>.</td>
+              <td class="hindi-text" lang="hi">यह Excel का डिफ़ॉल्ट मोड है। फ़ॉर्मूला कॉपी करने पर सेल पते अपने-आप बदल जाते हैं। उदाहरण: <span class="formula-code">=A2+B2</span> नीचे कॉपी करने पर <span class="formula-code">=A3+B3</span> बनता है।</td>
+            </tr>
+            <tr>
+              <td><strong>2. Absolute Reference</strong><br>(Both Locked)</td>
+              <td>Uses <span class="formula-code">$</span> before both column and row to keep the address 100% fixed. Example: <span class="formula-code">=$A$1+B1</span> copied down keeps <span class="formula-code">$A$1</span> unchanged (<span class="formula-code">=$A$1+B2</span>).</td>
+              <td class="hindi-text" lang="hi">कॉलम और पंक्ति दोनों के आगे <span class="formula-code">$</span> लगाकर पता पूरी तरह स्थिर रखते हैं। उदाहरण: <span class="formula-code">=$A$1+B1</span> नीचे कॉपी करने पर <span class="formula-code">=$A$1+B2</span> बनता है।</td>
+            </tr>
+            <tr>
+              <td><strong>3. Mixed Reference</strong><br>(One Locked)</td>
+              <td>Locks either only the column (<span class="formula-code">$A1</span>) or only the row (<span class="formula-code">B$1</span>). Example (OR): <span class="formula-code">=A1+B$1</span> copied from C1 to C2 becomes <span class="formula-code">=A2+B$1</span>; copied to D1 becomes <span class="formula-code">=B1+C$1</span>.</td>
+              <td class="hindi-text" lang="hi">इसमें केवल कॉलम (<span class="formula-code">$A1</span>) या केवल पंक्ति (<span class="formula-code">B$1</span>) लॉक होती है। उदाहरण (OR): C1 से C2 में <span class="formula-code">=A1+B$1</span> बदलकर <span class="formula-code">=A2+B$1</span> और D1 में <span class="formula-code">=B1+C$1</span> बन जाता है।</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q11" onchange="toggleMastered('q11')">
+          <span>Mark Q11 Mastered / मैंने Q11 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- Q12: AUTO FILL & GROWTH TREND                                       -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q12">
+      <div class="question-header">
+        <span class="step-badge">Q12</span>
+        <span class="status-tag">3 Marks • Book p. 129–130</span>
+        <span class="status-tag status-tag--positive" id="badge-q12" hidden>Mastered</span>
+      </div>
+      <h2>Auto Fill, Fill Handle (<span class="formula-code">+</span>) &amp; Growth Trend vs. Linear Trend</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Main &amp; OR Questions</span>
+            <p><strong>Main (3M):</strong> Write the step-by-step method to generate a geometric <strong>Growth Trend</strong> series (<span class="formula-code">1, 2, 4, 8 … 512</span>) in cells <span class="formula-code">A1:A10</span> using the Fill Handle.</p>
+            <p><strong>— OR — (3M):</strong> Differentiate between <strong>Linear Trend</strong> and <strong>Growth Trend</strong>. Why must you type <em>two</em> starting numbers, and which mouse button opens the Trend pop-up menu?</p>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा (OR) प्रश्न</span>
+            <p><strong>मुख्य प्रश्न (3 अंक):</strong> फ़िल हैंडल (Fill Handle) की सहायता से सेल <span class="formula-code">A1:A10</span> में <strong>ग्रोथ ट्रेंड (Growth Trend)</strong> श्रृंखला (<span class="formula-code">1, 2, 4, 8 … 512</span>) बनाने के चरण लिखिए।</p>
+            <p><strong>— अथवा (OR) — (3 अंक):</strong> <strong>लीनियर ट्रेंड (Linear Trend)</strong> और <strong>ग्रोथ ट्रेंड (Growth Trend)</strong> में अंतर बताइए। Excel को <em>दो</em> प्रारंभिक संख्याएँ क्यों चाहिए होती हैं और ट्रेंड मेनू खोलने के लिए माउस का कौन-सा बटन दबाते हैं?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: AUTO FILL SIMULATOR -->
+      <div class="lab-box" aria-labelledby="lab2-title">
+        <div class="lab-header">
+          <h3 id="lab2-title">Try-Changing-It Lab 2: Growth vs. Linear Auto Fill Trend Simulator</h3>
+          <span class="hint">Change the starting numbers and compare Right-Drag vs. Left-Drag!</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Trend presets">
+          <span class="field-label">Presets:</span>
+          <button type="button" class="button button--secondary" onclick="applyTrendPreset(1, 2, 'growth', false)">Paper Q12 (1, 2 → Growth)</button>
+          <button type="button" class="button button--secondary" onclick="applyTrendPreset(5, 10, 'growth', false)">Paper Q17(a) (5, 10 → Growth)</button>
+          <button type="button" class="button button--secondary" onclick="applyTrendPreset(5, 10, 'linear', false)">Linear Compare (5, 10 → Linear)</button>
+          <button type="button" class="button button--secondary" onclick="applyTrendPreset(5, 10, 'left', true)">Only 1 Seed Trap (5 only)</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="trend-a1">Cell A1 (1st Number):</label>
+            <input type="number" class="field-input" id="trend-a1" value="1" oninput="updateTrendLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="trend-a2">Cell A2 (2nd Number):</label>
+            <input type="number" class="field-input" id="trend-a2" value="2" oninput="updateTrendLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="trend-mode">Fill Handle Action / माउस क्रिया:</label>
+            <select class="field-select" id="trend-mode" onchange="updateTrendLab()">
+              <option value="growth" selected>Right-Mouse Drag → Click Growth Trend</option>
+              <option value="linear">Right-Mouse Drag → Click Linear Trend</option>
+              <option value="left">Left-Mouse Drag (Default Auto Fill)</option>
+            </select>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="trend-single" onchange="updateTrendLab()">
+            <span>Leave A2 Empty (1 number only)</span>
+          </label>
+        </div>
+
+        <div class="lab-split">
+          <div class="excel-scroll">
+            <table class="excel-grid" aria-label="Auto fill simulated column A1 to A10">
+              <thead>
+                <tr>
+                  <th scope="col">Row</th>
+                  <th scope="col">Column A Result</th>
+                  <th scope="col">How Excel Calculated It</th>
+                </tr>
+              </thead>
+              <tbody id="trend-tbody"></tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="inset" id="trend-rule-box">
+              <strong>Pattern Detected / पैटर्न नियम:</strong>
+              <p id="trend-explain-en"></p>
+              <p id="trend-explain-hi" class="hindi-text" lang="hi"></p>
+            </div>
+            <h4>Visual Scale: Linear (+) vs. Growth (×)</h4>
+            <div class="trend-bars" id="trend-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="model-answer">
+        <summary>View 3-Mark Exam Model Answer (Main + OR) / परीक्षा के लिए मॉडल उत्तर देखें</summary>
+        <div class="bilingual-wrapper">
+          <div class="bilingual-grid">
+            <div class="bilingual-col--en">
+              <span class="lang-kicker">English — Step-by-Step Answer</span>
+              <ol>
+                <li>Type <strong>1</strong> in cell <span class="formula-code">A1</span> and <strong>2</strong> in cell <span class="formula-code">A2</span>, then select both cells (<span class="formula-code">A1:A2</span>).</li>
+                <li>Move the mouse pointer to the bottom-right corner of <span class="formula-code">A2</span> until the black <strong>Fill Handle (+)</strong> appears.</li>
+                <li>Hold the <strong>RIGHT mouse button</strong>, drag down to row 10 (<span class="formula-code">A10</span>), and release.</li>
+                <li>From the pop-up menu, click <strong>Growth Trend</strong>. Excel generates <span class="formula-code">1, 2, 4, 8, 16, 32, 64, 128, 256, 512</span>.</li>
+              </ol>
+              <p><strong>OR — Linear vs. Growth:</strong> Linear Trend <em>adds</em> a constant difference (<span class="formula-code">A2 − A1</span>), whereas Growth Trend <em>multiplies</em> by a constant ratio (<span class="formula-code">A2 ÷ A1</span>). Two starting numbers are required so Excel can calculate the step difference or multiplier; dragging with the <strong>Right mouse button</strong> opens the Trend menu.</p>
+            </div>
+            <div class="bilingual-col--hi hindi-text" lang="hi">
+              <span class="lang-kicker">सरल हिंदी — चरणबद्ध उत्तर</span>
+              <ol>
+                <li>सेल <span class="formula-code">A1</span> में <strong>1</strong> और <span class="formula-code">A2</span> में <strong>2</strong> लिखें, फिर दोनों सेल (<span class="formula-code">A1:A2</span>) चुनें।</li>
+                <li>माउस पॉइंटर को <span class="formula-code">A2</span> के निचले-दाएँ कोने पर ले जाएँ जब तक काला <strong>फ़िल हैंडल (+)</strong> न दिखे।</li>
+                <li><strong>दायाँ माउस बटन (Right mouse button)</strong> दबाकर नीचे पंक्ति 10 (<span class="formula-code">A10</span>) तक खींचें और छोड़ दें।</li>
+                <li>खुले मेनू में <strong>Growth Trend</strong> पर क्लिक करें—<span class="formula-code">1, 2, 4, 8 … 512</span> बन जाएगा।</li>
+              </ol>
+              <p><strong>अथवा — अंतर:</strong> Linear Trend एक निश्चित अंतर <em>जोड़ता</em> है, जबकि Growth Trend एक निश्चित अनुपात से <em>गुणा</em> करता है। अंतर या गुणक निकालने के लिए Excel को दो प्रारंभिक संख्याएँ चाहिए होती हैं और मेनू खोलने के लिए <strong>दाएँ माउस बटन</strong> से खींचा जाता है।</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q12" onchange="toggleMastered('q12')">
+          <span>Mark Q12 Mastered / मैंने Q12 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- Q13: DELETE CELLS VS DELETE KEY & INSERT CELLS                      -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q13">
+      <div class="question-header">
+        <span class="step-badge">Q13</span>
+        <span class="status-tag">3 Marks • Book p. 134–135</span>
+        <span class="status-tag status-tag--positive" id="badge-q13" hidden>Mastered</span>
+      </div>
+      <h2>Delete Cells vs. Delete Key &amp; Insert Cells Dialog Options</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Main &amp; OR Questions</span>
+            <p><strong>Main (3M):</strong> Explain the four options in the <strong>Delete Cells</strong> dialog box (<span class="formula-code">Home → Cells → Delete → Delete Cells…</span>) and state how <strong>Delete Cells</strong> differs from pressing the <strong>Delete key</strong>. <em>(2 + 1 = 3 Marks)</em></p>
+            <p><strong>— OR — (3M):</strong> Explain the four options in the <strong>Insert Cells</strong> dialog box (<span class="formula-code">Home → Cells → Insert → Insert Cells…</span>) and name which option is selected by default (<span class="formula-code">Shift cells down</span>).</p>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा (OR) प्रश्न</span>
+            <p><strong>मुख्य प्रश्न (3 अंक):</strong> <strong>Delete Cells</strong> संवाद बॉक्स (<span class="formula-code">Home → Cells → Delete → Delete Cells…</span>) के चारों विकल्पों की व्याख्या कीजिए तथा <strong>Delete Cells</strong> और कीबोर्ड की <strong>Delete कुंजी</strong> में अंतर लिखिए। <em>(2 + 1 = 3 अंक)</em></p>
+            <p><strong>— अथवा (OR) — (3 अंक):</strong> <strong>Insert Cells</strong> संवाद बॉक्स (<span class="formula-code">Home → Cells → Insert → Insert Cells…</span>) के चारों विकल्प समझाइए और बताइए कि डिफ़ॉल्ट रूप से कौन-सा विकल्प चयनित रहता है।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3: CELL STRUCTURE VS CONTENT SIMULATOR -->
+      <div class="lab-box" aria-labelledby="lab3-title">
+        <div class="lab-header">
+          <h3 id="lab3-title">Try-Changing-It Lab 3: Cell Structure vs. Delete Key Simulator</h3>
+          <span class="hint">Click any cell in the grid (default B2), then apply Delete Key, Delete Cells, or Insert Cells!</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Delete key and Delete Cells actions">
+          <span class="field-label">Delete Actions:</span>
+          <button type="button" class="button" onclick="runCellAction('del_key')">Press Delete Key (Content Only)</button>
+          <button type="button" class="button button--secondary" onclick="runCellAction('del_left')">Delete: Shift cells left (Default)</button>
+          <button type="button" class="button button--secondary" onclick="runCellAction('del_up')">Delete: Shift cells up</button>
+          <button type="button" class="button button--secondary" onclick="runCellAction('del_row')">Delete: Entire row</button>
+          <button type="button" class="button button--secondary" onclick="runCellAction('del_col')">Delete: Entire column</button>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Insert Cells actions">
+          <span class="field-label">Insert Actions (OR):</span>
+          <button type="button" class="button button--secondary" onclick="runCellAction('ins_down')">Insert: Shift cells down (Default)</button>
+          <button type="button" class="button button--secondary" onclick="runCellAction('ins_right')">Insert: Shift cells right</button>
+          <button type="button" class="button button--secondary" onclick="runCellAction('ins_row')">Insert: Entire row</button>
+          <button type="button" class="button button--secondary" onclick="runCellAction('ins_col')">Insert: Entire column</button>
+          <button type="button" class="button button--secondary" onclick="resetCellLab()">Reset Grid</button>
+        </div>
+
+        <div class="lab-split">
+          <div class="excel-scroll">
+            <table class="excel-grid" aria-label="Interactive Delete and Insert Cells worksheet">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                  <th scope="col">C</th>
+                  <th scope="col">D</th>
+                </tr>
+              </thead>
+              <tbody id="cell-lab-tbody"></tbody>
+            </table>
+            <p class="hint">Selected target cell: <strong id="cell-lab-selected-label">B2</strong>. Click any data cell to move your cursor.</p>
+          </div>
+
+          <div class="inset" id="cell-lab-feedback">
+            <strong>Action Result / परिणाम:</strong>
+            <p id="cell-lab-en">Ready. Click any action button above to compare erasing only the text (Delete key) versus removing/inserting the cell box itself!</p>
+            <p id="cell-lab-hi" class="hindi-text" lang="hi">तैयार है। ऊपर दिए किसी भी बटन को दबाकर देखें कि Delete कुंजी (केवल डेटा मिटाना) और Delete/Insert Cells (पूरा सेल ढाँचा खिसकाना) कैसे अलग हैं।</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="model-answer">
+        <summary>View 3-Mark Exam Model Answer (Main + OR) / परीक्षा के लिए मॉडल उत्तर देखें</summary>
+        <table class="ruled-table">
+          <thead>
+            <tr>
+              <th scope="col">Dialog Option</th>
+              <th scope="col">Delete Cells (Default: Shift cells left)</th>
+              <th scope="col">Insert Cells (Default: Shift cells down)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Shift Left / Right</strong></td>
+              <td><strong>Shift cells left (Default):</strong> Removes the cell and pulls right-side cells left.<br><span class="hindi-text" lang="hi">दाएँ के सेल बाएँ खसकाकर खाली जगह भरता है (डिफ़ॉल्ट)।</span></td>
+              <td><strong>Shift cells right:</strong> Inserts a blank cell and pushes existing cells right.<br><span class="hindi-text" lang="hi">नया सेल डालकर मौजूदा डेटा को दाएँ खिसकाता है।</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Shift Up / Down</strong></td>
+              <td><strong>Shift cells up:</strong> Removes the cell and pulls lower cells upward.<br><span class="hindi-text" lang="hi">नीचे के सेल ऊपर खिसकाता है।</span></td>
+              <td><strong>Shift cells down (Default):</strong> Inserts a blank cell and pushes data downward.<br><span class="hindi-text" lang="hi">पुराना डेटा नीचे खसकाकर नया सेल बनाता है (डिफ़ॉल्ट)।</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Entire Row</strong></td>
+              <td>Deletes the complete horizontal row.<br><span class="hindi-text" lang="hi">पूरी क्षैतिज पंक्ति हटा देता है।</span></td>
+              <td>Inserts a complete blank row above.<br><span class="hindi-text" lang="hi">ऊपर एक पूरी नई पंक्ति जोड़ता है।</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Entire Column</strong></td>
+              <td>Deletes the complete vertical column.<br><span class="hindi-text" lang="hi">पूरा ऊर्ध्वाधर कॉलम हटा देता है।</span></td>
+              <td>Inserts a complete blank column to the left.<br><span class="hindi-text" lang="hi">बाईं ओर एक पूरा नया कॉलम जोड़ता है।</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="inset">
+          <strong>Key Difference (1 Mark):</strong> Pressing the <strong>Delete key</strong> only erases the <em>content/data</em> inside the cell (the empty box stays in place), whereas <strong>Delete Cells</strong> removes the <em>cell structure itself</em> and shifts nearby cells.<br>
+          <span class="hindi-text" lang="hi"><strong>मुख्य अंतर (1 अंक):</strong> <strong>Delete कुंजी</strong> केवल सेल के अंदर लिखा डेटा मिटाती है (डिब्बा वहीं रहता है), जबकि <strong>Delete Cells</strong> पूरे सेल के ढाँचे को हटाकर पास के सेल खिसका देता है।</span>
+        </div>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q13" onchange="toggleMastered('q13')">
+          <span>Mark Q13 Mastered / मैंने Q13 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- Q14: CELL BACKGROUND COLOR, BORDERS & ALIGNMENT                     -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q14">
+      <div class="question-header">
+        <span class="step-badge">Q14</span>
+        <span class="status-tag">3 Marks • Book p. 132–133</span>
+        <span class="status-tag status-tag--positive" id="badge-q14" hidden>Mastered</span>
+      </div>
+      <h2>Cell Background Color, Cell Borders &amp; Alignment (<span class="formula-code">Home</span> Tab)</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Main &amp; OR Questions</span>
+            <p><strong>Main (3M):</strong> Write the steps on the <strong>Home</strong> tab to (a) change <strong>Cell Background Color</strong> and (b) apply a <strong>Cell Border</strong> around selected cells. <em>(1.5 + 1.5 = 3 Marks)</em></p>
+            <p><strong>— OR — (3M):</strong> Distinguish between <strong>Horizontal Alignment</strong> (Left, Center, Right) and <strong>Vertical Alignment</strong> (Top, Middle, Bottom) in the <span class="formula-code">Home → Alignment</span> group. What is the default font size shown in the Excel formatting bar (<span class="formula-code">11</span> or <span class="formula-code">12</span>)?</p>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा (OR) प्रश्न</span>
+            <p><strong>मुख्य प्रश्न (3 अंक):</strong> <strong>Home</strong> टैब का उपयोग करके (a) <strong>सेल का बैकग्राउंड रंग</strong> बदलने और (b) चयनित सेल के चारों ओर <strong>बॉर्डर लगाने</strong> के चरण लिखिए। <em>(1.5 + 1.5 = 3 अंक)</em></p>
+            <p><strong>— अथवा (OR) — (3 अंक):</strong> <span class="formula-code">Home → Alignment</span> ग्रुप में <strong>क्षैतिज संरेखण (Left, Center, Right)</strong> और <strong>ऊर्ध्वाधर संरेखण (Top, Middle, Bottom)</strong> में अंतर स्पष्ट कीजिए। Excel फ़ॉर्मेटिंग बार में डिफ़ॉल्ट फ़ॉन्ट आकार क्या होता है?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: RIBBON FORMATTING PLAYGROUND -->
+      <div class="lab-box" aria-labelledby="lab4-title">
+        <div class="lab-header">
+          <h3 id="lab4-title">Try-Changing-It Lab 4: MS Excel Home Tab Font &amp; Alignment Studio</h3>
+          <span class="hint">Click controls below to watch the live cell preview and exact Ribbon steps update!</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Formatting presets">
+          <span class="field-label">Exam Presets:</span>
+          <button type="button" class="button button--secondary" onclick="applyFmtPreset('q14')">Q14 Fill + Border</button>
+          <button type="button" class="button button--secondary" onclick="applyFmtPreset('q17c')">Q17(c) Middle + Center</button>
+          <button type="button" class="button button--secondary" onclick="applyFmtPreset('q18or')">Q18(OR) Calibri 12 Blue</button>
+          <button type="button" class="button button--secondary" onclick="applyFmtPreset('default')">Reset Default (11pt)</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="fmt-font">Font / फ़ॉन्ट:</label>
+            <select class="field-select" id="fmt-font" onchange="updateFmtLab()">
+              <option value="calibri" selected>Calibri (Default)</option>
+              <option value="arial">Arial</option>
+              <option value="times">Times New Roman</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fmt-size">Font Size / आकार:</label>
+            <select class="field-select" id="fmt-size" onchange="updateFmtLab()">
+              <option value="10">10</option>
+              <option value="11" selected>11 (Default)</option>
+              <option value="12">12</option>
+              <option value="14">14</option>
+              <option value="16">16</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fmt-fcolor">Font Color (A):</label>
+            <select class="field-select" id="fmt-fcolor" onchange="updateFmtLab()">
+              <option value="black" selected>Black (Automatic)</option>
+              <option value="blue">Blue</option>
+              <option value="red">Red</option>
+              <option value="green">Green</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fmt-fill">Cell Color (Paint Can):</label>
+            <select class="field-select" id="fmt-fill" onchange="updateFmtLab()">
+              <option value="none" selected>No Fill</option>
+              <option value="yellow">Light Yellow</option>
+              <option value="blue">Pale Blue</option>
+              <option value="green">Soft Green</option>
+              <option value="grey">Light Grey</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fmt-border">Cell Border / बॉर्डर:</label>
+            <select class="field-select" id="fmt-border" onchange="updateFmtLab()">
+              <option value="none" selected>No Border (Gridlines only)</option>
+              <option value="all">All Borders</option>
+              <option value="thick">Thick Box Border</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fmt-halign">Horizontal Align:</label>
+            <select class="field-select" id="fmt-halign" onchange="updateFmtLab()">
+              <option value="left" selected>Left Align</option>
+              <option value="center">Center</option>
+              <option value="right">Right Align</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fmt-valign">Vertical Align:</label>
+            <select class="field-select" id="fmt-valign" onchange="updateFmtLab()">
+              <option value="top">Top Align</option>
+              <option value="middle">Middle Align</option>
+              <option value="bottom" selected>Bottom Align (Default)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lab-split">
+          <div class="excel-scroll" id="fmt-table-wrap">
+            <table class="excel-grid" aria-label="Formatting and alignment preview">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="excel-row-num">1</th>
+                  <td id="fmt-cell-a1" class="fmt-cell-preview fmt-target">Heading: Sales</td>
+                  <td id="fmt-cell-b1" class="fmt-cell-preview fmt-target">Target ₹</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="excel-row-num">2</th>
+                  <td class="fmt-target">North Zone</td>
+                  <td class="fmt-target">12500</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hint">Row 1 is made tall so you can clearly see Top vs. Middle vs. Bottom Vertical Alignment!</p>
+          </div>
+
+          <div class="inset">
+            <strong>Live Ribbon Path / वर्तमान रिबन चरण:</strong>
+            <p id="fmt-steps-en"></p>
+            <p id="fmt-steps-hi" class="hindi-text" lang="hi"></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="model-answer">
+        <summary>View 3-Mark Exam Model Answer (Main + OR) / परीक्षा के लिए मॉडल उत्तर देखें</summary>
+        <div class="bilingual-wrapper">
+          <div class="bilingual-grid">
+            <div class="bilingual-col--en">
+              <span class="lang-kicker">English — Model Answer</span>
+              <p><strong>(a) Cell Background Color (1.5M):</strong> Select the cell(s) → go to <strong>Home → Font group</strong> → click the arrow next to the <strong>Fill Color (Paint Can with yellow underline)</strong> icon → pick the desired color.</p>
+              <p><strong>(b) Cell Border (1.5M):</strong> Select the cell(s) → go to <strong>Home → Font group</strong> → click the arrow next to the <strong>Borders</strong> icon → choose <em>All Borders</em> or <em>Outside Borders</em>.</p>
+              <p><strong>OR — Alignment &amp; Default Size:</strong> <em>Horizontal Alignment</em> (Left, Center, Right) moves text left-to-right across the cell width. <em>Vertical Alignment</em> (Top, Middle, Bottom) moves text up-and-down within the row height. Default font size is <strong>11 or 12</strong> (Calibri 11 in Excel 2010).</p>
+            </div>
+            <div class="bilingual-col--hi hindi-text" lang="hi">
+              <span class="lang-kicker">सरल हिंदी — मॉडल उत्तर</span>
+              <p><strong>(a) बैकग्राउंड रंग (1.5 अंक):</strong> सेल चुनें → <strong>Home → Font</strong> ग्रुप में जाएँ → <strong>Fill Color (पीली अंडरलाइन वाला झुका पेंट कैन)</strong> तीर पर क्लिक करें → मनचाहा रंग चुनें।</p>
+              <p><strong>(b) सेल बॉर्डर (1.5 अंक):</strong> सेल चुनें → <strong>Home → Font</strong> ग्रुप में <strong>Borders</strong> आइकन के तीर पर क्लिक करें → <em>All Borders</em> या <em>Outside Borders</em> चुनें।</p>
+              <p><strong>अथवा — संरेखण:</strong> <em>क्षैतिज संरेखण</em> (Left, Center, Right) टेक्स्ट को बाएँ-दाएँ रखता है, जबकि <em>ऊर्ध्वाधर संरेखण</em> (Top, Middle, Bottom) टेक्स्ट को ऊपर-नीचे रखता है। डिफ़ॉल्ट फ़ॉन्ट आकार <strong>11 या 12</strong> होता है।</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q14" onchange="toggleMastered('q14')">
+          <span>Mark Q14 Mastered / मैंने Q14 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- Q15: DATE, TIME & NETWORKDAYS FUNCTIONS                             -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q15">
+      <div class="question-header">
+        <span class="step-badge">Q15</span>
+        <span class="status-tag">3 Marks • Book p. 126–128</span>
+        <span class="status-tag status-tag--positive" id="badge-q15" hidden>Mastered</span>
+      </div>
+      <h2>Date &amp; Time Functions (<span class="formula-code">TODAY</span>, <span class="formula-code">NOW</span>, <span class="formula-code">DATE</span>, <span class="formula-code">TIME</span>, <span class="formula-code">NETWORKDAYS</span>)</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Main &amp; OR Questions</span>
+            <p><strong>Main (3M):</strong> Differentiate between <span class="formula-code">=TODAY()</span> and <span class="formula-code">=NOW()</span>. Also write the syntax and use of <span class="formula-code">=DATE()</span> and <span class="formula-code">=TIME()</span>.</p>
+            <p><strong>— OR — (3M):</strong> What is the purpose of <span class="formula-code">=NETWORKDAYS(start_date, end_date, [holidays])</span>? Explain with an example and write the Ribbon path to open Date &amp; Time functions.</p>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा (OR) प्रश्न</span>
+            <p><strong>मुख्य प्रश्न (3 अंक):</strong> <span class="formula-code">=TODAY()</span> और <span class="formula-code">=NOW()</span> में अंतर लिखिए। साथ ही <span class="formula-code">=DATE()</span> और <span class="formula-code">=TIME()</span> का सिंटैक्स व उपयोग बताइए।</p>
+            <p><strong>— अथवा (OR) — (3 अंक):</strong> <span class="formula-code">=NETWORKDAYS(start_date, end_date, [holidays])</span> फ़ंक्शन का उद्देश्य उदाहरण सहित समझाइए और Date &amp; Time फ़ंक्शन खोलने का रिबन पथ लिखिए।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 5: DATE, TIME & NETWORKDAYS CALCULATOR -->
+      <div class="lab-box" aria-labelledby="lab5-title">
+        <div class="lab-header">
+          <h3 id="lab5-title">Try-Changing-It Lab 5: Date/Time Functions &amp; NETWORKDAYS() Workday Counter</h3>
+          <span class="hint">Test live system date/time formulas and see which calendar days NETWORKDAYS counts or skips!</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="dt-fn-select">Function Explorer / फ़ंक्शन चुनें:</label>
+            <select class="field-select" id="dt-fn-select" onchange="updateDateLab()">
+              <option value="today">=TODAY() — Current date only</option>
+              <option value="now">=NOW() — Current date + time</option>
+              <option value="date">=DATE(year, month, day) — Custom date</option>
+              <option value="time">=TIME(hour, minute, second) — Custom time</option>
+            </select>
+          </div>
+          <div class="field-group" id="dt-arg1-wrap">
+            <label class="field-label" for="dt-arg1" id="dt-arg1-lbl">Year / Hour:</label>
+            <input type="number" class="field-input" id="dt-arg1" value="2026" oninput="updateDateLab()">
+          </div>
+          <div class="field-group" id="dt-arg2-wrap">
+            <label class="field-label" for="dt-arg2" id="dt-arg2-lbl">Month / Minute:</label>
+            <input type="number" class="field-input" id="dt-arg2" value="12" oninput="updateDateLab()">
+          </div>
+          <div class="field-group" id="dt-arg3-wrap">
+            <label class="field-label" for="dt-arg3" id="dt-arg3-lbl">Day / Second:</label>
+            <input type="number" class="field-input" id="dt-arg3" value="23" oninput="updateDateLab()">
+          </div>
+        </div>
+
+        <div class="inset inset--positive" id="dt-fn-output">
+          <strong>Formula &amp; Result:</strong> <span class="formula-code" id="dt-formula-out">=TODAY()</span> → <strong id="dt-value-out">23-Dec-2026</strong>
+          <p id="dt-explain-out" style="margin-top: var(--space-xs); margin-bottom: 0;"></p>
+        </div>
+
+        <hr style="border: 0; border-top: 2px solid var(--on-surface); margin: var(--space-lg) 0;">
+
+        <h4>Live <span class="formula-code">=NETWORKDAYS(D2, E2, [holidays])</span> Calculator (December 2026)</h4>
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="nw-start">Start Date (D2) / आरंभ तिथि:</label>
+            <input type="date" class="field-input" id="nw-start" value="2026-12-01" min="2026-12-01" max="2026-12-31" onchange="updateNetworkdays()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="nw-end">End Date (E2) / अंतिम तिथि:</label>
+            <input type="date" class="field-input" id="nw-end" value="2026-12-18" min="2026-12-01" max="2026-12-31" onchange="updateNetworkdays()">
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="nw-holiday" onchange="updateNetworkdays()">
+            <span>Include Holiday (Dec 25 &amp; Dec 10)</span>
+          </label>
+        </div>
+
+        <div class="lab-split">
+          <div>
+            <div class="formula-bar">
+              <span class="formula-fx">fx</span>
+              <span id="nw-formula-text">=NETWORKDAYS(D2, E2)</span>
+            </div>
+            <div class="cal-grid" id="nw-calendar" aria-label="December 2026 workday visualization"></div>
+          </div>
+
+          <div>
+            <div class="figure-card">
+              <div class="figure-label">NETWORKDAYS Result / कार्यदिवस</div>
+              <div class="figure-value" id="nw-result-val">14 Workdays</div>
+              <div id="nw-breakdown" class="hint"></div>
+            </div>
+            <div class="inset" id="nw-status-msg">
+              <strong>Remember:</strong> Excel counts Monday–Friday as workdays, automatically skips Saturdays and Sundays, and skips any listed holidays!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="model-answer">
+        <summary>View 3-Mark Exam Model Answer (Main + OR) / परीक्षा के लिए मॉडल उत्तर देखें</summary>
+        <table class="ruled-table">
+          <thead>
+            <tr>
+              <th scope="col">Function</th>
+              <th scope="col">English Explanation &amp; Output</th>
+              <th scope="col" class="hindi-text" lang="hi">सरल हिंदी व्याख्या</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="formula-code">=TODAY()</span></td>
+              <td>Returns <strong>today's system date only</strong> (no time). Example: <span class="formula-code">23-12-2026</span>.</td>
+              <td class="hindi-text" lang="hi">केवल <strong>आज की दिनांक</strong> लौटाता है (समय नहीं)।</td>
+            </tr>
+            <tr>
+              <td><span class="formula-code">=NOW()</span></td>
+              <td>Returns <strong>both</strong> current system date and time together. Example: <span class="formula-code">23-12-2026 10:30</span>.</td>
+              <td class="hindi-text" lang="hi">आज की <strong>दिनांक और वर्तमान समय दोनों</strong> एक साथ दिखाता है।</td>
+            </tr>
+            <tr>
+              <td><span class="formula-code">=DATE(Y, M, D)</span></td>
+              <td>Builds a valid Excel date from user-given Year, Month, Day.</td>
+              <td class="hindi-text" lang="hi">उपयोगकर्ता द्वारा दिए वर्ष, माह और दिन से दिनांक बनाता है।</td>
+            </tr>
+            <tr>
+              <td><span class="formula-code">=TIME(H, M, S)</span></td>
+              <td>Builds a valid Excel time from Hour, Minute, Second.</td>
+              <td class="hindi-text" lang="hi">दिए गए घंटे, मिनट और सेकंड से समय लौटाता है।</td>
+            </tr>
+            <tr>
+              <td><span class="formula-code">=NETWORKDAYS(D2, E2)</span></td>
+              <td>Counts whole working days (Mon–Fri) between two dates, skipping weekends and optional holidays. <strong>Ribbon Path:</strong> <span class="formula-code">Formulas → Function Library → Date &amp; Time → NETWORKDAYS</span>.</td>
+              <td class="hindi-text" lang="hi">दो तिथियों के बीच सप्ताहांत (शनिवार-रविवार) व छुट्टियाँ छोड़कर कुल कार्यदिवस गिनता है। <strong>रिबन पथ:</strong> <span class="formula-code">Formulas → Function Library → Date &amp; Time → NETWORKDAYS</span>।</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q15" onchange="toggleMastered('q15')">
+          <span>Mark Q15 Mastered / मैंने Q15 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- Q16: ASSERTION-REASON & EXCEL TABLES (CTRL + T)                     -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q16">
+      <div class="question-header">
+        <span class="step-badge">Q16</span>
+        <span class="status-tag">3 Marks • Book p. 148 &amp; Level-III</span>
+        <span class="status-tag status-tag--positive" id="badge-q16" hidden>Mastered</span>
+      </div>
+      <h2>Assertion–Reason &amp; Structured Excel Tables (<span class="formula-code">Ctrl + T</span>)</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Main &amp; OR Questions</span>
+            <p><strong>Main (Assertion–Reason, 3M):</strong><br>
+              <strong>Assertion (A):</strong> Converting a normal data range into a structured Excel Table makes filtering and adding new rows much easier.<br>
+              <strong>Reason (R):</strong> An Excel Table automatically adds filter dropdowns to header cells and extends formatting and formulas to new rows added below it.</p>
+            <p><strong>— OR — (3M):</strong> Write the steps to convert a selected cell range (e.g., <span class="formula-code">A2:C7</span>) into a structured <strong>Excel Table</strong> and explain why the checkbox <em>"My table has headers"</em> matters.</p>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा (OR) प्रश्न</span>
+            <p><strong>मुख्य प्रश्न (कथन-कारण, 3 अंक):</strong><br>
+              <strong>कथन (A):</strong> सामान्य डेटा रेंज को संरचित Excel टेबल में बदलने से फ़िल्टर करना और नई पंक्तियाँ जोड़ना बहुत आसान हो जाता है।<br>
+              <strong>कारण (R):</strong> Excel टेबल हेडर सेल में अपने-आप फ़िल्टर बटन जोड़ देती है और नीचे जुड़ने वाली नई पंक्तियों पर फ़ॉर्मेटिंग व फ़ॉर्मूला लागू कर देती है।</p>
+            <p><strong>— अथवा (OR) — (3 अंक):</strong> चयनित सेल रेंज (<span class="formula-code">A2:C7</span>) को <strong>Excel Table</strong> में बदलने के चरण लिखिए और <em>"My table has headers"</em> चेकबॉक्स का महत्व बताइए।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 6: ASSERTION CHECKER + CTRL+T TABLE SIMULATOR -->
+      <div class="lab-box" aria-labelledby="lab6-title">
+        <div class="lab-header">
+          <h3 id="lab6-title">Try-Changing-It Lab 6: Assertion Checker &amp; Plain Range vs. Excel Table (<span class="formula-code">Ctrl + T</span>)</h3>
+          <span class="hint">Answer the Assertion–Reason question first, then test "My table has headers" on/off!</span>
+        </div>
+
+        <!-- Assertion-Reason Self Check -->
+        <p><strong>Step 1: Choose the correct Assertion–Reason option (1 Mark + 2 Marks Justification):</strong></p>
+        <div class="btn-row" role="group" aria-label="Assertion Reason options">
+          <button type="button" class="button button--secondary" onclick="checkAR('A')">(A) Both A &amp; R are true and R explains A</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('B')">(B) Both A &amp; R are true, R does NOT explain A</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('C')">(C) A is true, R is false</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('D')">(D) A is false, R is true</button>
+        </div>
+        <div id="ar-feedback" class="inset" hidden></div>
+
+        <hr style="border: 0; border-top: 1px solid var(--outline-variant); margin: var(--space-lg) 0;">
+
+        <!-- Plain Range vs Table Preview -->
+        <p><strong>Step 2: Toggle <span class="formula-code">Ctrl + T</span> and watch what happens to <span class="formula-code">A2:C5</span>:</strong></p>
+        <div class="controls-row">
+          <label class="check-label">
+            <input type="checkbox" id="tbl-is-table" onchange="updateTableLab()">
+            <span>Convert to Excel Table (Ctrl + T)</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="tbl-has-headers" checked onchange="updateTableLab()">
+            <span>"My table has headers" Checked</span>
+          </label>
+          <button type="button" class="button button--secondary" id="tbl-add-row-btn" onclick="toggleExtraTableRow()">+ Add New Row (Row 6)</button>
+        </div>
+
+        <div class="lab-split">
+          <div class="excel-scroll">
+            <table class="excel-grid" id="tbl-preview-grid" aria-label="Plain range vs Excel table preview">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                  <th scope="col">C</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-preview-tbody"></tbody>
+            </table>
+          </div>
+          <div class="inset" id="tbl-feedback-box">
+            <strong>Live Observation / लाइव अवलोकन:</strong>
+            <p id="tbl-explain-en"></p>
+            <p id="tbl-explain-hi" class="hindi-text" lang="hi"></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="model-answer">
+        <summary>View 3-Mark Exam Model Answer (Main + OR) / परीक्षा के लिए मॉडल उत्तर देखें</summary>
+        <div class="bilingual-wrapper">
+          <div class="bilingual-grid">
+            <div class="bilingual-col--en">
+              <span class="lang-kicker">English — Model Answer</span>
+              <p><strong>Main (Assertion–Reason):</strong> Correct option is <strong>(A)</strong>. <em>Justification:</em> Because an Excel Table adds filter arrows to headers and automatically extends banding and formulas to new rows (R), managing and analyzing data becomes much faster than in a plain range (A).</p>
+              <p><strong>OR — Steps to Create an Excel Table:</strong> (1) Select the range (e.g., <span class="formula-code">A2:C7</span>). (2) Press <span class="formula-code">Ctrl + T</span> (or click <strong>Insert → Table</strong>). (3) Check <strong>"My table has headers"</strong> so Row 2 is treated as column titles rather than inserting dummy <em>Column1, Column2</em> headers. (4) Click <strong>OK</strong>.</p>
+            </div>
+            <div class="bilingual-col--hi hindi-text" lang="hi">
+              <span class="lang-kicker">सरल हिंदी — मॉडल उत्तर</span>
+              <p><strong>मुख्य (कथन-कारण):</strong> सही विकल्प <strong>(A)</strong> है। <em>कारण:</em> Excel टेबल हेडर में फ़िल्टर बटन लगाती है और नई पंक्तियों पर फ़ॉर्मेटिंग व फ़ॉर्मूले स्वतः बढ़ाती है (R), इसलिए डेटा संभालना आसान होता है (A)।</p>
+              <p><strong>अथवा — Excel टेबल बनाने के चरण:</strong> (1) रेंज (<span class="formula-code">A2:C7</span>) चुनें। (2) <span class="formula-code">Ctrl + T</span> दबाएँ (या <strong>Insert → Table</strong> चुनें)। (3) <strong>"My table has headers"</strong> पर टिक करें ताकि आपकी पहली पंक्ति ही हेडर बने (नकली <em>Column1, Column2</em> न जुड़ें)। (4) <strong>OK</strong> दबाएँ।</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q16" onchange="toggleMastered('q16')">
+          <span>Mark Q16 Mastered / मैंने Q16 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION D BANNER                                                    -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="sec-d-heading" class="section-divider">
+      <span class="status-tag">Section D • 2 Case Studies × 5 Marks = 10 Marks</span>
+      <h2 id="sec-d-heading">Section D: Case-Study &amp; Source-Based Long Questions</h2>
+      <p>
+        <span class="en-inline">Section D tests whether you can combine multiple spreadsheet skills in one realistic office or school scenario. Both Q17 and Q18 below are built directly from Unit 4 Sample Paper 2, including the "break it without $" bug check and both Case Study OR paths.</span>
+        <span class="hi-inline hindi-text" lang="hi">खंड D में वास्तविक कार्यालय या स्कूल की समस्या के आधार पर कई Excel कौशलों को एक साथ लागू करना होता है। नीचे Q17 और Q18 सीधे अभ्यास-पत्र 2 के केस स्टडी प्रश्नों पर आधारित हैं।</span>
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Q17: CASE STUDY 1 (GROWTH TREND, TODAY VS NOW, ALIGNMENT)           -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q17">
+      <div class="question-header">
+        <span class="step-badge">Q17</span>
+        <span class="status-tag">5 Marks • Case Study 1</span>
+        <span class="status-tag status-tag--positive" id="badge-q17" hidden>Mastered</span>
+      </div>
+      <h2>Case Study 1: Stock Growth Series, Live Date Stamp &amp; Heading Alignment</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Case Scenario &amp; Sub-questions</span>
+            <p><strong>Scenario:</strong> Riya is preparing a weekly stock growth sheet in MS Excel. She types <span class="formula-code">5</span> in <span class="formula-code">A1</span> and <span class="formula-code">10</span> in <span class="formula-code">A2</span>, wants to stamp the report date at the top, and needs her column headings centered neatly inside tall header cells.</p>
+            <ul>
+              <li><strong>(a)</strong> Why does Excel require <em>two</em> starting numbers (<span class="formula-code">5</span> and <span class="formula-code">10</span>) to generate <span class="formula-code">5, 10, 20, 40…</span>, and how is it done? <em>(2 Marks)</em></li>
+              <li><strong>(b)</strong> How does <span class="formula-code">=TODAY()</span> differ from <span class="formula-code">=NOW()</span> when inserting the report timestamp? <em>(1.5 Marks)</em></li>
+              <li><strong>(c)</strong> Write the Ribbon steps on the <strong>Home</strong> tab to align headings centrally both vertically and horizontally. <em>(1.5 Marks)</em></li>
+            </ul>
+            <p><strong>— OR Variation:</strong> What happens if Riya picks <em>Linear Trend</em> instead of <em>Growth Trend</em> for <span class="formula-code">5, 10</span>, or uses <span class="formula-code">=DATE(2026,12,23)</span> instead of <span class="formula-code">=TODAY()</span>?</p>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — केस स्टडी व उप-प्रश्न</span>
+            <p><strong>परिदृश्य:</strong> रिया एक साप्ताहिक स्टॉक ग्रोथ शीट बना रही है। वह <span class="formula-code">A1</span> में <span class="formula-code">5</span> और <span class="formula-code">A2</span> में <span class="formula-code">10</span> लिखती है, शीर्ष पर दिनांक डालना चाहती है और ऊँचे हेडर सेल में शीर्षक बीच में रखना चाहती है।</p>
+            <ul>
+              <li><strong>(क)</strong> <span class="formula-code">5, 10, 20, 40…</span> बनाने के लिए Excel को <em>दो</em> प्रारंभिक संख्याओं (<span class="formula-code">5</span> और <span class="formula-code">10</span>) की आवश्यकता क्यों होती है और इसे कैसे बनाते हैं? <em>(2 अंक)</em></li>
+              <li><strong>(ख)</strong> रिपोर्ट में दिनांक डालते समय <span class="formula-code">=TODAY()</span> और <span class="formula-code">=NOW()</span> में क्या अंतर है? <em>(1.5 अंक)</em></li>
+              <li><strong>(ग)</strong> हेडर को ऊर्ध्वाधर और क्षैतिज दोनों रूप से बीच में संरेखित करने के <strong>Home</strong> टैब चरण लिखिए। <em>(1.5 अंक)</em></li>
+            </ul>
+            <p><strong>— अथवा (OR):</strong> यदि रिया <span class="formula-code">5, 10</span> पर Growth की जगह <em>Linear Trend</em> चुने, या <span class="formula-code">=TODAY()</span> की जगह <span class="formula-code">=DATE(2026,12,23)</span> लिखे, तो क्या अंतर आएगा?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 7: CASE STUDY 1 SIMULATOR -->
+      <div class="lab-box" aria-labelledby="lab7-title">
+        <div class="lab-header">
+          <h3 id="lab7-title">Try-Changing-It Lab 7: Riya's Case Study 1 Interactive Sheet</h3>
+          <span class="hint">Test all 3 sub-questions (a), (b), (c) + the OR variation directly on Riya's sheet!</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="cs1-trend">Part (a) Series Mode:</label>
+            <select class="field-select" id="cs1-trend" onchange="updateCS1()">
+              <option value="growth" selected>Growth Trend (5, 10 → ×2)</option>
+              <option value="linear">OR: Linear Trend (5, 10 → +5)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cs1-datefn">Part (b) Timestamp Formula:</label>
+            <select class="field-select" id="cs1-datefn" onchange="updateCS1()">
+              <option value="today" selected>=TODAY() (Date only)</option>
+              <option value="now">=NOW() (Date + Time)</option>
+              <option value="date">=DATE(2026,12,23) (Fixed date)</option>
+            </select>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="cs1-align" onchange="updateCS1()">
+            <span>Part (c) Apply Middle Align + Center</span>
+          </label>
+        </div>
+
+        <div class="lab-split">
+          <div class="excel-scroll">
+            <table class="excel-grid" aria-label="Case Study 1 interactive worksheet">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="excel-row-num">1</th>
+                  <td id="cs1-hdr-a" class="fmt-cell-preview">Stock Target</td>
+                  <td id="cs1-hdr-b" class="fmt-cell-preview">Report Date</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="excel-row-num">2</th>
+                  <td id="cs1-v1">5</td>
+                  <td id="cs1-stamp" rowspan="4" style="vertical-align: top;">23-Dec-2026</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="excel-row-num">3</th>
+                  <td id="cs1-v2">10</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="excel-row-num">4</th>
+                  <td id="cs1-v3">20</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="excel-row-num">5</th>
+                  <td id="cs1-v4">40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inset" id="cs1-summary">
+            <strong>Live Case Diagnostic / लाइव जाँच:</strong>
+            <p id="cs1-diag-en"></p>
+            <p id="cs1-diag-hi" class="hindi-text" lang="hi"></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="model-answer">
+        <summary>View 5-Mark Exam Model Answer (Q17) / परीक्षा के लिए 5-अंक मॉडल उत्तर देखें</summary>
+        <div class="bilingual-wrapper">
+          <div class="bilingual-grid">
+            <div class="bilingual-col--en">
+              <span class="lang-kicker">English — Marking Breakdown (2 + 1.5 + 1.5 = 5M)</span>
+              <p><strong>(a)</strong> Excel needs <strong>two starting numbers</strong> (<span class="formula-code">5</span> and <span class="formula-code">10</span>) to calculate the multiplication factor (<span class="formula-code">10 ÷ 5 = 2</span>). Select <span class="formula-code">A1:A2</span>, hold the <strong>Right mouse button</strong> on the Fill Handle (+), drag down, and click <strong>Growth Trend</strong> to get <span class="formula-code">5, 10, 20, 40…</span> (Linear Trend would add <span class="formula-code">5</span> each time to give <span class="formula-code">5, 10, 15, 20…</span>).</p>
+              <p><strong>(b)</strong> <span class="formula-code">=TODAY()</span> inserts today's date only, whereas <span class="formula-code">=NOW()</span> inserts both today's date and the current system time. (<span class="formula-code">=DATE()</span> creates a fixed user-supplied date that doesn't auto-update daily.)</p>
+              <p><strong>(c)</strong> Select headings → go to <strong>Home → Alignment</strong> group → click <strong>Middle Align</strong> (vertical) and <strong>Center</strong> (horizontal).</p>
+            </div>
+            <div class="bilingual-col--hi hindi-text" lang="hi">
+              <span class="lang-kicker">सरल हिंदी — अंक विभाजन (2 + 1.5 + 1.5 = 5 अंक)</span>
+              <p><strong>(क)</strong> गुणन अनुपात (<span class="formula-code">10 ÷ 5 = 2</span>) समझने के लिए Excel को <strong>दो प्रारंभिक संख्याएँ</strong> (<span class="formula-code">5</span> और <span class="formula-code">10</span>) चाहिए। <span class="formula-code">A1:A2</span> चुनें, फ़िल हैंडल को <strong>दाएँ माउस बटन</strong> से नीचे खींचें और <strong>Growth Trend</strong> चुनें—<span class="formula-code">5, 10, 20, 40…</span> बनेगा।</p>
+              <p><strong>(ख)</strong> <span class="formula-code">=TODAY()</span> केवल आज की दिनांक डालता है, जबकि <span class="formula-code">=NOW()</span> दिनांक और समय दोनों दिखाता है।</p>
+              <p><strong>(ग)</strong> हेडिंग चुनें → <strong>Home → Alignment</strong> ग्रुप → <strong>Middle Align</strong> (ऊर्ध्वाधर) और <strong>Center</strong> (क्षैतिज) बटन दबाएँ।</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q17" onchange="toggleMastered('q17')">
+          <span>Mark Q17 Mastered / मैंने Q17 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- Q18: CASE STUDY 2 (SALES BONUS $B$1 & TABLE OR NETWORKDAYS & FONT) -->
+    <!-- =================================================================== -->
+    <article class="question-block" id="q18">
+      <div class="question-header">
+        <span class="step-badge">Q18</span>
+        <span class="status-tag">5 Marks • Case Study 2 (Main + OR)</span>
+        <span class="status-tag status-tag--positive" id="badge-q18" hidden>Mastered</span>
+      </div>
+      <h2>Case Study 2: Sales Bonus Sheet (<span class="formula-code">$B$1</span> &amp; Table) — OR — Project Workdays (<span class="formula-code">NETWORKDAYS</span> &amp; Font)</h2>
+
+      <div class="bilingual-wrapper">
+        <div class="bilingual-grid">
+          <div class="bilingual-col--en">
+            <span class="lang-kicker">English — Main &amp; OR Case Studies</span>
+            <p><strong>Main Case Study (Sales Bonus Sheet, 5M):</strong> Cell <span class="formula-code">B1</span> stores a fixed festival bonus of <strong>₹500</strong>. Cells <span class="formula-code">A2:C7</span> hold the sales table with headers in Row 2 (<span class="formula-code">Base Sales</span> in <span class="formula-code">A3:A7</span>, <span class="formula-code">Total Pay</span> in <span class="formula-code">C3:C7</span>).</p>
+            <ul>
+              <li><strong>(a)</strong> Write the formula for <span class="formula-code">C3</span> so dragging down to <span class="formula-code">C7</span> always adds the fixed bonus in <span class="formula-code">B1</span>. <em>(2M)</em></li>
+              <li><strong>(b)</strong> Explain the exact error that occurs if you omit the <span class="formula-code">$</span> signs and write <span class="formula-code">=A3+B1</span>. <em>(1.5M)</em></li>
+              <li><strong>(c)</strong> Write the steps to convert <span class="formula-code">A2:C7</span> into a structured Excel Table. <em>(1.5M)</em></li>
+            </ul>
+            <p><strong>— OR Case Study (Project Workdays &amp; Formatting, 5M):</strong> Start Date is in <span class="formula-code">D2</span> and End Date is in <span class="formula-code">E2</span>. (a) Write the function to count working days excluding weekends and give its Ribbon path <em>(2.5M)</em>. (b) Write the <span class="formula-code">Home → Font</span> steps to format the header row in <strong>Calibri</strong>, size <strong>12</strong>, and <strong>Blue</strong> color <em>(2.5M)</em>.</p>
+          </div>
+          <div class="bilingual-col--hi hindi-text" lang="hi">
+            <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा (OR) केस स्टडी</span>
+            <p><strong>मुख्य केस स्टडी (सेल्स बोनस शीट, 5 अंक):</strong> सेल <span class="formula-code">B1</span> में निश्चित बोनस <strong>₹500</strong> लिखा है। <span class="formula-code">A2:C7</span> में डेटा है (पंक्ति 2 में हेडर, <span class="formula-code">A3:A7</span> में मूल राशि, <span class="formula-code">C3:C7</span> में कुल राशि)।</p>
+            <ul>
+              <li><strong>(क)</strong> <span class="formula-code">C3</span> के लिए वह फ़ॉर्मूला लिखें जिसे <span class="formula-code">C7</span> तक खींचने पर हमेशा <span class="formula-code">B1</span> का ₹500 बोनस जुड़े। <em>(2 अंक)</em></li>
+              <li><strong>(ख)</strong> यदि <span class="formula-code">$</span> चिह्न हटाकर <span class="formula-code">=A3+B1</span> लिखें, तो कौन-सी गलती होगी? <em>(1.5 अंक)</em></li>
+              <li><strong>(ग)</strong> <span class="formula-code">A2:C7</span> को संरचित Excel Table में बदलने के चरण लिखिए। <em>(1.5 अंक)</em></li>
+            </ul>
+            <p><strong>— अथवा केस स्टडी (कार्यदिवस व फ़ॉन्ट, 5 अंक):</strong> आरंभ तिथि <span class="formula-code">D2</span> और अंतिम तिथि <span class="formula-code">E2</span> में है। (क) सप्ताहांत छोड़कर कार्यदिवस गिनने का फ़ंक्शन व रिबन पथ लिखें <em>(2.5 अंक)</em>। (ख) <span class="formula-code">Home → Font</span> से हेडर को <strong>Calibri</strong>, आकार <strong>12</strong>, <strong>नीले</strong> रंग में करने के चरण लिखें <em>(2.5 अंक)</em>।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 8: BREAK-IT BONUS SIMULATOR + OR CASE CHECKER -->
+      <div class="lab-box" aria-labelledby="lab8-title">
+        <div class="lab-header">
+          <h3 id="lab8-title">Try-Changing-It Lab 8: Break the Sales Bonus Sheet (With vs. Without <span class="formula-code">$</span>)</h3>
+          <span class="hint">Toggle between Correct Absolute (<span class="formula-code">$B$1</span>) and Broken Relative (<span class="formula-code">B1</span>), edit the Bonus in <span class="formula-code">B1</span>, and convert <span class="formula-code">A2:C7</span> to a Table!</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="cs2-bonus">Fixed Bonus in Cell B1 (₹):</label>
+            <input type="number" class="field-input" id="cs2-bonus" value="500" step="50" oninput="updateCS2()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cs2-mode">Formula Mode in C3:C7:</label>
+            <select class="field-select" id="cs2-mode" onchange="updateCS2()">
+              <option value="abs" selected>Correct: =A3+$B$1 (Absolute Lock)</option>
+              <option value="rel">Broken: =A3+B1 (Forgot $ signs!)</option>
+            </select>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="cs2-table" onchange="updateCS2()">
+            <span>Part (c) Convert A2:C7 to Table (Ctrl + T)</span>
+          </label>
+        </div>
+
+        <div class="lab-split">
+          <div class="excel-scroll">
+            <table class="excel-grid" id="cs2-grid" aria-label="Sales Bonus Sheet simulation A1 to C7">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                  <th scope="col">C</th>
+                </tr>
+              </thead>
+              <tbody id="cs2-tbody"></tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="inset" id="cs2-feedback">
+              <strong>Live Formula Audit / फ़ॉर्मूला जाँच:</strong>
+              <p id="cs2-explain-en"></p>
+              <p id="cs2-explain-hi" class="hindi-text" lang="hi"></p>
+            </div>
+            <div class="inset inset--positive" id="cs2-or-preview">
+              <strong>OR Case Study Quick Verifier:</strong>
+              <p style="margin-bottom: var(--space-xs);">If <span class="formula-code">D2 = 01-Dec-2026</span> and <span class="formula-code">E2 = 18-Dec-2026</span>, <span class="formula-code">=NETWORKDAYS(D2, E2)</span> returns <strong>14 workdays</strong> (4 weekend days skipped).</p>
+              <div class="btn-row">
+                <button type="button" class="button button--secondary" onclick="toggleORHeaderFormat()" id="cs2-or-btn">Preview OR Header: Calibri, 12, Blue</button>
+              </div>
+              <div id="cs2-or-sample" class="fmt-cell-preview fmt-font-calibri fmt-size-11 fmt-color-black" style="border: 1px solid var(--outline-variant); height: auto; padding: var(--space-sm);">
+                Project Name | Start Date (D2) | End Date (E2) | Workdays
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="model-answer">
+        <summary>View 5-Mark Exam Model Answer (Q18 Main + OR) / परीक्षा के लिए 5-अंक मॉडल उत्तर देखें</summary>
+        <div class="bilingual-wrapper">
+          <div class="bilingual-grid">
+            <div class="bilingual-col--en">
+              <span class="lang-kicker">English — Main &amp; OR Answers</span>
+              <p><strong>Main (a) [2M]:</strong> Formula in <span class="formula-code">C3</span>: <span class="formula-code">=A3+$B$1</span> (locks ₹500 bonus in <span class="formula-code">B1</span> while <span class="formula-code">A3</span> updates to <span class="formula-code">A4…A7</span>).</p>
+              <p><strong>Main (b) [1.5M]:</strong> Writing <span class="formula-code">=A3+B1</span> without <span class="formula-code">$</span> uses Relative Reference. Dragging to <span class="formula-code">C4</span> changes it to <span class="formula-code">=A4+B2</span>, which misses the ₹500 in <span class="formula-code">B1</span> and reads <span class="formula-code">B2</span> (header text causing <span class="formula-code">#VALUE!</span> or empty/0 in other cells), giving wrong totals!</p>
+              <p><strong>Main (c) [1.5M]:</strong> Select <span class="formula-code">A2:C7</span> → press <span class="formula-code">Ctrl + T</span> (or <strong>Insert → Table</strong>) → check <strong>"My table has headers"</strong> → click <strong>OK</strong>.</p>
+              <p><strong>OR (a) [2.5M]:</strong> <span class="formula-code">=NETWORKDAYS(D2, E2)</span>. Ribbon path: <strong>Formulas → Function Library → Date &amp; Time → NETWORKDAYS</strong>.</p>
+              <p><strong>OR (b) [2.5M]:</strong> Select header row → in <strong>Home → Font</strong> group: (1) choose <strong>Calibri</strong> in Font dropdown, (2) choose <strong>12</strong> in Font Size dropdown, (3) click <strong>Font Color (A)</strong> arrow and pick <strong>Blue</strong>.</p>
+            </div>
+            <div class="bilingual-col--hi hindi-text" lang="hi">
+              <span class="lang-kicker">सरल हिंदी — मुख्य एवं अथवा उत्तर</span>
+              <p><strong>मुख्य (क) [2 अंक]:</strong> <span class="formula-code">C3</span> में फ़ॉर्मूला: <span class="formula-code">=A3+$B$1</span> (यह <span class="formula-code">B1</span> के ₹500 को लॉक रखता है जबकि <span class="formula-code">A3</span> बदलकर <span class="formula-code">A4…A7</span> होता है)।</p>
+              <p><strong>मुख्य (ख) [1.5 अंक]:</strong> बिना <span class="formula-code">$</span> के <span class="formula-code">=A3+B1</span> लिखने पर रिलेटिव रेफरेंस काम करता है। <span class="formula-code">C4</span> में खींचने पर यह <span class="formula-code">=A4+B2</span> बन जाता है—बोनस <span class="formula-code">B1</span> छूट जाता है और <span class="formula-code">B2</span> जुड़ने से गलत उत्तर (या टेक्स्ट होने पर <span class="formula-code">#VALUE!</span> त्रुटि) आता है।</p>
+              <p><strong>मुख्य (ग) [1.5 अंक]:</strong> <span class="formula-code">A2:C7</span> चुनें → <span class="formula-code">Ctrl + T</span> दबाएँ (या <strong>Insert → Table</strong>) → <strong>"My table has headers"</strong> पर टिक करें → <strong>OK</strong> दबाएँ।</p>
+              <p><strong>अथवा (क) [2.5 अंक]:</strong> फ़ंक्शन: <span class="formula-code">=NETWORKDAYS(D2, E2)</span>। रिबन पथ: <strong>Formulas → Function Library → Date &amp; Time → NETWORKDAYS</strong>।</p>
+              <p><strong>अथवा (ख) [2.5 अंक]:</strong> हेडर पंक्ति चुनें → <strong>Home → Font</strong> ग्रुप में: (1) फ़ॉन्ट से <strong>Calibri</strong>, (2) आकार से <strong>12</strong>, (3) <strong>Font Color (A)</strong> तीर से <strong>नीला (Blue)</strong> रंग चुनें।</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="mastery-bar">
+        <label class="check-label">
+          <input type="checkbox" id="chk-q18" onchange="toggleMastered('q18')">
+          <span>Mark Q18 Mastered / मैंने Q18 समझ लिया</span>
+        </label>
+        <a href="#top">Back to top index</a>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER & SOURCES                                                    -->
+    <!-- =================================================================== -->
+    <footer class="section-divider">
+      <p class="hint">
+        <strong>Source Credit:</strong> Content and marking schemes are compiled from HPBOSE Class 10 Computer Science Unit 4: Digital Data Tabulation (Spreadsheet, MS Excel 2010), Sample Paper 2 &amp; Bilingual Answer Key (unit4-sample-paper-2.pdf) and the HPBOSE 2026–27 Question Paper Distribution Blueprint.
+      </p>
+      <div class="btn-row">
+        <button type="button" class="button button--secondary" id="reset-progress-btn" onclick="resetAllProgress(this)">Reset Study Progress</button>
+        <span class="hint" id="reset-status-msg" aria-live="polite"></span>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =======================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ======================================================================= */
+    var appState = {
+      langMode: 'both',
+      mastered: {
+        q11: false,
+        q12: false,
+        q13: false,
+        q14: false,
+        q15: false,
+        q16: false,
+        q17: false,
+        q18: false
+      },
+      arChoice: ''
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    function setLanguageMode(mode) {
+      appState.langMode = mode;
+      document.body.classList.remove('mode-en', 'mode-hi');
+      if (mode === 'en') document.body.classList.add('mode-en');
+      if (mode === 'hi') document.body.classList.add('mode-hi');
+
+      var btnBoth = document.getElementById('btn-lang-both');
+      var btnEn = document.getElementById('btn-lang-en');
+      var btnHi = document.getElementById('btn-lang-hi');
+      var map = { both: btnBoth, en: btnEn, hi: btnHi };
+      Object.keys(map).forEach(function (k) {
+        var b = map[k];
+        if (!b) return;
+        b.className = (k === mode) ? 'button button--active-option' : 'button button--secondary';
+      });
+      saveState();
+    }
+
+    function toggleMastered(qid) {
+      var chk = document.getElementById('chk-' + qid);
+      if (!chk) return;
+      appState.mastered[qid] = chk.checked;
+      updateMasteryUI();
+      saveState();
+    }
+
+    function updateMasteryUI() {
+      var keys = Object.keys(appState.mastered);
+      var done = 0;
+      keys.forEach(function (k) {
+        var isDone = Boolean(appState.mastered[k]);
+        if (isDone) done++;
+        var chk = document.getElementById('chk-' + k);
+        if (chk) chk.checked = isDone;
+        var badge = document.getElementById('badge-' + k);
+        if (badge) badge.hidden = !isDone;
+      });
+      var counter = document.getElementById('mastery-counter');
+      if (counter) counter.textContent = done + ' / ' + keys.length + ' Mastered';
+      var hint = document.getElementById('mastery-hint');
+      if (hint) {
+        hint.textContent = (done === keys.length)
+          ? `All Sections C & D topics mastered! You are ready for the exam.`
+          : `Tick each question below once you test its simulator.`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Study Progress`;
+      Object.keys(appState.mastered).forEach(function (k) {
+        appState.mastered[k] = false;
+      });
+      appState.arChoice = '';
+      var arBox = document.getElementById('ar-feedback');
+      if (arBox) arBox.hidden = true;
+      updateMasteryUI();
+      saveState();
+      var msg = document.getElementById('reset-status-msg');
+      if (msg) msg.textContent = `Study progress cleared.`;
+    }
+
+    /* =======================================================================
+       LAB 1: LIVE CELL REFERENCE & COPY SIMULATOR (Q11)
+       ======================================================================= */
+    function formatRefToken(colIndex, rowNum, lockType) {
+      var cols = ['A', 'B', 'C', 'D'];
+      var colLetter = cols[colIndex];
+      if (lockType === 'abs') return '$' + colLetter + '$' + rowNum;
+      if (lockType === 'col') return '$' + colLetter + rowNum;
+      if (lockType === 'row') return colLetter + '$' + rowNum;
+      return colLetter + rowNum;
+    }
+
+    function shiftCoord(baseColIdx, baseRow, lockType, dCol, dRow) {
+      var newCol = (lockType === 'abs' || lockType === 'col') ? baseColIdx : baseColIdx + dCol;
+      var newRow = (lockType === 'abs' || lockType === 'row') ? baseRow : baseRow + dRow;
+      return { col: newCol, row: newRow };
+    }
+
+    function getCellNumeric(colIdx, rowNum) {
+      var cols = ['A', 'B', 'C', 'D'];
+      if (colIdx < 0 || colIdx > 1 || rowNum < 1 || rowNum > 3) return 0;
+      var el = document.getElementById('ref-val-' + cols[colIdx] + rowNum);
+      var v = el ? parseFloat(el.value) : 0;
+      return isNaN(v) ? 0 : v;
+    }
+
+    function applyRefPreset(preset) {
+      var m1 = document.getElementById('ref-mode-1');
+      var m2 = document.getElementById('ref-mode-2');
+      var tgt = document.getElementById('ref-target');
+      if (!m1 || !m2 || !tgt) return;
+      if (preset === 'rel') { m1.value = 'rel'; m2.value = 'rel'; tgt.value = 'C2'; }
+      if (preset === 'abs') { m1.value = 'abs'; m2.value = 'rel'; tgt.value = 'C2'; }
+      if (preset === 'mixRow') { m1.value = 'rel'; m2.value = 'row'; tgt.value = 'C2'; }
+      if (preset === 'mixCol') { m1.value = 'col'; m2.value = 'rel'; tgt.value = 'D1'; }
+      updateRefLab();
+    }
+
+    function selectRefTarget(cellId) {
+      var tgt = document.getElementById('ref-target');
+      if (tgt) {
+        tgt.value = cellId;
+        updateRefLab();
+      }
+    }
+
+    function updateRefLab() {
+      var m1El = document.getElementById('ref-mode-1');
+      var m2El = document.getElementById('ref-mode-2');
+      var tgtEl = document.getElementById('ref-target');
+      if (!m1El || !m2El || !tgtEl) return;
+
+      var m1 = m1El.value;
+      var m2 = m2El.value;
+      var targetId = tgtEl.value;
+
+      var targets = {
+        C1: { dCol: 0, dRow: 0 },
+        C2: { dCol: 0, dRow: 1 },
+        C3: { dCol: 0, dRow: 2 },
+        D1: { dCol: 1, dRow: 0 },
+        D2: { dCol: 1, dRow: 1 }
+      };
+
+      var cols = ['A', 'B', 'C', 'D'];
+      Object.keys(targets).forEach(function (cid) {
+        var delta = targets[cid];
+        var p1 = shiftCoord(0, 1, m1, delta.dCol, delta.dRow);
+        var p2 = shiftCoord(1, 1, m2, delta.dCol, delta.dRow);
+        var t1 = formatRefToken(p1.col, p1.row, m1);
+        var t2 = formatRefToken(p2.col, p2.row, m2);
+        var sum = getCellNumeric(p1.col, p1.row) + getCellNumeric(p2.col, p2.row);
+        var cellEl = document.getElementById('ref-grid-' + cid);
+        if (cellEl) {
+          cellEl.textContent = sum + ' (' + '=' + t1 + '+' + t2 + ')';
+          cellEl.classList.remove('excel-cell-selected');
+          if (cid === targetId) cellEl.classList.add('excel-cell-selected');
+        }
+      });
+
+      var d = targets[targetId];
+      var p1Sel = shiftCoord(0, 1, m1, d.dCol, d.dRow);
+      var p2Sel = shiftCoord(1, 1, m2, d.dCol, d.dRow);
+      var tok1 = formatRefToken(p1Sel.col, p1Sel.row, m1);
+      var tok2 = formatRefToken(p2Sel.col, p2Sel.row, m2);
+      var origin1 = formatRefToken(0, 1, m1);
+      var origin2 = formatRefToken(1, 1, m2);
+
+      var activeSpan = document.getElementById('ref-active-cell');
+      if (activeSpan) activeSpan.textContent = targetId;
+
+      var fDisplay = document.getElementById('ref-formula-display');
+      if (fDisplay) {
+        fDisplay.innerHTML = `=<span class="${m1 === 'rel' ? 'tok-rel' : 'tok-lock'}">${tok1}</span>+<span class="${m2 === 'rel' ? 'tok-rel' : 'tok-lock'}">${tok2}</span>`;
+      }
+
+      var expEn = document.getElementById('ref-explain-en');
+      var expHi = document.getElementById('ref-explain-hi');
+      var val1 = getCellNumeric(p1Sel.col, p1Sel.row);
+      var val2 = getCellNumeric(p2Sel.col, p2Sel.row);
+      var colName1 = cols[p1Sel.col] + p1Sel.row;
+      var colName2 = cols[p2Sel.col] + p2Sel.row;
+
+      if (expEn) {
+        expEn.innerHTML = `Origin formula in <code>C1</code> is <code>=${origin1}+${origin2}</code>. Copying to <strong>${targetId}</strong> shifts <strong>+${d.dRow} row(s)</strong> and <strong>+${d.dCol} column(s)</strong>. Any part with <code>$</code> stayed locked! Result: <code>${colName1}</code> (${val1}) + <code>${colName2}</code> (${val2}) = <strong>${val1 + val2}</strong>.`;
+      }
+      if (expHi) {
+        expHi.innerHTML = `<code>C1</code> का मूल फ़ॉर्मूला <code>=${origin1}+${origin2}</code> है। <strong>${targetId}</strong> में कॉपी करने पर <strong>+${d.dRow} पंक्ति</strong> और <strong>+${d.dCol} कॉलम</strong> का बदलाव हुआ। जिस भाग में <code>$</code> लगा है वह लॉक रहा! परिणाम: <code>${colName1}</code> (${val1}) + <code>${colName2}</code> (${val2}) = <strong>${val1 + val2}</strong>।`;
+      }
+    }
+
+    /* =======================================================================
+       LAB 2: AUTO FILL & GROWTH TREND SIMULATOR (Q12)
+       ======================================================================= */
+    function applyTrendPreset(a1, a2, mode, single) {
+      var el1 = document.getElementById('trend-a1');
+      var el2 = document.getElementById('trend-a2');
+      var elM = document.getElementById('trend-mode');
+      var elS = document.getElementById('trend-single');
+      if (el1) el1.value = a1;
+      if (el2) el2.value = a2;
+      if (elM) elM.value = mode;
+      if (elS) elS.checked = single;
+      updateTrendLab();
+    }
+
+    function updateTrendLab() {
+      var el1 = document.getElementById('trend-a1');
+      var el2 = document.getElementById('trend-a2');
+      var elM = document.getElementById('trend-mode');
+      var elS = document.getElementById('trend-single');
+      var tbody = document.getElementById('trend-tbody');
+      var bars = document.getElementById('trend-bars');
+      var expEn = document.getElementById('trend-explain-en');
+      var expHi = document.getElementById('trend-explain-hi');
+      if (!el1 || !el2 || !elM || !elS || !tbody || !bars) return;
+
+      var a1 = parseFloat(el1.value);
+      if (isNaN(a1)) a1 = 1;
+      var isSingle = elS.checked;
+      el2.disabled = isSingle;
+      var a2 = isSingle ? a1 : parseFloat(el2.value);
+      if (isNaN(a2)) a2 = 2;
+      var mode = elM.value;
+
+      var vals = [];
+      var notes = [];
+      var ratio = (a1 !== 0) ? (a2 / a1) : 1;
+      var diff = a2 - a1;
+
+      for (var i = 0; i < 10; i++) {
+        if (i === 0) {
+          vals.push(a1);
+          notes.push(`1st starting number`);
+        } else if (i === 1 && !isSingle) {
+          vals.push(a2);
+          notes.push(`2nd starting number`);
+        } else if (isSingle) {
+          vals.push(a1);
+          notes.push(mode === 'left' ? `Left-drag repeats single number` : `Needs 2nd number for step!`);
+        } else if (mode === 'growth') {
+          var nextG = vals[i - 1] * ratio;
+          vals.push(nextG);
+          notes.push(`Previous × ${Number(ratio.toFixed(2))}`);
+        } else {
+          var nextL = vals[i - 1] + diff;
+          vals.push(nextL);
+          notes.push(`Previous ${diff >= 0 ? '+ ' + diff : diff}`);
+        }
+      }
+
+      var rowsHtml = '';
+      for (var r = 0; r < 10; r++) {
+        var dispVal = Number.isInteger(vals[r]) ? vals[r] : Number(vals[r].toFixed(2));
+        rowsHtml += `<tr><th scope="row" class="excel-row-num">A${r + 1}</th><td><strong>${dispVal}</strong></td><td>${notes[r]}</td></tr>`;
+      }
+      tbody.innerHTML = rowsHtml;
+
+      var maxVal = Math.max.apply(null, vals.map(function (v) { return Math.abs(v); }));
+      if (maxVal === 0) maxVal = 1;
+      var barsHtml = '';
+      for (var b = 0; b < 10; b++) {
+        var pct = Math.max(2, Math.round((Math.abs(vals[b]) / maxVal) * 100));
+        var dVal = Number.isInteger(vals[b]) ? vals[b] : Number(vals[b].toFixed(1));
+        var cls = (mode === 'growth' && !isSingle) ? 'trend-bar-fill' : 'trend-bar-fill trend-bar-fill--linear';
+        barsHtml += `<div class="trend-bar-row"><span>A${b + 1}</span><div class="trend-bar-track"><div class="${cls}" style="width: ${pct}%;"></div></div><span>${dVal}</span></div>`;
+      }
+      bars.innerHTML = barsHtml;
+
+      if (expEn && expHi) {
+        if (isSingle) {
+          expEn.innerHTML = `<strong>Trap Alert:</strong> With only ONE number (<code>${a1}</code>), Excel cannot find a step difference or multiplication ratio—Left-dragging just copies <code>${a1}</code> down!`;
+          expHi.innerHTML = `<strong>चेतावनी:</strong> केवल एक संख्या (<code>${a1}</code>) देने पर Excel अंतर या गुणक नहीं समझ पाता—बाएँ बटन से खींचने पर केवल <code>${a1}</code> ही दोहराया जाएगा।`;
+        } else if (mode === 'growth') {
+          expEn.innerHTML = `<strong>Growth Trend (Right-Drag):</strong> Excel divided <code>A2 ÷ A1 = ${a2} ÷ ${a1} = ${Number(ratio.toFixed(2))}</code>, then multiplied each cell by <strong>${Number(ratio.toFixed(2))}</strong>.`;
+          expHi.innerHTML = `<strong>ग्रोथ ट्रेंड (दायाँ ड्रैग):</strong> Excel ने <code>A2 ÷ A1 = ${a2} ÷ ${a1} = ${Number(ratio.toFixed(2))}</code> अनुपात निकाला और हर सेल को <strong>${Number(ratio.toFixed(2))}</strong> से गुणा किया।`;
+        } else {
+          expEn.innerHTML = `<strong>Linear Trend (${mode === 'left' ? 'Left-Drag' : 'Right-Drag'}):</strong> Excel found the difference <code>A2 − A1 = ${a2} − ${a1} = ${diff}</code>, then added <strong>${diff}</strong> at every step.`;
+          expHi.innerHTML = `<strong>लीनियर ट्रेंड:</strong> Excel ने अंतर <code>A2 − A1 = ${a2} − ${a1} = ${diff}</code> निकाला और हर चरण में <strong>${diff}</strong> जोड़ा।`;
+        }
+      }
+    }
+
+    /* =======================================================================
+       LAB 3: DELETE CELLS VS DELETE KEY & INSERT CELLS (Q13)
+       ======================================================================= */
+    var baseCellGrid = [
+      ['Item', 'Q1', 'Q2', 'Q3'],
+      ['Pen', '45', '60', '75'],
+      ['Book', '80', '95', '110'],
+      ['Bag', '120', '135', '150']
+    ];
+    var currentCellGrid = [];
+    var selectedCellPos = { r: 1, c: 1 };
+    var shiftedCellsMap = {};
+
+    function cloneBaseGrid() {
+      return baseCellGrid.map(function (row) { return row.slice(); });
+    }
+
+    function selectGridCell(r, c) {
+      selectedCellPos = { r: r, c: c };
+      renderCellLab();
+    }
+
+    function resetCellLab() {
+      currentCellGrid = cloneBaseGrid();
+      selectedCellPos = { r: 1, c: 1 };
+      shiftedCellsMap = {};
+      renderCellLab();
+      var en = document.getElementById('cell-lab-en');
+      var hi = document.getElementById('cell-lab-hi');
+      if (en) en.textContent = `Grid reset. Selected cell is B2 (value 45). Try Delete Key vs. Delete Cells vs. Insert Cells!`;
+      if (hi) hi.textContent = `तालिका रीसेट हो गई। अभी B2 (मान 45) चयनित है। Delete कुंजी और Delete/Insert Cells का अंतर आज़माएँ।`;
+    }
+
+    function runCellAction(action) {
+      currentCellGrid = cloneBaseGrid();
+      shiftedCellsMap = {};
+      var r = selectedCellPos.r;
+      var c = selectedCellPos.c;
+      var cols = ['A', 'B', 'C', 'D'];
+      var addr = cols[c] + (r + 1);
+      var enMsg = '';
+      var hiMsg = '';
+
+      if (action === 'del_key') {
+        currentCellGrid[r][c] = '';
+        enMsg = `Delete Key pressed on ${addr}: Only the value inside ${addr} was erased. The cell box stayed in place and NO surrounding cells shifted!`;
+        hiMsg = `${addr} पर Delete कुंजी दबाने से केवल सेल का डेटा मिटा। सेल का डिब्बा वहीं रहा और कोई भी पास का सेल नहीं खिसका!`;
+      } else if (action === 'del_left') {
+        for (var j = c; j < 3; j++) {
+          currentCellGrid[r][j] = currentCellGrid[r][j + 1];
+          shiftedCellsMap[r + ',' + j] = '←';
+        }
+        currentCellGrid[r][3] = '';
+        enMsg = `Delete Cells → Shift cells left (Default): Cell ${addr} was removed and right-side cells pulled LEFT (←) to fill the gap.`;
+        hiMsg = `Delete Cells → Shift cells left (डिफ़ॉल्ट): ${addr} हटा दिया गया और दाएँ तरफ़ के सेल बाएँ (←) खिसक गए।`;
+      } else if (action === 'del_up') {
+        for (var i = r; i < 3; i++) {
+          currentCellGrid[i][c] = currentCellGrid[i + 1][c];
+          shiftedCellsMap[i + ',' + c] = '↑';
+        }
+        currentCellGrid[3][c] = '';
+        enMsg = `Delete Cells → Shift cells up: Cell ${addr} was removed and cells below it moved UP (↑) to fill the gap.`;
+        hiMsg = `Delete Cells → Shift cells up: ${addr} हटा दिया गया और नीचे के सेल ऊपर (↑) खिसक गए।`;
+      } else if (action === 'del_row') {
+        for (var i2 = r; i2 < 3; i2++) {
+          for (var j2 = 0; j2 < 4; j2++) {
+            currentCellGrid[i2][j2] = currentCellGrid[i2 + 1][j2];
+            shiftedCellsMap[i2 + ',' + j2] = '↑';
+          }
+        }
+        currentCellGrid[3] = ['', '', '', ''];
+        enMsg = `Delete Cells → Entire row: Complete Row ${r + 1} was deleted and lower rows moved UP (↑).`;
+        hiMsg = `Delete Cells → Entire row: पूरी पंक्ति ${r + 1} हट गई और नीचे की पंक्तियाँ ऊपर (↑) खिसक गईं।`;
+      } else if (action === 'del_col') {
+        for (var i3 = 0; i3 < 4; i3++) {
+          for (var j3 = c; j3 < 3; j3++) {
+            currentCellGrid[i3][j3] = currentCellGrid[i3][j3 + 1];
+            shiftedCellsMap[i3 + ',' + j3] = '←';
+          }
+          currentCellGrid[i3][3] = '';
+        }
+        enMsg = `Delete Cells → Entire column: Complete Column ${cols[c]} was deleted and columns on the right shifted LEFT (←).`;
+        hiMsg = `Delete Cells → Entire column: पूरा कॉलम ${cols[c]} हट गया और दाएँ के कॉलम बाएँ (←) खिसक गए।`;
+      } else if (action === 'ins_down') {
+        for (var i4 = 3; i4 > r; i4--) {
+          currentCellGrid[i4][c] = currentCellGrid[i4 - 1][c];
+          shiftedCellsMap[i4 + ',' + c] = '↓';
+        }
+        currentCellGrid[r][c] = '[NEW]';
+        enMsg = `Insert Cells → Shift cells down (Default for Insert!): A blank cell was inserted at ${addr}, pushing old data DOWN (↓).`;
+        hiMsg = `Insert Cells → Shift cells down (Insert का डिफ़ॉल्ट!): ${addr} पर नया खाली सेल बना और पुराना डेटा नीचे (↓) खिसक गया।`;
+      } else if (action === 'ins_right') {
+        for (var j4 = 3; j4 > c; j4--) {
+          currentCellGrid[r][j4] = currentCellGrid[r][j4 - 1];
+          shiftedCellsMap[r + ',' + j4] = '→';
+        }
+        currentCellGrid[r][c] = '[NEW]';
+        enMsg = `Insert Cells → Shift cells right: A blank cell was inserted at ${addr}, pushing existing row cells RIGHT (→).`;
+        hiMsg = `Insert Cells → Shift cells right: ${addr} पर नया खाली सेल बना और दाएँ का डेटा आगे (→) खिसक गया।`;
+      } else if (action === 'ins_row') {
+        for (var i5 = 3; i5 > r; i5--) {
+          for (var j5 = 0; j5 < 4; j5++) {
+            currentCellGrid[i5][j5] = currentCellGrid[i5 - 1][j5];
+            shiftedCellsMap[i5 + ',' + j5] = '↓';
+          }
+        }
+        currentCellGrid[r] = ['[NEW]', '[NEW]', '[NEW]', '[NEW]'];
+        enMsg = `Insert Cells → Entire row: A blank row was inserted at Row ${r + 1}, pushing all lower rows DOWN (↓).`;
+        hiMsg = `Insert Cells → Entire row: पंक्ति ${r + 1} पर पूरी नई पंक्ति जुड़ी और नीचे की पंक्तियाँ नीचे (↓) खिसक गईं।`;
+      } else if (action === 'ins_col') {
+        for (var i6 = 0; i6 < 4; i6++) {
+          for (var j6 = 3; j6 > c; j6--) {
+            currentCellGrid[i6][j6] = currentCellGrid[i6][j6 - 1];
+            shiftedCellsMap[i6 + ',' + j6] = '→';
+          }
+          currentCellGrid[i6][c] = '[NEW]';
+        }
+        enMsg = `Insert Cells → Entire column: A blank column was inserted at Column ${cols[c]}, pushing right-side columns RIGHT (→).`;
+        hiMsg = `Insert Cells → Entire column: कॉलम ${cols[c]} पर पूरा नया कॉलम जुड़ा और दाएँ के कॉलम आगे (→) खिसक गए।`;
+      }
+
+      renderCellLab();
+      var en = document.getElementById('cell-lab-en');
+      var hi = document.getElementById('cell-lab-hi');
+      if (en) en.textContent = enMsg;
+      if (hi) hi.textContent = hiMsg;
+    }
+
+    function renderCellLab() {
+      var tbody = document.getElementById('cell-lab-tbody');
+      var lbl = document.getElementById('cell-lab-selected-label');
+      if (!tbody) return;
+      var cols = ['A', 'B', 'C', 'D'];
+      if (lbl) lbl.textContent = cols[selectedCellPos.c] + (selectedCellPos.r + 1);
+
+      var html = '';
+      for (var r = 0; r < 4; r++) {
+        html += `<tr><th scope="row" class="excel-row-num">${r + 1}</th>`;
+        for (var c = 0; c < 4; c++) {
+          var cls = 'excel-cell-clickable';
+          if (r === selectedCellPos.r && c === selectedCellPos.c) cls += ' excel-cell-selected';
+          else if (shiftedCellsMap[r + ',' + c]) cls += ' excel-cell-shifted';
+          var arrow = shiftedCellsMap[r + ',' + c] ? ` ${shiftedCellsMap[r + ',' + c]}` : '';
+          var val = currentCellGrid[r][c] === '' ? '—' : currentCellGrid[r][c];
+          html += `<td class="${cls}" onclick="selectGridCell(${r}, ${c})">${val}${arrow}</td>`;
+        }
+        html += `</tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    /* =======================================================================
+       LAB 4: HOME TAB FORMATTING & ALIGNMENT STUDIO (Q14)
+       ======================================================================= */
+    function applyFmtPreset(preset) {
+      var font = document.getElementById('fmt-font');
+      var size = document.getElementById('fmt-size');
+      var fcolor = document.getElementById('fmt-fcolor');
+      var fill = document.getElementById('fmt-fill');
+      var border = document.getElementById('fmt-border');
+      var halign = document.getElementById('fmt-halign');
+      var valign = document.getElementById('fmt-valign');
+      if (!font || !size || !fcolor || !fill || !border || !halign || !valign) return;
+
+      if (preset === 'q14') {
+        font.value = 'calibri'; size.value = '11'; fcolor.value = 'black';
+        fill.value = 'yellow'; border.value = 'all'; halign.value = 'left'; valign.value = 'bottom';
+      } else if (preset === 'q17c') {
+        font.value = 'calibri'; size.value = '12'; fcolor.value = 'black';
+        fill.value = 'blue'; border.value = 'all'; halign.value = 'center'; valign.value = 'middle';
+      } else if (preset === 'q18or') {
+        font.value = 'calibri'; size.value = '12'; fcolor.value = 'blue';
+        fill.value = 'none'; border.value = 'all'; halign.value = 'left'; valign.value = 'middle';
+      } else {
+        font.value = 'calibri'; size.value = '11'; fcolor.value = 'black';
+        fill.value = 'none'; border.value = 'none'; halign.value = 'left'; valign.value = 'bottom';
+      }
+      updateFmtLab();
+    }
+
+    function updateFmtLab() {
+      var font = document.getElementById('fmt-font');
+      var size = document.getElementById('fmt-size');
+      var fcolor = document.getElementById('fmt-fcolor');
+      var fill = document.getElementById('fmt-fill');
+      var border = document.getElementById('fmt-border');
+      var halign = document.getElementById('fmt-halign');
+      var valign = document.getElementById('fmt-valign');
+      var wrap = document.getElementById('fmt-table-wrap');
+      var c1 = document.getElementById('fmt-cell-a1');
+      var c2 = document.getElementById('fmt-cell-b1');
+      var en = document.getElementById('fmt-steps-en');
+      var hi = document.getElementById('fmt-steps-hi');
+      if (!font || !size || !fcolor || !fill || !border || !halign || !valign || !wrap || !c1 || !c2) return;
+
+      var cls = [
+        'fmt-cell-preview',
+        'fmt-target',
+        'fmt-font-' + font.value,
+        'fmt-size-' + size.value,
+        'fmt-color-' + fcolor.value,
+        'fmt-fill-' + fill.value,
+        'fmt-h-' + halign.value,
+        'fmt-v-' + valign.value
+      ].join(' ');
+      c1.className = cls;
+      c2.className = cls;
+
+      wrap.className = 'excel-scroll fmt-border-' + border.value;
+
+      if (en && hi) {
+        en.innerHTML = `<strong>Home → Font:</strong> Font = <em>${font.options[font.selectedIndex].text}</em>, Size = <em>${size.value}</em>, Font Color = <em>${fcolor.value}</em>, Fill Color = <em>${fill.value}</em>, Border = <em>${border.options[border.selectedIndex].text}</em>.<br><strong>Home → Alignment:</strong> Horizontal = <em>${halign.value}</em>, Vertical = <em>${valign.value}</em>.`;
+        hi.innerHTML = `<strong>Home → Font:</strong> फ़ॉन्ट = <em>${font.value}</em>, आकार = <em>${size.value}</em>, रंग = <em>${fcolor.value}</em>, बैकग्राउंड = <em>${fill.value}</em>, बॉर्डर = <em>${border.value}</em>।<br><strong>Home → Alignment:</strong> क्षैतिज = <em>${halign.value}</em>, ऊर्ध्वाधर = <em>${valign.value}</em>।`;
+      }
+    }
+
+    /* =======================================================================
+       LAB 5: DATE, TIME & NETWORKDAYS CALCULATOR (Q15)
+       ======================================================================= */
+    function updateDateLab() {
+      var fnEl = document.getElementById('dt-fn-select');
+      var w1 = document.getElementById('dt-arg1-wrap');
+      var w2 = document.getElementById('dt-arg2-wrap');
+      var w3 = document.getElementById('dt-arg3-wrap');
+      var l1 = document.getElementById('dt-arg1-lbl');
+      var l2 = document.getElementById('dt-arg2-lbl');
+      var l3 = document.getElementById('dt-arg3-lbl');
+      var a1 = document.getElementById('dt-arg1');
+      var a2 = document.getElementById('dt-arg2');
+      var a3 = document.getElementById('dt-arg3');
+      var fOut = document.getElementById('dt-formula-out');
+      var vOut = document.getElementById('dt-value-out');
+      var eOut = document.getElementById('dt-explain-out');
+      if (!fnEl || !w1 || !w2 || !w3 || !a1 || !a2 || !a3 || !fOut || !vOut || !eOut) return;
+
+      var fn = fnEl.value;
+      var showArgs = (fn === 'date' || fn === 'time');
+      w1.hidden = !showArgs;
+      w2.hidden = !showArgs;
+      w3.hidden = !showArgs;
+
+      if (fn === 'today') {
+        fOut.textContent = `=TODAY()`;
+        vOut.textContent = `23-12-2026 (Date only / केवल दिनांक)`;
+        eOut.textContent = `Takes NO arguments. Acts like a calendar—returns today's system date without time.`;
+      } else if (fn === 'now') {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, '0');
+        var mm = String(now.getMinutes()).padStart(2, '0');
+        fOut.textContent = `=NOW()`;
+        vOut.textContent = `23-12-2026 ${hh}:${mm} (Date + Time दोनों)`;
+        eOut.textContent = `Takes NO arguments. Acts like a digital clock with a calendar—returns BOTH date and current time.`;
+      } else if (fn === 'date') {
+        if (l1) l1.textContent = `Year:`;
+        if (l2) l2.textContent = `Month (1–12):`;
+        if (l3) l3.textContent = `Day (1–31):`;
+        var y = parseInt(a1.value, 10) || 2026;
+        var m = Math.min(12, Math.max(1, parseInt(a2.value, 10) || 12));
+        var d = Math.min(31, Math.max(1, parseInt(a3.value, 10) || 23));
+        if (y < 1900) y = 2026;
+        fOut.textContent = `=DATE(${y}, ${m}, ${d})`;
+        vOut.textContent = `${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y}`;
+        eOut.textContent = `Creates a valid Excel date from user-supplied Year, Month, and Day numbers.`;
+      } else if (fn === 'time') {
+        if (l1) l1.textContent = `Hour (0–23):`;
+        if (l2) l2.textContent = `Minute (0–59):`;
+        if (l3) l3.textContent = `Second (0–59):`;
+        var h = Math.min(23, Math.max(0, parseInt(a1.value, 10) || 10));
+        var mi = Math.min(59, Math.max(0, parseInt(a2.value, 10) || 30));
+        var s = Math.min(59, Math.max(0, parseInt(a3.value, 10) || 0));
+        if (h > 23) h = 10;
+        fOut.textContent = `=TIME(${h}, ${mi}, ${s})`;
+        var ampm = h >= 12 ? 'PM' : 'AM';
+        var h12 = h % 12 || 12;
+        vOut.textContent = `${h12}:${String(mi).padStart(2, '0')}:${String(s).padStart(2, '0')} ${ampm}`;
+        eOut.textContent = `Creates a valid Excel time value from Hour, Minute, and Second.`;
+      }
+    }
+
+    function updateNetworkdays() {
+      var sEl = document.getElementById('nw-start');
+      var eEl = document.getElementById('nw-end');
+      var hEl = document.getElementById('nw-holiday');
+      var calEl = document.getElementById('nw-calendar');
+      var fEl = document.getElementById('nw-formula-text');
+      var resEl = document.getElementById('nw-result-val');
+      var brkEl = document.getElementById('nw-breakdown');
+      var msgEl = document.getElementById('nw-status-msg');
+      if (!sEl || !eEl || !hEl || !calEl || !fEl || !resEl || !brkEl) return;
+
+      var sDay = parseInt((sEl.value || '2026-12-01').split('-')[2], 10);
+      var eDay = parseInt((eEl.value || '2026-12-18').split('-')[2], 10);
+      var useHol = hEl.checked;
+      var holidays = useHol ? { 10: true, 25: true } : {};
+
+      if (eDay < sDay) {
+        resEl.textContent = `Check dates!`;
+        if (msgEl) msgEl.className = 'inset inset--error';
+        brkEl.textContent = `End Date (E2) must be on or after Start Date (D2).`;
+        return;
+      }
+      if (msgEl) msgEl.className = 'inset';
+
+      fEl.textContent = useHol ? `=NETWORKDAYS(D2, E2, F2:F3)` : `=NETWORKDAYS(D2, E2)`;
+
+      // Dec 1, 2026 is Tuesday (index 2 in Sun..Sat -> 1 in Mon..Sun)
+      var dayHeaders = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      var html = '';
+      dayHeaders.forEach(function (dh) {
+        html += `<div class="cal-day-hdr">${dh}</div>`;
+      });
+      // Blank cell for Monday Nov 30
+      html += `<div class="cal-day cal-day--out"><span>—</span></div>`;
+
+      var totalInRange = 0;
+      var weekends = 0;
+      var holSkipped = 0;
+      var workdays = 0;
+
+      for (var d = 1; d <= 31; d++) {
+        var dt = new Date(2026, 11, d);
+        var dow = dt.getDay(); // 0=Sun, 6=Sat
+        var inRange = (d >= sDay && d <= eDay);
+        var cls = 'cal-day';
+        var tag = '';
+
+        if (!inRange) {
+          cls += ' cal-day--out';
+        } else {
+          totalInRange++;
+          if (dow === 0 || dow === 6) {
+            cls += ' cal-day--weekend';
+            tag = 'Wknd';
+            weekends++;
+          } else if (holidays[d]) {
+            cls += ' cal-day--holiday';
+            tag = 'Hol';
+            holSkipped++;
+          } else {
+            cls += ' cal-day--work';
+            tag = 'Work';
+            workdays++;
+          }
+        }
+        html += `<div class="${cls}"><span>${d}</span>${tag ? `<span class="cal-sub">${tag}</span>` : ''}</div>`;
+      }
+      calEl.innerHTML = html;
+      resEl.textContent = `${workdays} Workdays`;
+      brkEl.textContent = `${totalInRange} calendar days − ${weekends} weekend days − ${holSkipped} holiday(s) = ${workdays} working days.`;
+    }
+
+    /* =======================================================================
+       LAB 6: ASSERTION-REASON & EXCEL TABLES (Q16)
+       ======================================================================= */
+    var tableExtraRow = false;
+
+    function checkAR(choice) {
+      appState.arChoice = choice;
+      saveState();
+      var box = document.getElementById('ar-feedback');
+      if (!box) return;
+      box.hidden = false;
+      if (choice === 'A') {
+        box.className = 'inset inset--positive';
+        box.innerHTML = `<strong>Correct — Option (A)!</strong> Both Assertion (A) and Reason (R) are true, and (R) directly explains why converting a range with <code>Ctrl + T</code> speeds up work.<br><span class="hindi-text" lang="hi"><strong>सही — विकल्प (A)!</strong> कथन (A) और कारण (R) दोनों सत्य हैं और (R), (A) की सही व्याख्या करता है।</span>`;
+      } else {
+        box.className = 'inset inset--error';
+        box.innerHTML = `<strong>Not quite (${choice}).</strong> Notice that (R) tells <em>how</em> Excel Tables work (filter arrows + auto-expanding rows), which is the exact reason why (A) is true! Try Option <strong>(A)</strong>.<br><span class="hindi-text" lang="hi"><strong>पुनः सोचें (${choice})।</strong> कारण (R) बताता है कि Excel टेबल क्यों आसान है—इसलिए सही उत्तर <strong>(A)</strong> है।</span>`;
+      }
+    }
+
+    function toggleExtraTableRow() {
+      tableExtraRow = !tableExtraRow;
+      var btn = document.getElementById('tbl-add-row-btn');
+      if (btn) btn.textContent = tableExtraRow ? 'Remove Row 6' : '+ Add New Row (Row 6)';
+      updateTableLab();
+    }
+
+    function updateTableLab() {
+      var isTbl = document.getElementById('tbl-is-table');
+      var hasHdr = document.getElementById('tbl-has-headers');
+      var grid = document.getElementById('tbl-preview-grid');
+      var tbody = document.getElementById('tbl-preview-tbody');
+      var expEn = document.getElementById('tbl-explain-en');
+      var expHi = document.getElementById('tbl-explain-hi');
+      if (!isTbl || !hasHdr || !grid || !tbody) return;
+
+      var tblOn = isTbl.checked;
+      var hdrOn = hasHdr.checked;
+      hasHdr.disabled = !tblOn;
+
+      grid.className = tblOn ? 'excel-grid excel-table-styled' : 'excel-grid';
+
+      var arrowHtml = tblOn ? `<span class="filter-arrow">▼</span>` : '';
+      var html = '';
+
+      if (tblOn && !hdrOn) {
+        html += `<tr class="tbl-header-row"><th scope="row" class="excel-row-num">1</th><td>Column1 ${arrowHtml}</td><td>Column2 ${arrowHtml}</td><td>Column3 ${arrowHtml}</td></tr>`;
+      }
+      html += `<tr class="${(tblOn && hdrOn) ? 'tbl-header-row' : ''}"><th scope="row" class="excel-row-num">2</th><td>Salesperson ${hdrOn ? arrowHtml : ''}</td><td>Sales ₹ ${hdrOn ? arrowHtml : ''}</td><td>Total (+500) ${hdrOn ? arrowHtml : ''}</td></tr>`;
+      html += `<tr class="${tblOn ? 'tbl-stripe' : ''}"><th scope="row" class="excel-row-num">3</th><td>Asha</td><td>4000</td><td>4500</td></tr>`;
+      html += `<tr><th scope="row" class="excel-row-num">4</th><td>Rohit</td><td>6000</td><td>6500</td></tr>`;
+      html += `<tr class="${tblOn ? 'tbl-stripe' : ''}"><th scope="row" class="excel-row-num">5</th><td>Meera</td><td>5500</td><td>6000</td></tr>`;
+
+      if (tableExtraRow) {
+        var newFormulaResult = tblOn ? '7500 (Auto-filled!)' : '(Empty — must copy manually)';
+        html += `<tr><th scope="row" class="excel-row-num">6</th><td>Kabir</td><td>7000</td><td>${newFormulaResult}</td></tr>`;
+      }
+      tbody.innerHTML = html;
+
+      if (expEn && expHi) {
+        if (!tblOn) {
+          expEn.innerHTML = `<strong>Plain Cell Range:</strong> No filter arrows, no alternating row shading, and adding Row 6 does NOT auto-copy the formula.`;
+          expHi.innerHTML = `<strong>सामान्य सेल रेंज:</strong> कोई फ़िल्टर बटन नहीं, कोई टेबल रंग नहीं, और नई पंक्ति 6 में फ़ॉर्मूला अपने-आप नहीं आएगा।`;
+        } else if (hdrOn) {
+          expEn.innerHTML = `<strong>Excel Table (My table has headers = ON):</strong> Row 2 becomes the structured header with filter arrows (▼), rows get clean stripes, and Row 6 auto-expands!`;
+          expHi.innerHTML = `<strong>Excel टेबल (हेडर टिक है):</strong> पंक्ति 2 में फ़िल्टर तीर (▼) लग गए, पंक्तियों को सुंदर रंग मिला और पंक्ति 6 में फ़ॉर्मूला स्वतः बढ़ गया!`;
+        } else {
+          expEn.innerHTML = `<strong>Notice the mistake!</strong> Because "My table has headers" was UNCHECKED, Excel inserted generic <code>Column1, Column2, Column3</code> above your real headings!`;
+          expHi.innerHTML = `<strong>ध्यान दें!</strong> "My table has headers" से टिक हटाने पर Excel ने आपके असली हेडर के ऊपर नकली <code>Column1, Column2, Column3</code> जोड़ दिए!`;
+        }
+      }
+    }
+
+    /* =======================================================================
+       LAB 7: CASE STUDY 1 SIMULATOR (Q17)
+       ======================================================================= */
+    function updateCS1() {
+      var tr = document.getElementById('cs1-trend');
+      var df = document.getElementById('cs1-datefn');
+      var al = document.getElementById('cs1-align');
+      var ha = document.getElementById('cs1-hdr-a');
+      var hb = document.getElementById('cs1-hdr-b');
+      var v3 = document.getElementById('cs1-v3');
+      var v4 = document.getElementById('cs1-v4');
+      var st = document.getElementById('cs1-stamp');
+      var en = document.getElementById('cs1-diag-en');
+      var hi = document.getElementById('cs1-diag-hi');
+      if (!tr || !df || !al || !ha || !hb || !v3 || !v4 || !st) return;
+
+      if (tr.value === 'growth') {
+        v3.textContent = '20 (×2)';
+        v4.textContent = '40 (×2)';
+      } else {
+        v3.textContent = '15 (+5)';
+        v4.textContent = '20 (+5)';
+      }
+
+      if (df.value === 'today') st.textContent = '=TODAY() → 23-Dec-2026';
+      else if (df.value === 'now') st.textContent = '=NOW() → 23-Dec-2026 10:30';
+      else st.textContent = '=DATE(2026,12,23) → 23-Dec-2026 (Fixed)';
+
+      var alignCls = al.checked
+        ? 'fmt-cell-preview fmt-h-center fmt-v-middle fmt-fill-blue'
+        : 'fmt-cell-preview fmt-h-left fmt-v-bottom';
+      ha.className = alignCls;
+      hb.className = alignCls;
+
+      if (en && hi) {
+        en.innerHTML = `(a) Using <strong>${tr.value === 'growth' ? 'Growth Trend (×2)' : 'Linear Trend (+5)'}</strong> gives <code>5, 10, ${tr.value === 'growth' ? '20, 40' : '15, 20'}</code>. (b) Timestamp uses <code>${df.options[df.selectedIndex].text}</code>. (c) Headings are ${al.checked ? '<strong>Middle + Center aligned</strong>' : 'at default Bottom-Left'}.`;
+        hi.innerHTML = `(क) <strong>${tr.value === 'growth' ? 'Growth Trend (×2)' : 'Linear Trend (+5)'}</strong> से <code>5, 10, ${tr.value === 'growth' ? '20, 40' : '15, 20'}</code> बना। (ख) दिनांक: <code>${df.options[df.selectedIndex].text}</code>। (ग) हेडिंग ${al.checked ? '<strong>Middle + Center</strong> पर हैं' : 'डिफ़ॉल्ट स्थान पर हैं'}।`;
+      }
+    }
+
+    /* =======================================================================
+       LAB 8: CASE STUDY 2 SALES BONUS SHEET & OR PREVIEW (Q18)
+       ======================================================================= */
+    var orFormatApplied = false;
+
+    function toggleORHeaderFormat() {
+      orFormatApplied = !orFormatApplied;
+      var box = document.getElementById('cs2-or-sample');
+      var btn = document.getElementById('cs2-or-btn');
+      if (box) {
+        box.className = orFormatApplied
+          ? 'fmt-cell-preview fmt-font-calibri fmt-size-12 fmt-color-blue'
+          : 'fmt-cell-preview fmt-font-calibri fmt-size-11 fmt-color-black';
+        box.style.height = 'auto';
+        box.style.padding = 'var(--space-sm)';
+      }
+      if (btn) {
+        btn.textContent = orFormatApplied ? 'Reset OR Header Format' : 'Preview OR Header: Calibri, 12, Blue';
+      }
+    }
+
+    function updateCS2() {
+      var bonusEl = document.getElementById('cs2-bonus');
+      var modeEl = document.getElementById('cs2-mode');
+      var tblEl = document.getElementById('cs2-table');
+      var grid = document.getElementById('cs2-grid');
+      var tbody = document.getElementById('cs2-tbody');
+      var fb = document.getElementById('cs2-feedback');
+      var en = document.getElementById('cs2-explain-en');
+      var hi = document.getElementById('cs2-explain-hi');
+      if (!bonusEl || !modeEl || !tblEl || !grid || !tbody || !fb) return;
+
+      var bonus = parseFloat(bonusEl.value);
+      if (isNaN(bonus)) bonus = 500;
+      var isBroken = (modeEl.value === 'rel');
+      var isTbl = tblEl.checked;
+
+      grid.className = isTbl ? 'excel-grid excel-table-styled' : 'excel-grid';
+      var arrow = isTbl ? `<span class="filter-arrow">▼</span>` : '';
+
+      var rows = [
+        { row: 3, a: 2000, bVal: bonus, name: 'Row 3 (Aman)' },
+        { row: 4, a: 3500, bVal: 'Base (text)', name: 'Row 4 (Neha)' },
+        { row: 5, a: 4200, bVal: 0, name: 'Row 5 (Ravi)' },
+        { row: 6, a: 1800, bVal: 0, name: 'Row 6 (Pooja)' },
+        { row: 7, a: 5000, bVal: 0, name: 'Row 7 (Karan)' }
+      ];
+
+      var html = `<tr>
+        <th scope="row" class="excel-row-num">1</th>
+        <td>Bonus ₹</td>
+        <td class="${isBroken ? '' : 'excel-cell-locked'}"><strong>${bonus}</strong></td>
+        <td>(Fixed in B1)</td>
+      </tr>`;
+
+      html += `<tr class="${isTbl ? 'tbl-header-row' : ''}">
+        <th scope="row" class="excel-row-num">2</th>
+        <td>Base Sales (A) ${arrow}</td>
+        <td>Staff Name (B) ${arrow}</td>
+        <td>Total Pay (C) ${arrow}</td>
+      </tr>`;
+
+      var staffNames = ['Aman', 'Neha', 'Ravi', 'Pooja', 'Karan'];
+      rows.forEach(function (item, idx) {
+        var formulaStr = isBroken ? `=A${item.row}+B${item.row - 2}` : `=A${item.row}+$B$1`;
+        var resText = '';
+        var cellCls = '';
+        if (!isBroken) {
+          resText = `₹${item.a + bonus} (${formulaStr})`;
+          cellCls = 'excel-cell-shifted';
+        } else {
+          if (item.row === 3) {
+            resText = `₹${item.a + bonus} (${formulaStr} — lucky!)`;
+          } else if (item.row === 4) {
+            resText = `#VALUE! (${formulaStr} reads B2 text!)`;
+            cellCls = 'excel-cell-error';
+          } else {
+            resText = `₹${item.a} (${formulaStr} — ₹${bonus} LOST!)`;
+            cellCls = 'excel-cell-error';
+          }
+        }
+        var stripeCls = (isTbl && idx % 2 === 0) ? 'tbl-stripe' : '';
+        html += `<tr class="${stripeCls}">
+          <th scope="row" class="excel-row-num">${item.row}</th>
+          <td>${item.a}</td>
+          <td>${staffNames[idx]}</td>
+          <td class="${cellCls}">${resText}</td>
+        </tr>`;
+      });
+
+      tbody.innerHTML = html;
+
+      if (en && hi) {
+        if (!isBroken) {
+          fb.className = 'inset inset--positive';
+          en.innerHTML = `<strong>Correct (Absolute <code>$B$1</code>):</strong> Dragging <code>=A3+$B$1</code> down updates <code>A3 → A4…A7</code> while locking <code>$B$1</code> (₹${bonus}) on every single row!`;
+          hi.innerHTML = `<strong>सही (<code>$B$1</code> लॉक):</strong> नीचे खींचने पर <code>A3 → A4…A7</code> तो बदला, पर <code>$B$1</code> (₹${bonus}) हर पंक्ति में स्थिर रहा!`;
+        } else {
+          fb.className = 'inset inset--error';
+          en.innerHTML = `<strong>Error Without <code>$</code>!</strong> Writing <code>=A3+B1</code> uses Relative Reference. Dragging to <code>C4</code> turns it into <code>=A4+B2</code>, missing ₹${bonus} in <code>B1</code> and reading <code>B2</code> (wrong/empty cells)!`;
+          hi.innerHTML = `<strong>बिना <code>$</code> के गलती!</strong> <code>=A3+B1</code> को नीचे खींचने पर <code>C4</code> में यह <code>=A4+B2</code> बन गया—<code>B1</code> का ₹${bonus} बोनस छूट गया और गलत उत्तर आया!`;
+        }
+      }
+    }
+
+    /* =======================================================================
+       INITIALIZATION
+       ======================================================================= */
+    document.addEventListener('DOMContentLoaded', async function () {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.langMode) appState.langMode = saved.langMode;
+            if (saved.mastered) appState.mastered = Object.assign(appState.mastered, saved.mastered);
+            if (saved.arChoice) {
+              appState.arChoice = saved.arChoice;
+              checkAR(saved.arChoice);
+            }
+          }
+        } catch (err) {
+          /* Ignore shim read fallback */
+        }
+      }
+
+      setLanguageMode(appState.langMode);
+      updateMasteryUI();
+
+      /* Initialize all 8 interactive laboratories */
+      updateRefLab();
+      updateTrendLab();
+      resetCellLab();
+      updateFmtLab();
+      updateDateLab();
+      updateNetworkdays();
+      updateTableLab();
+      updateCS1();
+      updateCS2();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

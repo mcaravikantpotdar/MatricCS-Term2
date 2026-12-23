@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Unit 3 Sample Paper 3 — Sections C &amp; D Bilingual Interactive Explainer (Class 10 CS-203)</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Public+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Handbook Core Surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Handbook Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Handbook Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Handbook Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic Tokens */
+      --positive: #00703c;
+      --positive-bg: #e6f4ea;
+      --warning: #9a4a00;
+      --warning-bg: #fff4e5;
+      --error-bg: #fdecea;
+      --focus: #162e51;
+
+      /* Data Series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* MS Word 2010 Simulation Surface Tokens */
+      --word-chrome: #dce6f4;
+      --word-ribbon-bg: #f1f5fb;
+      --word-ribbon-border: #9eb4d0;
+      --word-blue-bar: #2b579a;
+      --word-blue-bar-text: #ffffff;
+      --word-desk: #d8dee6;
+      --word-highlight-yellow: #fff176;
+      --word-highlight-active: #f59e0b;
+      --word-tint-sky: #dbeafe;
+      --word-tint-mint: #dcfce7;
+      --word-tint-amber: #fef3c7;
+      --word-tint-rose: #ffe4e6;
+      --word-tint-slate: #e2e8f0;
+      --word-watermark-ink: #9aa5b1;
+      --word-wood-1: #d4a373;
+      --word-wood-2: #bc8a5f;
+      --word-marble-1: #f1f5f9;
+      --word-marble-2: #cbd5e1;
+      --word-grad-blue-1: #dbeafe;
+      --word-grad-blue-2: #ffffff;
+      --word-grad-sunset-1: #fde68a;
+      --word-grad-sunset-2: #fecdd3;
+      --word-dark-bg: #1e293b;
+      --word-dark-ink: #f8fafc;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Handbook Treatments */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-primary: 5px solid var(--primary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: var(--space-md);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .hi-text {
+      font-family: var(--font-body);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Links */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { text-decoration-thickness: 3px; }
+    a:visited { color: var(--secondary); }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Buttons & Controls */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font: 700 0.95rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-in-out);
+    }
+    .button:hover { background: var(--tertiary); }
+    .button:active { transform: translateY(2px); box-shadow: none; }
+    .button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--button-ground);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .input-box, .select-box {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .select-box {
+      padding-right: var(--space-xl);
+    }
+    .input-box:focus-visible, .select-box:focus-visible, input[type="range"]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Handbook Top Index Bar & Badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .status-tag--or {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-left: 3px solid var(--warning);
+    }
+    .status-tag--marks {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 32px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-family: var(--font-mono);
+    }
+    .step-badge--sm {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 var(--space-xs);
+      font-size: 0.8125rem;
+    }
+
+    /* Inset Callouts & Key Figures */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--primary {
+      border-left: var(--inset-rule-primary);
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-bg);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-bg);
+    }
+    .key-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .key-figure-val {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Quick Jump Index & Language Focus */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      color: var(--tertiary);
+    }
+    .jump-link:hover {
+      border-color: var(--tertiary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Bilingual Layout Rules */
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lang-col {
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+    }
+    .lang-col--hi {
+      border-top-color: var(--data-2);
+    }
+    .lang-col-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .lang-col--hi .lang-col-label {
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--data-2);
+    }
+
+    /* Language Focus Toggle States */
+    body.focus-en .lang-col--hi { opacity: 0.48; }
+    body.focus-hi .lang-col--en { opacity: 0.48; }
+
+    /* Section & Question Blocks */
+    .section-divider {
+      border-top: 4px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .question-block {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .choice-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: 2px dashed var(--outline-variant);
+      padding-top: var(--space-lg);
+    }
+    .ribbon-path {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Tables (Handbook: no vertical lines, hairline rows) */
+    .hb-table-wrap {
+      overflow-x: auto;
+      border-top: 2px solid var(--on-surface);
+    }
+    .hb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .hb-table th {
+      text-align: left;
+      font-weight: 800;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .hb-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Interactive Lab Shell (MS Word 2010 Authentic Simulator Frame) */
+    .lab-box {
+      border: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .word-window {
+      border: 1px solid var(--word-ribbon-border);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+    }
+    .word-titlebar {
+      background: var(--word-blue-bar);
+      color: var(--word-blue-bar-text);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .word-ribbon {
+      background: var(--word-ribbon-bg);
+      border-bottom: 1px solid var(--word-ribbon-border);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .word-tab {
+      padding: 2px var(--space-sm);
+      background: var(--word-chrome);
+      color: var(--on-surface);
+      font-weight: 700;
+      border: 1px solid var(--word-ribbon-border);
+    }
+    .word-tab--active {
+      background: var(--background);
+      border-bottom-color: var(--background);
+      color: var(--word-blue-bar);
+    }
+    .word-desk {
+      background: var(--word-desk);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex: 1;
+    }
+    .word-sheet {
+      width: 100%;
+      max-width: 440px;
+      min-height: 220px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      position: relative;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+
+    /* Q11 Page Color & Fill Effects Styles */
+    .fill-tab-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .sheet-grad-blue {
+      background: linear-gradient(180deg, var(--word-grad-blue-1), var(--word-grad-blue-2));
+    }
+    .sheet-grad-diag {
+      background: linear-gradient(135deg, var(--word-grad-sunset-1), var(--word-grad-sunset-2));
+    }
+    .sheet-tex-marble {
+      background: repeating-linear-gradient(125deg, var(--word-marble-1) 0px, var(--word-marble-1) 18px, var(--word-marble-2) 22px, var(--word-marble-1) 28px);
+    }
+    .sheet-tex-wood {
+      background: repeating-linear-gradient(90deg, var(--word-wood-1) 0px, var(--word-wood-1) 14px, var(--word-wood-2) 18px, var(--word-wood-1) 26px);
+    }
+    .sheet-pat-dots {
+      background-color: var(--background);
+      background-image: radial-gradient(var(--data-1) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+    }
+    .sheet-pat-grid {
+      background-color: var(--background);
+      background-image: linear-gradient(to right, var(--word-tint-sky) 1px, transparent 1px),
+                        linear-gradient(to bottom, var(--word-tint-sky) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .sheet-pic-crest {
+      background: var(--word-tint-mint);
+    }
+    .sheet-dark-ink {
+      background: var(--word-dark-bg);
+      color: var(--word-dark-ink);
+    }
+
+    /* Q11 OR Watermark */
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .watermark-text-node {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--word-watermark-ink);
+      opacity: 0.35;
+      transform: rotate(-32deg);
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .watermark-text-node.is-horizontal {
+      transform: rotate(0deg);
+    }
+    .watermark-text-node.is-bold-ink {
+      opacity: 0.85;
+      color: var(--on-surface-variant);
+    }
+    .word-sheet-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Q12 Page Anatomy */
+    .anatomy-sheet {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+    .anatomy-zone-header, .anatomy-zone-footer {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: 1px dashed var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .anatomy-zone-footer {
+      border-bottom: 0;
+      border-top: 1px dashed var(--tertiary);
+      margin-top: auto;
+    }
+    .anatomy-body {
+      padding: var(--space-md);
+      flex: 1;
+      border-left: 16px solid var(--surface-container);
+      border-right: 16px solid var(--surface-container);
+    }
+
+    /* Q12 OR Page Borders & Shading */
+    .pb-box { border: 3px solid var(--data-1); }
+    .pb-shadow { border: 3px solid var(--on-surface); box-shadow: 5px 5px 0 var(--on-surface-variant); }
+    .pb-art { border: 6px double var(--data-2); }
+    .para-sample {
+      padding: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border: 1px solid transparent;
+    }
+    .shade-yellow { background: var(--word-tint-amber); border-color: var(--data-2); }
+    .shade-sky { background: var(--word-tint-sky); border-color: var(--data-1); }
+    .shade-mint { background: var(--word-tint-mint); border-color: var(--positive); }
+
+    /* Q13 Navigation Pane */
+    .nav-pane-grid {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      min-height: 230px;
+    }
+    .nav-pane-sidebar {
+      border-right: 1px solid var(--word-ribbon-border);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .nav-match-hl {
+      background: var(--word-highlight-yellow);
+      color: var(--on-surface);
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    .nav-match-hl.is-focused {
+      background: var(--word-highlight-active);
+      outline: 2px solid var(--on-surface);
+    }
+
+    /* Q13 OR Print Tray */
+    .print-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .printed-sheet {
+      width: 68px;
+      min-height: 86px;
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-xs);
+      display: grid;
+      gap: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .printed-sheet.cols-2 { grid-template-columns: 1fr 1fr; }
+    .mini-page-cell {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--tertiary);
+    }
+
+    /* Q14 Mail Merge & Tables */
+    .merge-token {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 1px 4px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      border: 1px solid var(--tertiary);
+    }
+    .merge-bound {
+      background: var(--positive-bg);
+      color: var(--positive);
+      padding: 1px 4px;
+      font-weight: 800;
+      border-bottom: 2px solid var(--positive);
+    }
+
+    /* Interactive 3x3 Table Grid (Q15 & Q16) */
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--background);
+    }
+    .sim-table td, .sim-table th {
+      border: 2px solid var(--on-surface);
+      padding: var(--space-sm);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      min-width: 58px;
+      min-height: 44px;
+    }
+    .sim-table td.is-selected-cell {
+      background: var(--primary-container);
+      outline: 3px solid var(--tertiary);
+      outline-offset: -3px;
+      font-weight: 800;
+    }
+    .sim-table td.is-shifted-cell {
+      background: var(--word-tint-amber);
+    }
+    .sim-table td.is-new-cell {
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 800;
+    }
+    .sim-table td.is-deleted-cell {
+      background: var(--error-bg);
+      color: var(--error);
+      text-decoration: line-through;
+    }
+    .sim-table input.cell-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      padding: var(--space-xs);
+    }
+    .sim-table input.cell-input:focus {
+      outline: 2px solid var(--tertiary);
+      background: var(--primary-container);
+    }
+
+    /* Q15 Line Spacing Box */
+    .line-space-sample {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .line-space-sample.is-clipped p {
+      overflow: hidden;
+    }
+
+    /* Q16 Click Sandbox */
+    .click-word {
+      cursor: pointer;
+      padding: 1px 2px;
+      display: inline-block;
+    }
+    .click-word.is-sel {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .click-para.is-sel {
+      background: var(--primary-container);
+      outline: 2px solid var(--tertiary);
+    }
+
+    /* Checklist Tracker */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 820px) {
+      .bilingual-grid, .lab-split, .nav-pane-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-pane-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--word-ribbon-border);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .fill-tab-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- TOP INDEX HEADER -->
+    <div class="index-header">
+      <span>HPBOSE CLASS 10 • COMPUTER SCIENCE (CS-203) • UNIT 3 SAMPLE PAPER 3</span>
+      <span class="status-tag">SECTIONS C &amp; D COMPLETE GUIDE (MAIN + OR)</span>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header>
+      <h1>MS Word 2010 Advanced: Sections C &amp; D Bilingual Exam Lab</h1>
+      <p class="hi-text"><strong>इकाई 3 (अभ्यास-पत्र 3):</strong> कक्षा 10 के नए विद्यार्थियों के लिए खंड C (लघु उत्तरीय) व खंड D (केस-स्टडी दीर्घ उत्तरीय) के सभी मुख्य व अथवा (OR) प्रश्नों की सरल अंग्रेज़ी व देवनागरी हिन्दी व्याख्या + लाइव MS Word 2010 सिमुलेशन।</p>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="Exam Blueprint Figures">
+      <div class="key-figures">
+        <div class="inset">
+          <div class="field-hint">SECTION C (Q11–Q16)</div>
+          <div class="key-figure-val mono">6 × 3 = 18M</div>
+          <p>Short answers, diagrams, Assertion–Reason &amp; Table shifting (with OR choices).</p>
+        </div>
+        <div class="inset">
+          <div class="field-hint">SECTION D (Q17–Q18)</div>
+          <div class="key-figure-val mono">2 × 5 = 10M</div>
+          <p>Case-study scenarios testing real-world Magazine, Print, Mail Merge &amp; Table workflows.</p>
+        </div>
+        <div class="inset inset--primary">
+          <div class="field-hint">WEIGHTAGE IN 40-MARK PAPER</div>
+          <div class="key-figure-val mono">28 / 40 (70%)</div>
+          <p>Mastering Sections C &amp; D secures 70% of the Unit 3 question paper.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROL BAR: LANGUAGE FOCUS + QUICK JUMP -->
+    <section class="control-bar" aria-label="Navigation and Language Controls">
+      <div class="field-group">
+        <span class="field-label">Reading Focus Mode / भाषा फ़ोकस मोड</span>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary is-active" id="lang-btn-both" onclick="setLangMode('both')">Bilingual (Both)</button>
+          <button type="button" class="button button--secondary" id="lang-btn-en" onclick="setLangMode('en')">Focus English</button>
+          <button type="button" class="button button--secondary" id="lang-btn-hi" onclick="setLangMode('hi')">फ़ोकस हिन्दी</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Jump to Question / सीधे प्रश्न पर जाएँ</span>
+        <nav class="jump-strip" aria-label="Question anchors">
+          <a class="jump-link" href="#q11">Q11 Page Color / Watermark</a>
+          <a class="jump-link" href="#q12">Q12 Header / Borders</a>
+          <a class="jump-link" href="#q13">Q13 Ctrl+F / Print</a>
+          <a class="jump-link" href="#q14">Q14 Mail Merge</a>
+          <a class="jump-link" href="#q15">Q15 Assertion–Reason</a>
+          <a class="jump-link" href="#q16">Q16 Clicks / Insert Cells</a>
+          <a class="jump-link" href="#q17">Q17 Case Study I</a>
+          <a class="jump-link" href="#q18">Q18 Case Study II</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION C BANNER -->
+    <!-- ===================================================== -->
+    <section class="section-divider" aria-labelledby="sec-c-heading">
+      <span class="status-tag">SECTION C • SHORT ANSWER QUESTIONS • 6 × 3 = 18 MARKS</span>
+      <h2 id="sec-c-heading" style="margin-top: var(--space-sm);">खंड C — लघु उत्तरीय प्रश्न (Q11 से Q16, मुख्य व अथवा सहित)</h2>
+      <p>Each question carries <strong>3 Marks</strong>. In the board exam, you attempt either the Main question or its internal <strong>OR (अथवा)</strong> choice—here we master <strong>both</strong> so no variation can surprise you.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Q11 MAIN + OR -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q11">
+      <div class="question-head">
+        <span class="step-badge">Q11</span>
+        <span class="status-tag status-tag--marks">3 MARKS</span>
+        <span class="ribbon-path">Page Layout → Page Background → Page Color → Fill Effects...</span>
+      </div>
+      <h3>Main: Explain Page Color in MS Word &amp; the four tabs inside the Fill Effects dialog box.</h3>
+      <p class="hi-text"><strong>मुख्य प्रश्न:</strong> MS Word में पेज कलर (Page Color) की व्याख्या कीजिए तथा Fill Effects डायलॉग बॉक्स के चार टैब का संक्षिप्त वर्णन कीजिए।</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (Exam Ready • 3 Marks)</div>
+          <p><strong>1. What is Page Color? (1M):</strong> Think of Page Color like picking colored chart paper instead of plain white paper. It applies a background color, gradient, texture, pattern, or picture behind <em>every page</em> of your document.</p>
+          <p><strong>Path:</strong> Go to <strong>Page Layout</strong> tab → <strong>Page Background</strong> group → <strong>Page Color → Fill Effects...</strong></p>
+          <p><strong>2. Four Tabs of Fill Effects (0.5M × 4 = 2M):</strong></p>
+          <ul>
+            <li><strong>Gradient:</strong> Smoothly blends 1, 2, or preset colors across the page using shading styles (Horizontal, Vertical, Diagonal).</li>
+            <li><strong>Texture:</strong> Applies realistic ready-made surfaces such as marble, wood, canvas, or water droplets.</li>
+            <li><strong>Pattern:</strong> Fills the page with repeating two-color geometric designs like dots, stripes, grids, or bricks.</li>
+            <li><strong>Picture:</strong> Lets you insert any saved photo from your computer behind the entire page.</li>
+          </ul>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (परीक्षा के लिए • 3 अंक)</div>
+          <p><strong>1. पेज कलर क्या है? (1 अंक):</strong> यह सादे सफ़ेद कागज़ की जगह रंगीन चार्ट पेपर चुनने जैसा है। इससे आपके पूरे डॉक्यूमेंट के <em>हर पेज</em> के पीछे एक समान रंग, टेक्सचर या तस्वीर लग जाती है।</p>
+          <p><strong>पथ:</strong> <strong>Page Layout</strong> टैब → <strong>Page Background</strong> ग्रुप → <strong>Page Color → Fill Effects...</strong></p>
+          <p><strong>2. Fill Effects के चार टैब (0.5 × 4 = 2 अंक):</strong></p>
+          <ul>
+            <li><strong>Gradient (ग्रेडिएंट):</strong> एक या दो रंगों को आपस में मुलायम तरीके से मिलाता है (जैसे हल्का नीला से सफ़ेद)।</li>
+            <li><strong>Texture (टेक्सचर):</strong> संगमरमर, लकड़ी या कपड़े जैसी असली सतह जैसा बैकग्राउंड देता है।</li>
+            <li><strong>Pattern (पैटर्न):</strong> दो रंगों वाली बिंदु, धारियों, ईंट या चौकोर डिज़ाइन भरता है।</li>
+            <li><strong>Picture (पिक्चर):</strong> कंप्यूटर में सहेजी किसी भी फ़ोटो को पूरे पेज के पीछे लगाता है।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: FILL EFFECTS 4-TAB SIMULATOR -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 1: MS Word 2010 Fill Effects 4-Tab Simulator</strong>
+            <div class="field-hint">Switch between the 4 tabs or click "No Color" to see how each Fill Effect transforms an A4 page.</div>
+          </div>
+          <button type="button" class="button button--secondary" onclick="applyPageFill('none', 'No Color — Plain White')">Reset: No Color</button>
+        </div>
+        <div class="lab-split">
+          <div class="field-group">
+            <span class="field-label">Select Fill Effects Tab / टैब चुनें</span>
+            <div class="fill-tab-row">
+              <button type="button" class="button button--secondary is-active" id="fe-tab-gradient" onclick="selectFillTab('gradient')">1. Gradient</button>
+              <button type="button" class="button button--secondary" id="fe-tab-texture" onclick="selectFillTab('texture')">2. Texture</button>
+              <button type="button" class="button button--secondary" id="fe-tab-pattern" onclick="selectFillTab('pattern')">3. Pattern</button>
+              <button type="button" class="button button--secondary" id="fe-tab-picture" onclick="selectFillTab('picture')">4. Picture</button>
+            </div>
+            <div id="fe-options-panel" class="inset" style="margin-top: var(--space-sm);">
+              <!-- Populated dynamically by selectFillTab -->
+            </div>
+            <div class="inset inset--primary" id="fe-whatif-note">
+              <strong>What-If Insight:</strong> Gradient blends colors smoothly. Try choosing a dark theme color in Gradient or Picture to see why readable text contrast matters!
+            </div>
+          </div>
+          <div class="word-window">
+            <div class="word-titlebar">
+              <span>Document1 - Microsoft Word (Page Layout → Page Color)</span>
+              <span class="mono" id="fe-active-label">Gradient: Sky Fade</span>
+            </div>
+            <div class="word-ribbon">
+              <span class="word-tab">Home</span>
+              <span class="word-tab">Insert</span>
+              <span class="word-tab word-tab--active">Page Layout</span>
+              <span class="field-hint">Page Background → Page Color → Fill Effects</span>
+            </div>
+            <div class="word-desk">
+              <div class="word-sheet sheet-grad-blue" id="fe-preview-sheet">
+                <div class="word-sheet-content">
+                  <h4 style="margin-bottom: var(--space-xs); color: inherit;">Annual Computer Science Report</h4>
+                  <p style="font-size: 0.85rem; color: inherit;">Notice how <strong>Page Color</strong> covers the entire sheet behind all margins and paragraphs—not just one line.</p>
+                  <p class="hi-text" style="font-size: 0.85rem; color: inherit;">पेज कलर पूरे कागज़ के पीछे लगता है।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q11 OR -->
+      <div class="choice-divider">
+        <span class="step-badge">Q11</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा</span>
+        <span class="ribbon-path">Page Layout → Page Background → Watermark → Custom Watermark...</span>
+      </div>
+      <h3>OR: What is a Watermark? Compare Text vs. Picture Watermark, and write steps to insert a Text Watermark.</h3>
+      <p class="hi-text"><strong>अथवा:</strong> वाटरमार्क (Watermark) क्या है? टेक्स्ट वाटरमार्क व पिक्चर वाटरमार्क की तुलना करते हुए टेक्स्ट वाटरमार्क लगाने के चरण लिखिए।</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (3 Marks)</div>
+          <p><strong>1. Definition (1M):</strong> Like a faint stamp on official certificates, a <strong>Watermark</strong> is very light (faded) text or image printed behind your document text to show status (e.g., <em>"CONFIDENTIAL"</em>, <em>"DRAFT"</em>) or ownership (a school logo).</p>
+          <p><strong>2. Comparison (1M):</strong></p>
+          <ul>
+            <li><strong>Text Watermark:</strong> Displays faint words (e.g., <em>"DO NOT COPY"</em>); you can customize font, size, color, and Diagonal/Horizontal layout.</li>
+            <li><strong>Picture Watermark:</strong> Displays a faint logo or photo behind text; uses the <strong>Washout</strong> option so main text remains easy to read.</li>
+          </ul>
+          <p><strong>3. Steps for Text Watermark (1M):</strong> (1) Click <strong>Page Layout → Page Background → Watermark</strong>. (2) Choose a preset or click <strong>Custom Watermark...</strong> (3) Select <strong>Text watermark</strong>, type your word, set Font/Color/Layout, and click <strong>OK</strong>.</p>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (3 अंक)</div>
+          <p><strong>1. परिभाषा (1 अंक):</strong> जैसे प्रमाण-पत्र पर हल्की मुहर लगी होती है, वैसे ही <strong>वाटरमार्क</strong> टेक्स्ट के पीछे छपने वाला बहुत हल्का शब्द या चित्र होता है (जैसे <em>"CONFIDENTIAL"</em> या स्कूल लोगो)।</p>
+          <p><strong>2. तुलना (1 अंक):</strong></p>
+          <ul>
+            <li><strong>टेक्स्ट वाटरमार्क:</strong> पीछे हल्के शब्द लिखता है (फ़ॉन्ट, रंग व तिरछा/सीधा सेट कर सकते हैं)।</li>
+            <li><strong>पिक्चर वाटरमार्क:</strong> पीछे हल्का लोगो या तस्वीर लगाता है (इसमें <strong>Washout</strong> विकल्प से तस्वीर हल्की रहती है ताकि अक्षर साफ़ दिखें)।</li>
+          </ul>
+          <p><strong>3. चरण (1 अंक):</strong> (1) <strong>Page Layout → Page Background → Watermark</strong> पर क्लिक करें। (2) <strong>Custom Watermark...</strong> चुनें। (3) <strong>Text watermark</strong> चुनें, शब्द लिखें, फ़ॉन्ट/लेआउट सेट कर <strong>OK</strong> दबाएँ।</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: WATERMARK STUDIO -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 2: Watermark Studio (Text vs. Picture &amp; Washout What-If)</strong>
+            <div class="field-hint">Test why "Washout" and "Semitransparent" matter when placing a watermark behind readable text.</div>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="wm-mode-select">Watermark Type / वाटरमार्क प्रकार</label>
+              <select id="wm-mode-select" class="select-box" onchange="updateWatermarkSim()">
+                <option value="text">Text Watermark (टेक्स्ट वाटरमार्क)</option>
+                <option value="picture">Picture Watermark (पिक्चर वाटरमार्क — School Crest)</option>
+                <option value="none">No Watermark (कोई नहीं)</option>
+              </select>
+            </div>
+            <div class="field-group" id="wm-text-controls">
+              <label class="field-label" for="wm-text-input">Watermark Word / वाटरमार्क शब्द</label>
+              <input id="wm-text-input" class="input-box" type="text" value="CONFIDENTIAL" maxlength="18" oninput="updateWatermarkSim()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary is-active" id="wm-btn-diag" onclick="setWmLayout('diagonal')">Diagonal</button>
+              <button type="button" class="button button--secondary" id="wm-btn-horiz" onclick="setWmLayout('horizontal')">Horizontal</button>
+              <button type="button" class="button button--secondary is-active" id="wm-btn-wash" onclick="toggleWmWashout()">Washout / Faded: ON</button>
+            </div>
+            <div class="inset" id="wm-feedback">
+              <strong>Result:</strong> Diagonal + Semitransparent keeps the main exam text 100% readable while clearly marking document status.
+            </div>
+          </div>
+          <div class="word-window">
+            <div class="word-titlebar">
+              <span>Printed Watermark Preview</span>
+              <span class="mono" id="wm-status-chip">TEXT • DIAGONAL • FADED</span>
+            </div>
+            <div class="word-desk">
+              <div class="word-sheet">
+                <div class="watermark-layer" id="wm-layer">
+                  <span class="watermark-text-node" id="wm-text-node">CONFIDENTIAL</span>
+                </div>
+                <div class="word-sheet-content">
+                  <h4 style="margin-bottom: var(--space-xs);">HPBOSE Class 10 Practical File</h4>
+                  <p style="font-size: 0.85rem;">All students must submit their printed Word Processing assignment before Friday. Turn <strong>Washout OFF</strong> on the left to see what happens when a watermark is too dark!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- Q12 MAIN + OR -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q12">
+      <div class="question-head">
+        <span class="step-badge">Q12</span>
+        <span class="status-tag status-tag--marks">3 MARKS</span>
+        <span class="ribbon-path">Insert → Header &amp; Footer → Header / Footer / Page Number</span>
+      </div>
+      <h3>Main: What are Headers, Footers, and Page Numbers? Draw a neat Page Anatomy diagram showing their margin zones.</h3>
+      <p class="hi-text"><strong>मुख्य प्रश्न:</strong> हेडर (Header), फ़ुटर (Footer) और पेज नंबर क्या हैं? उनके मार्जिन क्षेत्रों को दर्शाने वाला एक स्वच्छ पेज एनाटॉमी आरेख बनाइए।</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (1.5M Definitions + 1.5M Diagram)</div>
+          <ul>
+            <li><strong>Header (0.5M):</strong> Text or logo placed in the <strong>top margin</strong> that repeats automatically on every page (e.g., Chapter Name).</li>
+            <li><strong>Footer (0.5M):</strong> Text placed in the <strong>bottom margin</strong> that repeats automatically on every page (e.g., School Name or Date).</li>
+            <li><strong>Page Numbers (0.5M):</strong> Automatic sequential numbers (<span class="mono">1, 2, 3…</span>) added via <strong>Insert → Header &amp; Footer → Page Number</strong>.</li>
+          </ul>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (1.5 अंक परिभाषाएँ + 1.5 अंक आरेख)</div>
+          <ul>
+            <li><strong>हेडर (Header):</strong> पेज के <strong>ऊपरी मार्जिन</strong> में लिखा टेक्स्ट जो हर पेज पर अपने-आप दोहराया जाता है (जैसे पाठ का नाम)।</li>
+            <li><strong>फ़ुटर (Footer):</strong> पेज के <strong>निचले मार्जिन</strong> में लिखा टेक्स्ट जो हर पेज पर दिखता है (जैसे स्कूल का नाम)।</li>
+            <li><strong>पेज नंबर:</strong> <strong>Insert → Header &amp; Footer → Page Number</strong> से हर पेज पर अपने-आप क्रम से नंबर (<span class="mono">1, 2, 3…</span>) लगते हैं।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3: PAGE ANATOMY DIAGRAM -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 3: MS Word Page Anatomy &amp; Margin Zone Inspector</strong>
+            <div class="field-hint">Toggle Header, Footer, Page Number position, and Margin thickness to inspect how margin zones hold repeating elements.</div>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="btn-row">
+              <button type="button" class="button button--secondary is-active" id="anat-btn-hdr" onclick="toggleAnatomy('header')">Header: ON</button>
+              <button type="button" class="button button--secondary is-active" id="anat-btn-ftr" onclick="toggleAnatomy('footer')">Footer: ON</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="anat-pgnum-pos">Page Number Position / पेज नंबर स्थान</label>
+              <select id="anat-pgnum-pos" class="select-box" onchange="renderAnatomy()">
+                <option value="bottom">Bottom of Page (Footer Zone)</option>
+                <option value="top">Top of Page (Header Zone)</option>
+                <option value="none">None (कोई नंबर नहीं)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="anat-margin-slider">Top &amp; Bottom Margin Depth: <span class="mono" id="anat-margin-val">1.0 in</span></label>
+              <input type="range" id="anat-margin-slider" min="0.5" max="1.8" step="0.25" value="1.0" oninput="renderAnatomy()">
+            </div>
+            <div class="inset inset--primary">
+              <strong>Exam Diagram Tip:</strong> Always draw 3 clearly labeled horizontal zones in your notebook: <strong>Top Margin (Header)</strong>, <strong>Main Printable Body Area</strong> (between Left/Right Margins), and <strong>Bottom Margin (Footer + Page Number)</strong>.
+            </div>
+          </div>
+          <div class="word-window">
+            <div class="word-titlebar">
+              <span>Page Anatomy — Multi-Page Preview (Page 1 &amp; Page 2)</span>
+              <span class="mono" id="anat-margin-badge">MARGINS: 1.0 in</span>
+            </div>
+            <div class="word-desk">
+              <div class="word-sheet anatomy-sheet" id="anat-sheet">
+                <div class="anatomy-zone-header" id="anat-zone-hdr">
+                  <span>HEADER ZONE (Top Margin): "Class 10 CS Notes"</span>
+                  <span class="mono" id="anat-num-top"></span>
+                </div>
+                <div class="anatomy-body" id="anat-zone-body">
+                  <strong>MAIN PRINTABLE BODY AREA (मुख्य सामग्री क्षेत्र)</strong>
+                  <p style="font-size: 0.82rem; margin-top: var(--space-xs);">Paragraphs, Tables, Pictures &amp; Lists are typed inside here—between the Left and Right margins.</p>
+                  <p class="hi-text" style="font-size: 0.82rem;">यहाँ मुख्य पाठ, टेबल और चित्र लिखे जाते हैं।</p>
+                </div>
+                <div class="anatomy-zone-footer" id="anat-zone-ftr">
+                  <span>FOOTER ZONE (Bottom Margin): "GSSS • Term 2"</span>
+                  <span class="mono" id="anat-num-bot">Page 1 of 2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 OR -->
+      <div class="choice-divider">
+        <span class="step-badge">Q12</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा</span>
+        <span class="ribbon-path">Page Layout → Page Borders  vs.  Home → Paragraph → Shading</span>
+      </div>
+      <h3>OR: Differentiate between Page Borders and Paragraph Shading. Where is each option located on the Ribbon?</h3>
+      <p class="hi-text"><strong>अथवा:</strong> पेज बॉर्डर (Page Borders) तथा पैराग्राफ़ शेडिंग (Shading) में अंतर लिखिए। रिबन पर ये दोनों विकल्प कहाँ मिलते हैं?</p>
+
+      <div class="hb-table-wrap">
+        <table class="hb-table">
+          <thead>
+            <tr>
+              <th>Feature / विशेषता</th>
+              <th>Page Borders / पेज बॉर्डर</th>
+              <th>Paragraph Shading / पैराग्राफ़ शेडिंग</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>What it does / कार्य (1M)</strong></td>
+              <td>Draws a decorative frame (line or Art graphic) around the <strong>entire page</strong>.<br><span class="hi-text"><strong>पूरे पेज</strong> के चारों ओर सजावटी फ़्रेम या बॉर्डर बनाता है।</span></td>
+              <td>Fills a <strong>background color</strong> behind a selected word, line, or paragraph.<br><span class="hi-text">चुने हुए शब्द या पैराग्राफ़ के पीछे <strong>बैकग्राउंड रंग</strong> भरता है।</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ribbon Path / रिबन पथ (1M)</strong></td>
+              <td><span class="mono">Page Layout → Page Background → Page Borders</span></td>
+              <td><span class="mono">Home → Paragraph → Shading (Paint Bucket)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Example / उदाहरण (1M)</strong></td>
+              <td>Box or Star Art border on a Chemistry Lab Report cover page.</td>
+              <td>Highlighting an important definition paragraph in light yellow.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: PAGE BORDERS VS PARAGRAPH SHADING -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 4: Page Borders vs. Paragraph Shading Scope Tester</strong>
+            <div class="field-hint">Combine both features independently to verify that Page Borders frame the whole page while Shading colors only Paragraph 1.</div>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="pbs-border-sel">Page Border (Page Layout → Page Background)</label>
+              <select id="pbs-border-sel" class="select-box" onchange="updateBorderShading()">
+                <option value="box">Box Border (Solid Blue Line)</option>
+                <option value="shadow">Shadow Border (3D Drop Edge)</option>
+                <option value="art">Art Graphic Border (Double Ornamental)</option>
+                <option value="none">None (कोई पेज बॉर्डर नहीं)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pbs-shade-sel">Paragraph 1 Shading (Home → Paragraph → Paint Bucket)</label>
+              <select id="pbs-shade-sel" class="select-box" onchange="updateBorderShading()">
+                <option value="yellow">Light Yellow Shading (पीली शेडिंग)</option>
+                <option value="sky">Sky Blue Shading (नीली शेडिंग)</option>
+                <option value="mint">Mint Green Shading (हरी शेडिंग)</option>
+                <option value="none">No Shading (कोई शेडिंग नहीं)</option>
+              </select>
+            </div>
+            <div class="inset" id="pbs-summary">
+              <strong>Scope Check:</strong> Page Border surrounds the whole sheet, while Shading highlights only Paragraph 1 (Paragraph 2 stays plain white).
+            </div>
+          </div>
+          <div class="word-window">
+            <div class="word-titlebar">
+              <span>Document1 — Borders &amp; Shading Scope Preview</span>
+              <span class="mono" id="pbs-badge">BOX + YELLOW SHADING</span>
+            </div>
+            <div class="word-desk">
+              <div class="word-sheet pb-box" id="pbs-sheet">
+                <div class="para-sample shade-yellow" id="pbs-para1">
+                  <strong>Paragraph 1 (Selected):</strong> Important Exam Definition — Always place key definitions in a shaded block so examiners spot them quickly.
+                </div>
+                <div class="para-sample" id="pbs-para2">
+                  <strong>Paragraph 2 (Unselected):</strong> Notice this paragraph has no shading behind it, even though the Page Border frames the entire page.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- Q13 MAIN + OR -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q13">
+      <div class="question-head">
+        <span class="step-badge">Q13</span>
+        <span class="status-tag status-tag--marks">3 MARKS</span>
+        <span class="ribbon-path">Home → Editing → Find (Ctrl + F) → Navigation Pane</span>
+      </div>
+      <h3>Main: Explain the steps to search for a specific word using the Navigation Pane (Ctrl + F). How are matches highlighted?</h3>
+      <p class="hi-text"><strong>मुख्य प्रश्न:</strong> Navigation Pane (Ctrl + F) का उपयोग करके किसी विशिष्ट शब्द को खोजने के चरण लिखिए। मिले हुए परिणाम कैसे हाइलाइट होते हैं?</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (3 Marks)</div>
+          <p><strong>Steps to Search (2M):</strong></p>
+          <ol>
+            <li>Press <strong>Ctrl + F</strong> on the keyboard (or click <strong>Home → Editing → Find</strong>).</li>
+            <li>The <strong>Navigation Pane</strong> opens on the left side of the MS Word window.</li>
+            <li>Type the required word into the <strong>Search Document</strong> box and press Enter (or wait—Word searches live as you type).</li>
+            <li>Use the <strong>Up/Down arrows (▲ / ▼)</strong> or click any snippet in the pane to jump directly to that occurrence.</li>
+          </ol>
+          <p><strong>How Matches Are Highlighted (1M):</strong> MS Word automatically highlights <em>every matching word</em> in the document with a bright <strong>yellow background</strong>, shows the total match count (e.g., <em>"3 results"</em>) in the Navigation Pane, and marks the currently focused match in a darker highlight/selection.</p>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (3 अंक)</div>
+          <p><strong>खोजने के चरण (2 अंक):</strong></p>
+          <ol>
+            <li>कीबोर्ड पर <strong>Ctrl + F</strong> दबाएँ (या <strong>Home → Editing → Find</strong> पर क्लिक करें)।</li>
+            <li>MS Word विंडो के बाईं ओर <strong>Navigation Pane</strong> खुल जाता है।</li>
+            <li><strong>Search Document</strong> बॉक्स में वह शब्द टाइप करें जिसे आप खोजना चाहते हैं।</li>
+            <li>परिणामों पर आगे-पीछे जाने के लिए <strong>ऊपर/नीचे के तीर (▲ / ▼)</strong> या सूची पर क्लिक करें।</li>
+          </ol>
+          <p><strong>परिणाम कैसे हाइलाइट होते हैं (1 अंक):</strong> Word पूरे डॉक्यूमेंट में मिले हुए <em>सभी शब्दों</em> को चमकीले <strong>पीले रंग (Yellow Highlight)</strong> से रंग देता है और Navigation Pane में कुल संख्या (जैसे <em>"3 results"</em>) दिखाता है।</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 5: NAVIGATION PANE CTRL+F -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 5: MS Word 2010 Navigation Pane (Ctrl + F) Live Simulator</strong>
+            <div class="field-hint">Type a word (or click a quick chip) to watch live yellow highlighting, match counting, and ▲/▼ jump stepping.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="button button--secondary" onclick="quickNavSearch('Word')">Test: "Word"</button>
+            <button type="button" class="button button--secondary" onclick="quickNavSearch('Page')">Test: "Page"</button>
+            <button type="button" class="button button--secondary" onclick="quickNavSearch('Excel')">Test: "Excel" (0 matches)</button>
+          </div>
+        </div>
+        <div class="word-window">
+          <div class="word-titlebar">
+            <span>Chapter3_Notes.docx - Microsoft Word</span>
+            <span class="mono">Shortcut: Ctrl + F</span>
+          </div>
+          <div class="nav-pane-grid">
+            <aside class="nav-pane-sidebar" aria-label="Navigation Pane">
+              <div class="field-group">
+                <label class="field-label" for="nav-search-input">Navigation (Ctrl + F)</label>
+                <input id="nav-search-input" class="input-box" type="text" value="Word" oninput="runNavSearch()">
+              </div>
+              <div class="btn-row" style="align-items: center;">
+                <button type="button" class="button button--secondary" onclick="stepNavMatch(-1)" aria-label="Previous match">▲ Prev</button>
+                <button type="button" class="button button--secondary" onclick="stepNavMatch(1)" aria-label="Next match">▼ Next</button>
+              </div>
+              <div class="inset" id="nav-results-meta" style="padding: var(--space-sm);">
+                <strong class="mono" id="nav-count-label">3 results</strong>
+                <div class="field-hint" id="nav-focus-label">Match 1 of 3 active</div>
+              </div>
+            </aside>
+            <div class="word-desk" style="padding: var(--space-md);">
+              <div class="word-sheet" style="max-width: 100%; min-height: 180px;" id="nav-doc-body">
+                <!-- Dynamically highlighted text -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q13 OR -->
+      <div class="choice-divider">
+        <span class="step-badge">Q13</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा</span>
+        <span class="ribbon-path">File → Print (Ctrl + P) → Settings</span>
+      </div>
+      <h3>OR: Explain these four Print dialog settings: Page Range (All / Current / Pages), Copies, Collate, and Pages per sheet.</h3>
+      <p class="hi-text"><strong>अथवा:</strong> Print डायलॉग बॉक्स की चार सेटिंग्स—Page Range, Copies, Collate और Pages per sheet—को संक्षेप में समझाइए।</p>
+
+      <div class="hb-table-wrap">
+        <table class="hb-table">
+          <thead>
+            <tr>
+              <th>Print Setting (0.75M each)</th>
+              <th>Simple English Meaning</th>
+              <th>सरल हिन्दी अर्थ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Page Range</strong><br>(All / Current / Pages)</td>
+              <td><strong>Print All Pages</strong> prints the whole file; <strong>Current Page</strong> prints only the page where the cursor sits; <strong>Custom Range</strong> (e.g., <span class="mono">1, 3-4</span>) prints selected pages.</td>
+              <td><strong>All</strong> पूरा दस्तावेज़ छापता है; <strong>Current</strong> केवल कर्सर वाला पेज छापता है; <strong>Pages</strong> से चुने हुए पेज (जैसे <span class="mono">1, 3-4</span>) छपते हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>2. Copies</strong></td>
+              <td>Sets how many complete duplicate sets of the selected pages will be printed (e.g., <span class="mono">3</span> copies).</td>
+              <td>तय करता है कि चुने गए पेजों की कुल कितनी प्रतियाँ (Copies) प्रिंट करनी हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>3. Collate</strong></td>
+              <td>When printing multiple copies: <strong>Collated</strong> prints complete sets in order (<span class="mono">1,2,3… 1,2,3</span>); <strong>Uncollated</strong> groups identical pages (<span class="mono">1,1,1… 2,2,2</span>).</td>
+              <td><strong>Collated:</strong> पहले पूरी कॉपी 1 (सभी पेज क्रम से), फिर कॉपी 2 प्रिंट करता है—पेज छांटने की ज़रूरत नहीं। <strong>Uncollated:</strong> पहले सारे पेज 1, फिर सारे पेज 2 छापता है।</td>
+            </tr>
+            <tr>
+              <td><strong>4. Pages per sheet</strong></td>
+              <td>Shrinks and prints <strong>1, 2, 4, 6, 8, or 16</strong> document pages onto a single physical sheet of paper to save paper (handout mode).</td>
+              <td>कागज़ बचाने के लिए एक ही शीट पर <strong>2, 4 या अधिक</strong> छोटे पेज एक साथ प्रिंट करता है।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 6: PRINT DIALOG PERMUTATIONS -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 6: Print Settings Permutations &amp; Output Tray Simulator (4-Page Document)</strong>
+            <div class="field-hint">Change Page Range, Copies, Collate, and Pages per sheet to see the exact paper sheets exiting the printer!</div>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="pr-range">Page Range (Document has Pages 1, 2, 3, 4)</label>
+              <select id="pr-range" class="select-box" onchange="updatePrintSim()">
+                <option value="all">Print All Pages (1, 2, 3, 4)</option>
+                <option value="current">Print Current Page (Page 2 only)</option>
+                <option value="custom">Custom Pages: 1, 3-4 (Pages 1, 3, 4)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pr-copies">Copies: <span class="mono" id="pr-copies-val">2</span></label>
+              <input type="range" id="pr-copies" min="1" max="4" step="1" value="2" oninput="updatePrintSim()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pr-collate">Collate Mode (when Copies &gt; 1)</label>
+              <select id="pr-collate" class="select-box" onchange="updatePrintSim()">
+                <option value="collated">Collated (1,2,3… then 1,2,3…)</option>
+                <option value="uncollated">Uncollated (1,1… then 2,2…)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pr-pps">Pages per Sheet (Handout Shrink)</label>
+              <select id="pr-pps" class="select-box" onchange="updatePrintSim()">
+                <option value="1">1 Page Per Sheet (Normal)</option>
+                <option value="2">2 Pages Per Sheet (Saves 50% paper)</option>
+                <option value="4">4 Pages Per Sheet (Thumbnail sheet)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="inset inset--primary" id="pr-summary-box">
+              <!-- Live Sheet Count & Sorting Explanation -->
+            </div>
+            <div class="word-window" style="min-height: 190px;">
+              <div class="word-titlebar">
+                <span>Printer Output Tray (Order Sheets Come Out)</span>
+                <span class="mono" id="pr-sheet-total">TOTAL: 8 SHEETS</span>
+              </div>
+              <div class="word-desk" style="justify-content: flex-start;">
+                <div class="print-tray" id="pr-tray">
+                  <!-- Sheets generated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- Q14 MAIN + OR -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q14">
+      <div class="question-head">
+        <span class="step-badge">Q14</span>
+        <span class="status-tag status-tag--marks">3 MARKS</span>
+        <span class="ribbon-path">Mailings → Start Mail Merge → Step-by-Step Mail Merge Wizard</span>
+      </div>
+      <h3>Main: What is Mail Merge? Draw a Data-Binding Pipeline diagram showing how Main Document and Data Source create a Merged Document.</h3>
+      <p class="hi-text"><strong>मुख्य प्रश्न:</strong> मेल मर्ज क्या है? एक डेटा-बाइंडिंग पाइपलाइन आरेख बनाकर दिखाएँ कि मेन डॉक्यूमेंट और डेटा सोर्स मिलकर मर्ज्ड डॉक्यूमेंट कैसे बनाते हैं।</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (1M Definition + 2M Diagram &amp; Components)</div>
+          <p><strong>What is Mail Merge? (1M):</strong> Mail Merge is an MS Word tool that lets you write <strong>one common letter/certificate</strong> and automatically generate personalized copies for hundreds of recipients by pulling their names and details from a list.</p>
+          <p><strong>Three Components of the Pipeline (2M):</strong></p>
+          <ol>
+            <li><strong>Main Document:</strong> Contains the fixed common text plus merge field placeholders like <span class="mono">&lt;&lt;Name&gt;&gt;</span> and <span class="mono">&lt;&lt;Marks&gt;&gt;</span>.</li>
+            <li><strong>Data Source:</strong> A table/list holding individual recipient records (e.g., Row 1: Aarav, 92; Row 2: Diya, 88).</li>
+            <li><strong>Merged Document:</strong> The final combined output where each row from the Data Source fills the placeholders to produce one personalized letter per person.</li>
+          </ol>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (1 अंक परिभाषा + 2 अंक आरेख व भाग)</div>
+          <p><strong>मेल मर्ज क्या है? (1 अंक):</strong> मेल मर्ज एक ऐसी सुविधा है जिससे आप <strong>एक ही मुख्य पत्र या प्रमाण-पत्र</strong> लिखकर सैकड़ों लोगों के नाम व पते एक सूची से जोड़कर सबके लिए अलग-अलग व्यक्तिगत प्रतियाँ तुरंत बना सकते हैं।</p>
+          <p><strong>पाइपलाइन के तीन भाग (2 अंक):</strong></p>
+          <ol>
+            <li><strong>मेन डॉक्यूमेंट (Main Document):</strong> इसमें सामान्य पाठ और <span class="mono">&lt;&lt;Name&gt;&gt;</span> जैसे प्लेसहोल्डर होते हैं।</li>
+            <li><strong>डेटा सोर्स (Data Source):</strong> प्राप्तकर्ताओं की सूची/तालिका जिसमें हर व्यक्ति का नाम, कक्षा व अंक होते हैं।</li>
+            <li><strong>मर्ज्ड डॉक्यूमेंट (Merged Document):</strong> दोनों के मिलने से बनी अंतिम फ़ाइल, जिसमें हर व्यक्ति का अलग पत्र तैयार मिलता है।</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 7: MAIL MERGE DATA-BINDING PIPELINE -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 7: Mail Merge Data-Binding Pipeline &amp; Live "Preview Results"</strong>
+            <div class="field-hint">Select any student row in the Data Source or toggle Preview Results to see &lt;&lt;Merge_Fields&gt;&gt; bind into the Merged Document.</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="button" id="mm-preview-btn" onclick="toggleMailPreview()">Preview Results: ON</button>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <span class="field-label">Stage 1: Data Source (Click a Student Record to Bind)</span>
+            <div class="hb-table-wrap">
+              <table class="hb-table" id="mm-source-table">
+                <thead>
+                  <tr>
+                    <th>Pick</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Marks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+            <div class="inset inset--primary">
+              <strong>Pipeline Flow:</strong> Main Document (<span class="mono">&lt;&lt;Name&gt;&gt;</span>) <span class="mono">+</span> Data Source (Row <span class="mono" id="mm-row-num">1</span>) <span class="mono">→</span> Merged Document!
+            </div>
+          </div>
+          <div class="word-window">
+            <div class="word-titlebar">
+              <span>Stage 2 &amp; 3: Main Document → Merged Output</span>
+              <span class="mono" id="mm-rec-badge">RECORD 1 OF 4</span>
+            </div>
+            <div class="word-desk">
+              <div class="word-sheet" id="mm-letter-preview">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 OR -->
+      <div class="choice-divider">
+        <span class="step-badge">Q14</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा</span>
+        <span class="ribbon-path">Mailings → Select Recipients → Type a New List → Customize Columns / Edit Recipient List</span>
+      </div>
+      <h3>OR: In the New Address List dialog, how do you add/delete custom fields via Customize Columns and filter specific recipients?</h3>
+      <p class="hi-text"><strong>अथवा:</strong> New Address List डायलॉग में Customize Columns से फ़ील्ड जोड़ने/हटाने और विशिष्ट प्राप्तकर्ता को फ़िल्टर करने की विधि लिखिए।</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (1.5M Customize Columns + 1.5M Filtering)</div>
+          <p><strong>1. Add / Delete Fields via Customize Columns (1.5M):</strong></p>
+          <ul>
+            <li>In <strong>New Address List</strong>, click the <strong>Customize Columns...</strong> button at the bottom.</li>
+            <li>To <strong>Add</strong> a custom field (e.g., <em>Roll_No</em>), click <strong>Add...</strong>, type the field name, and click <strong>OK</strong>.</li>
+            <li>To <strong>Delete</strong> an unwanted field (e.g., <em>Fax</em> or <em>Company Name</em>), select it and click <strong>Delete → Yes</strong>.</li>
+          </ul>
+          <p><strong>2. Filter Specific Recipients (1.5M):</strong></p>
+          <ul>
+            <li>Click <strong>Mailings → Edit Recipient List</strong>.</li>
+            <li>Either <strong>uncheck</strong> individual checkboxes, or click <strong>Filter...</strong> and set a rule (e.g., <em>City Equal to Shimla</em>) so only matching recipients receive merged letters.</li>
+          </ul>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (1.5 अंक Customize Columns + 1.5 अंक फ़िल्टर)</div>
+          <p><strong>1. Customize Columns से फ़ील्ड जोड़ना/हटाना (1.5 अंक):</strong></p>
+          <ul>
+            <li><strong>New Address List</strong> डायलॉग में नीचे <strong>Customize Columns...</strong> बटन पर क्लिक करें।</li>
+            <li>नया फ़ील्ड जोड़ने के लिए <strong>Add...</strong> दबाएँ, नाम लिखें (जैसे <em>Roll_No</em>) और <strong>OK</strong> करें।</li>
+            <li>अनचाहा फ़ील्ड हटाने के लिए उसे चुनें और <strong>Delete → Yes</strong> दबाएँ।</li>
+          </ul>
+          <p><strong>2. विशिष्ट प्राप्तकर्ता को फ़िल्टर करना (1.5 अंक):</strong></p>
+          <ul>
+            <li><strong>Mailings → Edit Recipient List</strong> खोलें।</li>
+            <li>अवांछित नामों से टिक हटाएँ, या <strong>Filter...</strong> पर क्लिक कर शर्त लगाएँ (जैसे <em>City = Shimla</em>), ताकि केवल चुने हुए लोगों को पत्र जाए।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 8: CUSTOMIZE COLUMNS & RECIPIENT FILTER -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 8: New Address List — Customize Columns &amp; Recipient Filter Simulator</strong>
+            <div class="field-hint">Add a new column, delete an extra column, and apply a filter condition to see how many letters actually print.</div>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="col-add-input">Add Custom Field Name / नया फ़ील्ड जोड़ें</label>
+              <div class="btn-row">
+                <input id="col-add-input" class="input-box" type="text" value="House" maxlength="16" style="flex: 1;">
+                <button type="button" class="button" onclick="addAddressColumn()">Add Field</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Active Columns (Click × to Delete Field)</span>
+              <div class="btn-row" id="col-chip-list">
+                <!-- Dynamic column chips -->
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="recip-filter-sel">Filter Recipients Rule / प्राप्तकर्ता फ़िल्टर शर्त</label>
+              <select id="recip-filter-sel" class="select-box" onchange="renderRecipientTable()">
+                <option value="all">All Cities (कोई फ़िल्टर नहीं)</option>
+                <option value="Shimla">Filter: City Equal to "Shimla"</option>
+                <option value="Kangra">Filter: City Equal to "Kangra"</option>
+                <option value="top">Filter: Marks Greater than or equal to 85</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="inset inset--positive" id="recip-count-banner">
+              <strong>Mail Merge Recipients:</strong> 4 of 4 recipients will receive merged letters.
+            </div>
+            <div class="hb-table-wrap">
+              <table class="hb-table" id="recip-table">
+                <thead id="recip-thead"></thead>
+                <tbody id="recip-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- Q15 MAIN + OR (ASSERTION-REASON) -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q15">
+      <div class="question-head">
+        <span class="step-badge">Q15</span>
+        <span class="status-tag status-tag--marks">3 MARKS</span>
+        <span class="ribbon-path">Assertion–Reason (1M Option + 2M Justification)</span>
+      </div>
+      <h3>Main: Assertion–Reason — Deleting Table Cells vs. Clearing Cell Contents (Book p. 91)</h3>
+      <p class="hi-text"><strong>मुख्य प्रश्न (अभिकथन–कारण):</strong> सही विकल्प (A/B/C/D) चुनकर 2 पंक्तियों में कारण लिखिए।</p>
+
+      <div class="inset">
+        <p><strong>Assertion (A):</strong> Using <em>Delete Cells</em> in an MS Word table changes the position of neighboring cells, whereas pressing the keyboard <em>Delete</em> key keeps the table grid structure unchanged.</p>
+        <p class="hi-text"><strong>कथन (A):</strong> MS Word टेबल में <em>Delete Cells</em> का उपयोग करने से पास वाले सेलों की स्थिति बदल जाती है, जबकि कीबोर्ड की <em>Delete</em> कुंजी दबाने से टेबल का ढाँचा वैसा ही रहता है।</p>
+        <hr style="border: 0; border-top: 1px solid var(--outline-variant); margin: var(--space-sm) 0;">
+        <p><strong>Reason (R):</strong> <em>Delete Cells</em> removes the actual cell box and shifts remaining cells left or up (<em>Shift cells left</em> / <em>Shift cells up</em>), while the keyboard <em>Delete</em> key only erases the text inside the cell.</p>
+        <p class="hi-text"><strong>कारण (R):</strong> <em>Delete Cells</em> पूरा सेल बॉक्स हटाकर बचे हुए सेलों को बाएँ या ऊपर खिसका देता है, जबकि कीबोर्ड की <em>Delete</em> कुंजी केवल सेल के अंदर लिखा टेक्स्ट मिटाती है।</p>
+      </div>
+
+      <!-- INTERACTIVE LAB 9: ASSERTION-REASON TESTER + DELETE CELLS VS DELETE KEY -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 9: Test Your Choice + 3×3 Table "Delete Cells" vs. "Delete Key" Simulator</strong>
+            <div class="field-hint">Choose (A), (B), (C), or (D) below, then test the difference on cell B2 inside the 3×3 table!</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" onclick="checkAR('q15m', 'A')">(A) Both A &amp; R true; R explains A</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('q15m', 'B')">(B) Both true; R does not explain A</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('q15m', 'C')">(C) A true, R false</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('q15m', 'D')">(D) A false, R true</button>
+        </div>
+        <div class="inset" id="ar-feedback-q15m">
+          Select an option above to check your 3-mark Assertion–Reason answer, or experiment with cell <strong>B2</strong> below.
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <span class="field-label">Action on Highlighted Cell B2 / सेल B2 पर क्रिया चुनें</span>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary is-active" id="del-btn-reset" onclick="runDeleteCellSim('reset')">Original 3×3 Grid</button>
+              <button type="button" class="button button--secondary" id="del-btn-key" onclick="runDeleteCellSim('key')">Press Keyboard [Delete] Key</button>
+              <button type="button" class="button button--secondary" id="del-btn-left" onclick="runDeleteCellSim('left')">Delete Cells → Shift cells left</button>
+              <button type="button" class="button button--secondary" id="del-btn-up" onclick="runDeleteCellSim('up')">Delete Cells → Shift cells up</button>
+              <button type="button" class="button button--secondary" id="del-btn-row" onclick="runDeleteCellSim('row')">Delete Entire Row 2</button>
+            </div>
+            <div class="inset inset--primary" id="del-sim-explain">
+              <strong>Original Grid:</strong> Cell <strong>B2</strong> is selected. Try pressing the keyboard <em>Delete</em> key vs. <em>Delete Cells</em>!
+            </div>
+          </div>
+          <div>
+            <table class="sim-table" id="del-sim-table">
+              <!-- Populated dynamically -->
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q15 OR: LINE SPACING MODES -->
+      <div class="choice-divider">
+        <span class="step-badge">Q15</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा</span>
+        <span class="ribbon-path">Home → Paragraph → Line and Paragraph Spacing</span>
+      </div>
+      <h3>OR: Assertion–Reason — Proportional vs. Fixed Line Spacing Modes in MS Word</h3>
+      <p class="hi-text"><strong>अथवा (अभिकथन–कारण):</strong> MS Word में Line Spacing के विभिन्न मोड (Single, 1.5 lines, Double, At least, Exactly) पर आधारित प्रश्न।</p>
+
+      <div class="inset">
+        <p><strong>Assertion (A):</strong> Setting Line Spacing to <em>1.5 lines</em> or <em>Double</em> automatically gives taller vertical breathing room even if one word has a large font size, whereas <em>Exactly</em> can cut off the top of oversized letters.</p>
+        <p class="hi-text"><strong>कथन (A):</strong> लाइन स्पेसिंग को <em>1.5 lines</em> या <em>Double</em> रखने पर बड़े फ़ॉन्ट वाले शब्द के लिए जगह अपने-आप बढ़ जाती है, जबकि <em>Exactly</em> चुनने पर बड़े अक्षर ऊपर से कट सकते हैं।</p>
+        <hr style="border: 0; border-top: 1px solid var(--outline-variant); margin: var(--space-sm) 0;">
+        <p><strong>Reason (R):</strong> Proportional modes (<em>Single, 1.5 lines, Double</em>) adjust line height based on the largest character on each line, while <em>Exactly</em> forces every line into a strict fixed point height.</p>
+        <p class="hi-text"><strong>कारण (R):</strong> आनुपातिक मोड (<em>Single, 1.5 lines, Double</em>) पंक्ति की सबसे बड़ी अक्षर-ऊँचाई के अनुसार जगह बढ़ाते हैं, जबकि <em>Exactly</em> हर पंक्ति की ऊँचाई निश्चित पॉइंट्स पर लॉक कर देता है।</p>
+      </div>
+
+      <!-- INTERACTIVE LAB 10: LINE SPACING MODES -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 10: Line Spacing Modes Simulator (Single, 1.5, Double, At least, Exactly)</strong>
+            <div class="field-hint">Switch modes and toggle a large 26pt word in Line 2 to see why "Exactly 14 pt" clips text while "At least" and "1.5 lines" expand safely.</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" onclick="checkAR('q15o', 'A')">(A) Both A &amp; R true; R explains A</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('q15o', 'B')">(B) Both true; R does not explain A</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('q15o', 'C')">(C) A true, R false</button>
+          <button type="button" class="button button--secondary" onclick="checkAR('q15o', 'D')">(D) A false, R true</button>
+        </div>
+        <div class="inset" id="ar-feedback-q15o">
+          Choose (A), (B), (C), or (D) to see the 3-mark justification, and test the Line Spacing controls below.
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="ls-mode-sel">Line Spacing Mode / लाइन स्पेसिंग मोड</label>
+              <select id="ls-mode-sel" class="select-box" onchange="updateLineSpacingSim()">
+                <option value="1.0">Single (1.0× font height)</option>
+                <option value="1.15">1.15 lines (MS Word 2010 Default)</option>
+                <option value="1.5" selected>1.5 lines (1.5× — Exam Readable Standard)</option>
+                <option value="2.0">Double (2.0× — Draft / Proofreading)</option>
+                <option value="atleast">At least 14 pt (Minimum 14pt, grows if needed)</option>
+                <option value="exactly">Exactly 14 pt (Locked 14pt — clips large words!)</option>
+              </select>
+            </div>
+            <button type="button" class="button button--secondary" id="ls-bigword-btn" onclick="toggleBigWord()">Include 26pt Tall Word in Line 2: OFF</button>
+            <div class="inset inset--primary" id="ls-explain">
+              <strong>1.5 lines:</strong> Adds half a line of extra vertical air between every line, making long paragraphs easy to read.
+            </div>
+          </div>
+          <div class="word-window">
+            <div class="word-titlebar">
+              <span>Home → Paragraph → Line Spacing Preview</span>
+              <span class="mono" id="ls-badge">1.5 LINES</span>
+            </div>
+            <div class="word-desk">
+              <div class="word-sheet line-space-sample" id="ls-preview-box">
+                <p id="ls-p1" style="line-height: 1.5; margin-bottom: 0;">Line 1: Digital Documentation in MS Word 2010 helps students format clean reports.<br>Line 2: When you insert <span id="ls-big-span">special headings</span> inside a paragraph, watch how line spacing reacts.<br>Line 3: Proportional spacing expands automatically; Exactly stays rigid.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- Q16 MAIN + OR -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q16">
+      <div class="question-head">
+        <span class="step-badge">Q16</span>
+        <span class="status-tag status-tag--marks">3 MARKS</span>
+        <span class="ribbon-path">Text Selection &amp; Table Navigation Keys</span>
+      </div>
+      <h3>Main: Write the function of mouse clicks (Single, Double, Triple) for text selection and keys (Tab, Shift + Tab, Arrow) for table navigation.</h3>
+      <p class="hi-text"><strong>मुख्य प्रश्न:</strong> टेक्स्ट चयन के लिए माउस क्लिक (Single, Double, Triple) तथा टेबल नेविगेशन के लिए कुंजियों (Tab, Shift + Tab, Arrow) का कार्य लिखिए।</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (1.5M Mouse Clicks + 1.5M Table Keys)</div>
+          <p><strong>A. Mouse Clicks in Document Text (1.5M):</strong></p>
+          <ul>
+            <li><strong>Single Click:</strong> Places the blinking insertion cursor at that exact spot (in the left Selection Bar, selects one line).</li>
+            <li><strong>Double Click:</strong> Selects the entire <strong>word</strong> under the pointer (in the Selection Bar, selects one paragraph).</li>
+            <li><strong>Triple Click:</strong> Selects the entire <strong>paragraph</strong> (in the Selection Bar, selects the whole document).</li>
+          </ul>
+          <p><strong>B. Keyboard Keys Inside a Table (1.5M):</strong></p>
+          <ul>
+            <li><strong>Tab:</strong> Moves forward to the next cell; if pressed in the <em>very last cell</em>, adds a <strong>new empty row</strong> at the bottom!</li>
+            <li><strong>Shift + Tab:</strong> Moves backward to the previous cell.</li>
+            <li><strong>Arrow Keys (↑ ↓ ← →):</strong> Move one character left/right or up/down between rows.</li>
+          </ul>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (1.5 अंक माउस क्लिक + 1.5 अंक टेबल कुंजियाँ)</div>
+          <p><strong>A. टेक्स्ट चयन के लिए माउस क्लिक (1.5 अंक):</strong></p>
+          <ul>
+            <li><strong>Single Click (एक क्लिक):</strong> टेक्स्ट के अंदर कर्सर रखता है।</li>
+            <li><strong>Double Click (दो बार क्लिक):</strong> एक पूरा <strong>शब्द (Word)</strong> चुनता है।</li>
+            <li><strong>Triple Click (तीन बार क्लिक):</strong> पूरा <strong>पैराग्राफ़ (Paragraph)</strong> एक साथ चुनता है।</li>
+          </ul>
+          <p><strong>B. टेबल नेविगेशन के लिए कुंजियाँ (1.5 अंक):</strong></p>
+          <ul>
+            <li><strong>Tab:</strong> अगले सेल में ले जाता है; टेबल के <em>आखिरी सेल</em> में दबाने पर नीचे एक <strong>नई पंक्ति (Row)</strong> जोड़ देता है!</li>
+            <li><strong>Shift + Tab:</strong> पिछले सेल में वापस ले जाता है।</li>
+            <li><strong>Arrow कुंजियाँ (↑ ↓ ← →):</strong> ऊपर, नीचे, बाएँ या दाएँ सेल में जाने के लिए।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 11: MOUSE CLICKS & TABLE NAVIGATION SANDBOX -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 11: Mouse Click Selector &amp; Live Table Keyboard Navigator</strong>
+            <div class="field-hint">Click the simulator buttons (or click/double-click words below) and press Tab inside the table's last cell to watch a new row appear!</div>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <span class="field-label">1. Mouse Click Selection Tester</span>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="simTextClick('single')">Single Click (Cursor)</button>
+              <button type="button" class="button button--secondary" onclick="simTextClick('double')">Double Click (Word)</button>
+              <button type="button" class="button button--secondary" onclick="simTextClick('triple')">Triple Click (Paragraph)</button>
+            </div>
+            <div class="word-sheet click-para" id="click-para-box" style="min-height: 110px;">
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">Learning</span>
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">MS</span>
+              <span class="click-word is-sel" id="click-target-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">Word</span>
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">shortcuts</span>
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">saves</span>
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">time</span>
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">during</span>
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">board</span>
+              <span class="click-word" onclick="simWordEvent(1, this)" ondblclick="simWordEvent(2, this)">exams.</span>
+            </div>
+            <div class="inset" id="click-status-msg"><strong>Double Click active:</strong> Selects the single word "Word".</div>
+          </div>
+          <div class="field-group" style="gap: var(--space-sm);">
+            <span class="field-label">2. Live Table Navigation (Click any cell &amp; press Tab / Shift+Tab)</span>
+            <table class="sim-table" id="nav-kbd-table">
+              <thead>
+                <tr>
+                  <th>Roll</th>
+                  <th>Student</th>
+                  <th>Marks</th>
+                </tr>
+              </thead>
+              <tbody id="nav-kbd-tbody">
+                <tr>
+                  <td><input class="cell-input" value="101" onkeydown="handleTableKey(event, this)" aria-label="Row 1 Roll"></td>
+                  <td><input class="cell-input" value="Aarav" onkeydown="handleTableKey(event, this)" aria-label="Row 1 Student"></td>
+                  <td><input class="cell-input" value="94" onkeydown="handleTableKey(event, this)" aria-label="Row 1 Marks"></td>
+                </tr>
+                <tr>
+                  <td><input class="cell-input" value="102" onkeydown="handleTableKey(event, this)" aria-label="Row 2 Roll"></td>
+                  <td><input class="cell-input" value="Diya" onkeydown="handleTableKey(event, this)" aria-label="Row 2 Student"></td>
+                  <td><input class="cell-input" value="89" onkeydown="handleTableKey(event, this)" aria-label="Row 2 Marks"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="inset inset--primary" id="kbd-table-msg">
+              <strong>Try it:</strong> Put your cursor in cell <strong>89</strong> (the very last cell) and press <strong>Tab</strong>—MS Word automatically adds Row 3!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q16 OR -->
+      <div class="choice-divider">
+        <span class="step-badge">Q16</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा</span>
+        <span class="ribbon-path">Table Tools → Layout → Rows &amp; Columns Dialog Launcher → Insert Cells</span>
+      </div>
+      <h3>OR: How do you insert individual cells into an existing table? Explain "Shift cells right" and "Shift cells down".</h3>
+      <p class="hi-text"><strong>अथवा:</strong> मौजूदा टेबल में व्यक्तिगत सेल कैसे जोड़े जाते हैं? "Shift cells right" और "Shift cells down" विकल्प को समझाइए।</p>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Simple English Answer (3 Marks)</div>
+          <p><strong>Steps to Insert Cells (1M):</strong> Click inside the target cell → go to <strong>Table Tools → Layout</strong> tab → click the tiny <strong>Dialog Box Launcher (↘)</strong> in the <strong>Rows &amp; Columns</strong> group (or Right-click → <strong>Insert → Insert Cells...</strong>) → pick an option → click <strong>OK</strong>.</p>
+          <ul>
+            <li><strong>Shift cells right (1M):</strong> Inserts a new blank cell at the cursor and pushes the current cell and all cells to its right <strong>one column rightward</strong> (widening that row).</li>
+            <li><strong>Shift cells down (1M):</strong> Inserts a new blank cell at the cursor and pushes the current cell and all cells below it <strong>one row downward</strong> (creating an extra cell below).</li>
+          </ul>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">सरल हिन्दी उत्तर (3 अंक)</div>
+          <p><strong>सेल जोड़ने के चरण (1 अंक):</strong> उस सेल पर क्लिक करें जहाँ नया सेल चाहिए → <strong>Table Tools → Layout</strong> टैब → <strong>Rows &amp; Columns</strong> के छोटे तीर (↘) पर क्लिक करें (या राइट-क्लिक → <strong>Insert → Insert Cells...</strong>) → विकल्प चुनकर <strong>OK</strong> करें।</p>
+          <ul>
+            <li><strong>Shift cells right (1 अंक):</strong> कर्सर की जगह नया खाली सेल जोड़ता है और मौजूदा व दाईं ओर के सेलों को <strong>एक कदम दाएँ</strong> खिसका देता है।</li>
+            <li><strong>Shift cells down (1 अंक):</strong> कर्सर की जगह नया खाली सेल जोड़ता है और मौजूदा व नीचे वाले सेलों को <strong>एक कदम नीचे</strong> खिसका देता है।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 12: INSERT CELLS SHIFTING -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 12: Insert Cells Shifting Simulator (Cell B2 Selected)</strong>
+            <div class="field-hint">Compare how "Shift cells right" vs. "Shift cells down" pushes existing cells out of the way.</div>
+          </div>
+        </div>
+        <div class="lab-split">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <span class="field-label">Choose Insert Cells Option at B2 / विकल्प चुनें</span>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary is-active" id="ins-btn-reset" onclick="runInsertCellSim('reset')">Original 3×3 Grid</button>
+              <button type="button" class="button button--secondary" id="ins-btn-right" onclick="runInsertCellSim('right')">Shift cells right</button>
+              <button type="button" class="button button--secondary" id="ins-btn-down" onclick="runInsertCellSim('down')">Shift cells down</button>
+              <button type="button" class="button button--secondary" id="ins-btn-row" onclick="runInsertCellSim('row')">Insert entire row</button>
+              <button type="button" class="button button--secondary" id="ins-btn-col" onclick="runInsertCellSim('col')">Insert entire column</button>
+            </div>
+            <div class="inset inset--primary" id="ins-sim-explain">
+              <strong>Original 3×3 Grid:</strong> Cell <strong>B2</strong> is highlighted. Pick an Insert option above to see where B2, C2, and B3 move!
+            </div>
+          </div>
+          <div>
+            <table class="sim-table" id="ins-sim-table">
+              <!-- Populated dynamically -->
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- SECTION D BANNER -->
+    <!-- ===================================================== -->
+    <section class="section-divider" aria-labelledby="sec-d-heading">
+      <span class="status-tag">SECTION D • CASE-STUDY VERY LONG ANSWER QUESTIONS • 2 × 5 = 10 MARKS</span>
+      <h2 id="sec-d-heading" style="margin-top: var(--space-sm);">खंड D — केस-स्टडी आधारित दीर्घ उत्तरीय प्रश्न (Q17 व Q18, मुख्य व अथवा सहित)</h2>
+      <p>Each Case Study carries <strong>5 Marks</strong> split into sub-parts <span class="mono">(a) 2M + (b) 1.5M + (c) 1.5M</span>. Always write exact <strong>Tab → Group → Command</strong> Ribbon paths for full marks.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- Q17 CASE STUDY 1 (MAIN + OR) -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q17">
+      <div class="question-head">
+        <span class="step-badge">Q17</span>
+        <span class="status-tag status-tag--marks">5 MARKS • CASE STUDY</span>
+        <span class="ribbon-path">Page Setup • Fill Effects • Symbols • Page Numbers</span>
+      </div>
+      <h3>Main Case Study: Annual School Magazine Cover &amp; Inner Pages</h3>
+      <div class="inset">
+        <p><strong>Scenario:</strong> A school editorial team is designing a <strong>Landscape</strong> Annual Magazine cover and inner pages in MS Word 2010. They want a decorative <strong>WordArt</strong> masthead, a realistic <strong>Texture</strong> page background, scientific symbols like <strong>π</strong> and <strong>Ω</strong> inside articles, and automatic sequential <strong>Page Numbers</strong> at the bottom of every page.</p>
+        <p class="hi-text"><strong>परिदृश्य:</strong> एक स्कूल की संपादकीय टीम MS Word में <strong>Landscape</strong> ओरिएंटेशन वाली वार्षिक पत्रिका बना रही है। वे कवर पर सजावटी <strong>WordArt</strong> शीर्षक, <strong>Texture</strong> पेज बैकग्राउंड, लेखों में <strong>π</strong> व <strong>Ω</strong> चिह्न और हर पेज के नीचे अपने-आप <strong>Page Numbers</strong> लगाना चाहते हैं।</p>
+        <p style="margin-top: var(--space-sm);"><strong>Questions:</strong> (a) How will they set Landscape orientation and a Texture background? (2M) &nbsp;|&nbsp; (b) Write the Ribbon path to insert WordArt and symbols π, Ω. (1.5M) &nbsp;|&nbsp; (c) Which feature adds 1, 2, 3… automatically in the Footer, and how is it inserted? (1.5M)</p>
+      </div>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Model 5-Mark Answer (Simple English)</div>
+          <p><strong>(a) Landscape &amp; Texture Background (2M):</strong></p>
+          <ul>
+            <li><em>Landscape (1M):</em> Click <strong>Page Layout → Page Setup → Orientation → Landscape</strong>.</li>
+            <li><em>Texture (1M):</em> Click <strong>Page Layout → Page Background → Page Color → Fill Effects... → Texture</strong> tab → select a texture (e.g., Marble/Wood) → <strong>OK</strong>.</li>
+          </ul>
+          <p><strong>(b) WordArt &amp; Symbols π, Ω (1.5M):</strong></p>
+          <ul>
+            <li><em>WordArt:</em> <strong>Insert → Text → WordArt</strong> → pick a 3D/decorative style and type the magazine title.</li>
+            <li><em>Symbols:</em> <strong>Insert → Symbols → Symbol (Ω)</strong> → click <strong>π</strong> or <strong>Ω</strong> (or click <em>More Symbols...</em>).</li>
+          </ul>
+          <p><strong>(c) Automatic Page Numbers (1.5M):</strong> Use the <strong>Page Number</strong> feature via <strong>Insert → Header &amp; Footer → Page Number → Bottom of Page</strong>, which automatically places sequential numbers (<span class="mono">1, 2, 3…</span>) in the Footer.</p>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">आदर्श 5-अंक उत्तर (सरल हिन्दी)</div>
+          <p><strong>(क) Landscape व Texture बैकग्राउंड (2 अंक):</strong></p>
+          <ul>
+            <li><em>Landscape (1 अंक):</em> <strong>Page Layout → Page Setup → Orientation → Landscape</strong> चुनें।</li>
+            <li><em>Texture (1 अंक):</em> <strong>Page Layout → Page Background → Page Color → Fill Effects... → Texture</strong> टैब से मनपसंद टेक्सचर चुनकर <strong>OK</strong> करें।</li>
+          </ul>
+          <p><strong>(ख) WordArt व चिह्न π, Ω (1.5 अंक):</strong></p>
+          <ul>
+            <li><em>WordArt:</em> <strong>Insert → Text → WordArt</strong> से सजावटी शीर्षक डालें।</li>
+            <li><em>Symbols:</em> <strong>Insert → Symbols → Symbol (Ω)</strong> पर क्लिक कर <strong>π</strong> या <strong>Ω</strong> चुनें (या <em>More Symbols...</em> खोलें)।</li>
+          </ul>
+          <p><strong>(ग) पेज नंबर (1.5 अंक):</strong> <strong>Insert → Header &amp; Footer → Page Number → Bottom of Page</strong> चुनने से फ़ुटर में हर पेज पर अपने-आप <span class="mono">1, 2, 3…</span> नंबर जुड़ जाते हैं।</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 13: MAGAZINE CASE STUDY BUILDER -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 13: Magazine Cover &amp; Inner Page Assembler (Q17 Check)</strong>
+            <div class="field-hint">Toggle all 4 required exam settings to see the Landscape Magazine sheet come together.</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary is-active" id="mag-btn-orient" onclick="toggleMagFeature('landscape')">Orientation: Landscape (Wide)</button>
+          <button type="button" class="button button--secondary is-active" id="mag-btn-tex" onclick="toggleMagFeature('texture')">Texture: Marble</button>
+          <button type="button" class="button button--secondary is-active" id="mag-btn-sym" onclick="toggleMagFeature('symbols')">Symbols: π &amp; Ω Added</button>
+          <button type="button" class="button button--secondary is-active" id="mag-btn-num" onclick="toggleMagFeature('pagenum')">Page Number: Bottom</button>
+        </div>
+        <div class="word-desk">
+          <div class="word-sheet sheet-tex-marble" id="mag-sheet" style="max-width: 540px; min-height: 190px; display: flex; flex-direction: column;">
+            <div style="text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: var(--space-xs); margin-bottom: var(--space-sm);">
+              <strong style="font-size: 1.35rem; color: var(--primary); letter-spacing: 0.04em;">ANNUAL SCIENCE MAGAZINE (WordArt)</strong>
+            </div>
+            <p style="font-size: 0.88rem;">Science Lab Report: Resistance is measured in <strong id="mag-sym-text">Ω (Ohms) and circle area uses πr²</strong>.</p>
+            <div style="margin-top: auto; border-top: 1px dashed var(--tertiary); padding-top: var(--space-xs); display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700;">
+              <span>GSSS Editorial Team</span>
+              <span class="mono" id="mag-pgnum-text">Page 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q17 OR -->
+      <div class="choice-divider">
+        <span class="step-badge">Q17</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा • 5 MARKS</span>
+        <span class="ribbon-path">Navigation Pane • Print Preview • Collate • Alt + F4</span>
+      </div>
+      <h3>OR Case Study: Preparing, Proofreading &amp; Printing 3 Collated Copies of an Exam Paper</h3>
+      <div class="inset">
+        <p><strong>Scenario:</strong> A teacher has typed a 4-page Science Question Paper in MS Word 2010. Before distributing it, she wants to: (a) add a Box Page Border and a diagonal <em>"CONFIDENTIAL"</em> Watermark, (b) quickly check every occurrence of the word <em>"Diagram"</em> and verify page margins before printing, and (c) print <strong>3 complete sets</strong> in exact page sequence without manually sorting pages, then save and close Word.</p>
+        <p class="hi-text"><strong>परिदृश्य:</strong> एक शिक्षक ने 4 पेज का प्रश्न-पत्र टाइप किया है। वे: (क) Box पेज बॉर्डर व तिरछा <em>"CONFIDENTIAL"</em> वाटरमार्क लगाना चाहते हैं, (ख) <em>"Diagram"</em> शब्द जाँचकर प्रिंट से पहले पेज की जाँच करना चाहते हैं, और (ग) बिना पेज छांटे क्रम से <strong>3 पूरी प्रतियाँ</strong> प्रिंट कर फ़ाइल सेव व बंद करना चाहते हैं।</p>
+      </div>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Model 5-Mark Answer (Simple English)</div>
+          <p><strong>(a) Box Page Border &amp; Watermark (2M):</strong></p>
+          <ul>
+            <li><em>Page Border:</em> <strong>Page Layout → Page Background → Page Borders</strong> → choose <strong>Box</strong> → select Style/Width → <strong>OK</strong>.</li>
+            <li><em>Watermark:</em> <strong>Page Layout → Page Background → Watermark → Custom Watermark...</strong> → choose <strong>Text watermark</strong>, type <em>CONFIDENTIAL</em>, pick <strong>Diagonal</strong> → <strong>OK</strong>.</li>
+          </ul>
+          <p><strong>(b) Searching &amp; Pre-Print Check (1.5M):</strong> Press <strong>Ctrl + F</strong> to open the <strong>Navigation Pane</strong> and type <em>"Diagram"</em> to jump to every yellow-highlighted match. Then open <strong>File → Print</strong> to inspect margins and page breaks in <strong>Print Preview</strong>.</p>
+          <p><strong>(c) Printing 3 Sorted Sets &amp; Closing Word (1.5M):</strong> Set <strong>Copies = 3</strong> and keep <strong>Collate</strong> selected (prints full Copy 1: pages 1–4, then Copy 2, then Copy 3—no manual sorting needed!). Save with <strong>Ctrl + S</strong> and close MS Word using <strong>Alt + F4</strong>.</p>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">आदर्श 5-अंक उत्तर (सरल हिन्दी)</div>
+          <p><strong>(क) बॉक्स पेज बॉर्डर व वाटरमार्क (2 अंक):</strong></p>
+          <ul>
+            <li><em>पेज बॉर्डर:</em> <strong>Page Layout → Page Background → Page Borders</strong> → <strong>Box</strong> चुनकर Style/Width सेट करें और <strong>OK</strong> दबाएँ।</li>
+            <li><em>वाटरमार्क:</em> <strong>Page Layout → Page Background → Watermark → Custom Watermark...</strong> → <strong>Text watermark</strong> में <em>CONFIDENTIAL</em> लिखें, <strong>Diagonal</strong> चुनें व <strong>OK</strong> करें।</li>
+          </ul>
+          <p><strong>(ख) शब्द खोजना व प्रिंट प्रीव्यू जाँच (1.5 अंक):</strong> <strong>Ctrl + F</strong> से <strong>Navigation Pane</strong> खोलकर <em>"Diagram"</em> खोजें। फिर <strong>File → Print</strong> में <strong>Print Preview</strong> से मार्जिन व पेज ब्रेक जाँचें।</p>
+          <p><strong>(ग) 3 प्रतियाँ क्रम से प्रिंट व Word बंद करना (1.5 अंक):</strong> <strong>Copies = 3</strong> व <strong>Collate</strong> चुनें (पहले पूरी कॉपी 1, फिर कॉपी 2, फिर कॉपी 3 छपती है)। <strong>Ctrl + S</strong> से सहेजकर <strong>Alt + F4</strong> से Word बंद करें।</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- Q18 CASE STUDY 2 (MAIN + OR) -->
+    <!-- ===================================================== -->
+    <article class="question-block" id="q18">
+      <div class="question-head">
+        <span class="step-badge">Q18</span>
+        <span class="status-tag status-tag--marks">5 MARKS • CASE STUDY</span>
+        <span class="ribbon-path">Mailings → Start Mail Merge → Insert Merge Field → Finish &amp; Merge</span>
+      </div>
+      <h3>Main Case Study: Generating Personalized Sports Merit Certificates via Mail Merge</h3>
+      <div class="inset">
+        <p><strong>Scenario:</strong> After the Annual Sports Meet, the school clerk must issue 50 identical Merit Certificates where only each winner's <strong>Name</strong>, <strong>Event</strong>, and <strong>Position</strong> change. Instead of typing 50 separate files, she decides to use MS Word's <strong>Mail Merge</strong> feature.</p>
+        <p class="hi-text"><strong>परिदृश्य:</strong> वार्षिक खेलकूद के बाद क्लर्क को 50 विजेता विद्यार्थियों के लिए एक जैसे मेरिट सर्टिफ़िकेट बनाने हैं, जिनमें केवल <strong>Name</strong>, <strong>Event</strong> और <strong>Position</strong> बदलता है। 50 अलग फ़ाइलें टाइप करने की बजाय वह <strong>Mail Merge</strong> का उपयोग करना चाहती हैं।</p>
+        <p style="margin-top: var(--space-sm);"><strong>Questions:</strong> (a) Explain how to set up the Main Document and Data Source (with custom fields). (2M) &nbsp;|&nbsp; (b) How will she insert placeholders and filter only Gold-medal winners? (1.5M) &nbsp;|&nbsp; (c) How does she verify output and generate the final printable certificates? (1.5M)</p>
+      </div>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Model 5-Mark Answer (Simple English)</div>
+          <p><strong>(a) Main Document &amp; Data Source (2M):</strong> Type the common certificate wording in the <strong>Main Document</strong>. Then go to <strong>Mailings → Select Recipients → Type a New List</strong>, click <strong>Customize Columns...</strong> to keep/add fields (<em>Name, Event, Position</em>), enter all 50 rows, and save the Data Source.</p>
+          <p><strong>(b) Placeholders &amp; Filtering (1.5M):</strong> Click <strong>Mailings → Insert Merge Field</strong> to place <span class="mono">&lt;&lt;Name&gt;&gt;</span>, <span class="mono">&lt;&lt;Event&gt;&gt;</span>, and <span class="mono">&lt;&lt;Position&gt;&gt;</span> into the certificate. To select only 1st-place winners, open <strong>Edit Recipient List → Filter...</strong> and set <em>Position Equal to First</em>.</p>
+          <p><strong>(c) Preview &amp; Finish &amp; Merge (1.5M):</strong> Click <strong>Preview Results</strong> and step through records (<span class="mono">◄ ►</span>) to verify layout. Finally, click <strong>Finish &amp; Merge → Edit Individual Documents</strong> (to save all certificates in one file) or <strong>Print Documents</strong>.</p>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">आदर्श 5-अंक उत्तर (सरल हिन्दी)</div>
+          <p><strong>(क) मेन डॉक्यूमेंट व डेटा सोर्स बनाना (2 अंक):</strong> पहले सर्टिफ़िकेट का सामान्य पाठ <strong>Main Document</strong> में लिखें। फिर <strong>Mailings → Select Recipients → Type a New List</strong> में <strong>Customize Columns</strong> से <em>Name, Event, Position</em> फ़ील्ड बनाकर 50 नाम भरें व सहेजें।</p>
+          <p><strong>(ख) मर्ज फ़ील्ड डालना व फ़िल्टर करना (1.5 अंक):</strong> <strong>Insert Merge Field</strong> से <span class="mono">&lt;&lt;Name&gt;&gt;</span>, <span class="mono">&lt;&lt;Event&gt;&gt;</span>, <span class="mono">&lt;&lt;Position&gt;&gt;</span> डालें। केवल प्रथम विजेताओं के लिए <strong>Edit Recipient List → Filter...</strong> में <em>Position = First</em> सेट करें।</p>
+          <p><strong>(ग) प्रीव्यू व फ़िनिश मर्ज (1.5 अंक):</strong> <strong>Preview Results</strong> से सभी सर्टिफ़िकेट जाँचें। अंत में <strong>Finish &amp; Merge → Edit Individual Documents</strong> (सहेजने हेतु) या <strong>Print Documents</strong> चुनें।</p>
+        </div>
+      </div>
+
+      <!-- Q18 OR -->
+      <div class="choice-divider">
+        <span class="step-badge">Q18</span>
+        <span class="status-tag status-tag--or">OR CHOICE / अथवा • 5 MARKS</span>
+        <span class="ribbon-path">Table Tools → Design &amp; Layout (Contextual Tabs)</span>
+      </div>
+      <h3>OR Case Study: Formatting a Class Marks Table &amp; Mastering MS Word's Contextual Tabs</h3>
+      <div class="inset">
+        <p><strong>Scenario:</strong> A student creates a Marks Table using <strong>Draw Table / Insert Table</strong>. She now wants to: (a) make column widths fit the text automatically and insert a new column to the right for <em>"Grade"</em>, (b) add a light blue Shading fill to the header row and center-align all marks inside their cells, and (c) explain which <strong>three contextual tabs</strong> appear in MS Word 2010 when working with Shapes, Pictures, and Tables.</p>
+        <p class="hi-text"><strong>परिदृश्य:</strong> एक छात्रा ने Marks Table बनाई है। वह: (क) कॉलम की चौड़ाई टेक्स्ट के अनुसार फिट कर दाईं ओर <em>"Grade"</em> कॉलम जोड़ना चाहती है, (ख) हेडर रो में हल्का नीला शेड व सेलों में टेक्स्ट को बीच में लाना चाहती है, और (ग) MS Word 2010 के <strong>तीन प्रमुख Contextual Tabs</strong> (Shapes, Pictures, Tables) का नाम बताना चाहती है।</p>
+      </div>
+
+      <div class="bilingual-grid">
+        <div class="lang-col lang-col--en">
+          <div class="lang-col-label">Model 5-Mark Answer (Simple English)</div>
+          <p><strong>(a) AutoFit &amp; Insert Column Right (2M):</strong> Click inside the table → go to <strong>Table Tools → Layout</strong> → click <strong>AutoFit → AutoFit Contents</strong>. Then click inside the last column and click <strong>Insert Right</strong> (under <em>Rows &amp; Columns</em>) to add the <em>Grade</em> column.</p>
+          <p><strong>(b) Header Shading &amp; Cell Alignment (1.5M):</strong> Select the header row → go to <strong>Table Tools → Design → Shading</strong> and choose Light Blue. Select the marks cells → go to <strong>Table Tools → Layout → Alignment → Align Center</strong>.</p>
+          <p><strong>(c) Three Big Contextual Tabs in MS Word 2010 (1.5M):</strong></p>
+          <ol>
+            <li>For Shapes / WordArt: <strong>Drawing Tools → Format</strong></li>
+            <li>For Pictures: <strong>Picture Tools → Format</strong></li>
+            <li>For Tables: <strong>Table Tools → Design &amp; Layout</strong></li>
+          </ol>
+        </div>
+        <div class="lang-col lang-col--hi">
+          <div class="lang-col-label">आदर्श 5-अंक उत्तर (सरल हिन्दी)</div>
+          <p><strong>(क) AutoFit व दाईं ओर कॉलम जोड़ना (2 अंक):</strong> टेबल पर क्लिक करें → <strong>Table Tools → Layout → AutoFit → AutoFit Contents</strong> चुनें। फिर अंतिम कॉलम में क्लिक कर <strong>Insert Right</strong> से <em>Grade</em> कॉलम जोड़ें।</p>
+          <p><strong>(ख) शेडिंग व सेल अलाइनमेंट (1.5 अंक):</strong> हेडर रो चुनकर <strong>Table Tools → Design → Shading</strong> से हल्का नीला रंग भरें। अंकों के सेल चुनकर <strong>Table Tools → Layout → Alignment → Align Center</strong> चुनें।</p>
+          <p><strong>(ग) MS Word 2010 के 3 प्रमुख Contextual Tabs (1.5 अंक):</strong></p>
+          <ol>
+            <li>Shapes / WordArt के लिए: <strong>Drawing Tools → Format</strong></li>
+            <li>Pictures के लिए: <strong>Picture Tools → Format</strong></li>
+            <li>Tables के लिए: <strong>Table Tools → Design &amp; Layout</strong></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 14: CONTEXTUAL TABS & TABLE MAKEOVER -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <strong>Interactive Lab 14: Contextual Tabs Explorer (Click Any Object to Reveal Its Hidden MS Word 2010 Tab!)</strong>
+            <div class="field-hint">In MS Word 2010, contextual tabs stay hidden until you select a Shape, Picture, or Table. Click each object below!</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" id="ctx-btn-none" onclick="selectContextObj('none')">1. Plain Text Selected</button>
+          <button type="button" class="button button--secondary" id="ctx-btn-shape" onclick="selectContextObj('shape')">2. Shape / WordArt Selected</button>
+          <button type="button" class="button button--secondary" id="ctx-btn-pic" onclick="selectContextObj('pic')">3. Picture Selected</button>
+          <button type="button" class="button button--secondary is-active" id="ctx-btn-table" onclick="selectContextObj('table')">4. Table Selected</button>
+        </div>
+        <div class="word-window" style="min-height: 150px;">
+          <div class="word-titlebar">
+            <span>MS Word 2010 Ribbon Header (Watch Contextual Tabs Appear!)</span>
+            <span class="mono" id="ctx-badge">CONTEXTUAL: TABLE TOOLS</span>
+          </div>
+          <div class="word-ribbon" id="ctx-ribbon-bar">
+            <span class="word-tab">File</span>
+            <span class="word-tab">Home</span>
+            <span class="word-tab">Insert</span>
+            <span class="word-tab">Page Layout</span>
+            <span class="word-tab">Mailings</span>
+            <span class="word-tab word-tab--active" id="ctx-dynamic-tab" style="background: var(--primary-container); color: var(--on-primary-container); border-color: var(--tertiary);">Table Tools → Design &amp; Layout</span>
+          </div>
+          <div class="word-desk" style="padding: var(--space-md);">
+            <div class="inset inset--primary" id="ctx-detail-box" style="width: 100%; background: var(--background);">
+              <strong>Table Tools → Design &amp; Layout:</strong> Gives you Shading, Borders, AutoFit, Insert/Delete Cells, and Cell Alignment!
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================== -->
+    <!-- REVISION CHECKLIST & SHORTCUTS CHEAT SHEET -->
+    <!-- ===================================================== -->
+    <section class="section-divider" aria-labelledby="rev-heading">
+      <span class="status-tag">EXAM REVISION • SELF-CHECK TRACKER</span>
+      <h2 id="rev-heading" style="margin-top: var(--space-sm);">Sample Paper 3 Mastery Checklist &amp; Essential Shortcuts</h2>
+      <p class="hi-text">परीक्षा से पहले सभी विषयों पर टिक लगाएँ — आपकी प्रगति इस ब्राउज़र सत्र में सुरक्षित रहेगी।</p>
+
+      <div class="lab-split" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <div class="inset inset--positive" id="chk-progress-banner">
+            <strong>Mastery Progress:</strong> <span class="mono" id="chk-progress-text">0 / 8 topics completed</span>
+          </div>
+          <div id="mastery-checklist" style="border-top: 2px solid var(--on-surface);">
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q11" onchange="saveChecklistState()">
+              <span><strong>Q11:</strong> Page Color 4 Fill Effects tabs &amp; Text vs. Picture Watermark (Washout)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q12" onchange="saveChecklistState()">
+              <span><strong>Q12:</strong> Header/Footer Page Anatomy &amp; Page Borders vs. Paragraph Shading</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q13" onchange="saveChecklistState()">
+              <span><strong>Q13:</strong> Navigation Pane (Ctrl + F) &amp; Print Settings (Range, Copies, Collate, Pages/sheet)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q14" onchange="saveChecklistState()">
+              <span><strong>Q14:</strong> Mail Merge Data-Binding Pipeline, Customize Columns &amp; Recipient Filter</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q15" onchange="saveChecklistState()">
+              <span><strong>Q15:</strong> Assertion–Reason (Delete Cells vs. Delete Key &amp; Line Spacing Modes)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q16" onchange="saveChecklistState()">
+              <span><strong>Q16:</strong> Mouse Clicks (1/2/3), Table Keys (Tab/Shift+Tab/Arrows) &amp; Insert Cells shifting</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q17" onchange="saveChecklistState()">
+              <span><strong>Q17 Case Study:</strong> Landscape Magazine + Texture + Symbols + Page Numbers / 3-Copy Collate Print</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-topic="q18" onchange="saveChecklistState()">
+              <span><strong>Q18 Case Study:</strong> Mail Merge Certificates + Table AutoFit/Alignment + 3 Contextual Tabs</span>
+            </label>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="button button--secondary" id="reset-chk-btn" onclick="resetChecklist(this)">Reset Checklist</button>
+          </div>
+        </div>
+
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>Shortcut / Command</th>
+                <th>Function (English &amp; हिन्दी)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>Ctrl + F</strong></td>
+                <td>Open Navigation Pane to find words (शब्द खोजने हेतु Navigation Pane)।</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Ctrl + H</strong></td>
+                <td>Open Find and Replace dialog (शब्द खोजकर बदलने के लिए)।</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Ctrl + P</strong></td>
+                <td>Open Print &amp; Print Preview view (प्रिंट व प्रीव्यू खोलने हेतु)।</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Ctrl + S</strong></td>
+                <td>Save current document (फ़ाइल सहेजने हेतु)।</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Alt + F4</strong></td>
+                <td>Close MS Word application (MS Word बंद करने का शॉर्टकट)।</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>Tab (Last Cell)</strong></td>
+                <td>Adds a new empty row at the bottom of a table (नई पंक्ति जोड़ता है)।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+      <p>Source Grounding: Prepared from HPBOSE Class 10 Computer Science (CS-203) Syllabus, Unit 3 Digital Documentation (Word Processing Advanced) Textbook, and Sample Paper 3 Question Bank &amp; Bilingual Answer Key.</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ===================================================== */
+    var appState = {
+      langMode: 'both',
+      checklist: {},
+      arSolved: {}
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Safe fallback if sandbox rejects write */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.langMode) appState.langMode = saved.langMode;
+            if (saved.checklist) appState.checklist = saved.checklist;
+            if (saved.arSolved) appState.arSolved = saved.arSolved;
+          }
+        } catch (e) {
+          /* Fresh state */
+        }
+      }
+      applySavedState();
+      initInteractiveLabs();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function applySavedState() {
+      setLangMode(appState.langMode, true);
+      var boxes = document.querySelectorAll('#mastery-checklist input[type="checkbox"]');
+      boxes.forEach(function(cb) {
+        var key = cb.getAttribute('data-topic');
+        cb.checked = Boolean(appState.checklist && appState.checklist[key]);
+      });
+      updateChecklistBanner();
+      if (appState.arSolved && appState.arSolved.q15m) checkAR('q15m', appState.arSolved.q15m, true);
+      if (appState.arSolved && appState.arSolved.q15o) checkAR('q15o', appState.arSolved.q15o, true);
+    }
+
+    /* =====================================================
+       LANGUAGE FOCUS MODE
+       ===================================================== */
+    function setLangMode(mode, skipSave) {
+      appState.langMode = mode;
+      document.body.classList.remove('focus-en', 'focus-hi');
+      if (mode === 'en') document.body.classList.add('focus-en');
+      if (mode === 'hi') document.body.classList.add('focus-hi');
+
+      var btnBoth = document.getElementById('lang-btn-both');
+      var btnEn = document.getElementById('lang-btn-en');
+      var btnHi = document.getElementById('lang-btn-hi');
+      if (btnBoth) btnBoth.classList.toggle('is-active', mode === 'both');
+      if (btnEn) btnEn.classList.toggle('is-active', mode === 'en');
+      if (btnHi) btnHi.classList.toggle('is-active', mode === 'hi');
+      if (!skipSave) persistState();
+    }
+
+    /* =====================================================
+       LAB 1: FILL EFFECTS 4-TAB SIMULATOR
+       ===================================================== */
+    var fillTabsData = {
+      gradient: {
+        note: `<strong>Gradient Tab:</strong> Blends 1, 2, or preset colors smoothly (e.g., Sky Blue fading into White).`,
+        buttons: [
+          { cls: 'sheet-grad-blue', label: 'Vertical: Sky Blue → White' },
+          { cls: 'sheet-grad-diag', label: 'Diagonal: Sunset Gold → Rose' },
+          { cls: 'sheet-dark-ink', label: 'Dark Slate Contrast Test' }
+        ]
+      },
+      texture: {
+        note: `<strong>Texture Tab:</strong> Gives real-world surfaces like White Marble or Oak Wood behind your page.`,
+        buttons: [
+          { cls: 'sheet-tex-marble', label: 'Texture: White Marble' },
+          { cls: 'sheet-tex-wood', label: 'Texture: Wood Grain' }
+        ]
+      },
+      pattern: {
+        note: `<strong>Pattern Tab:</strong> Repeats two-color geometric dots, lines, checks, or grids.`,
+        buttons: [
+          { cls: 'sheet-pat-dots', label: 'Pattern: Polka Dots' },
+          { cls: 'sheet-pat-grid', label: 'Pattern: Graph Grid' }
+        ]
+      },
+      picture: {
+        note: `<strong>Picture Tab:</strong> Lets you choose any saved photo or school emblem from disk as a full-page background.`,
+        buttons: [
+          { cls: 'sheet-pic-crest', label: 'Picture: Mint Campus Backdrop' }
+        ]
+      }
+    };
+
+    function selectFillTab(tabName) {
+      ['gradient', 'texture', 'pattern', 'picture'].forEach(function(t) {
+        var b = document.getElementById('fe-tab-' + t);
+        if (b) b.classList.toggle('is-active', t === tabName);
+      });
+      var data = fillTabsData[tabName];
+      var panel = document.getElementById('fe-options-panel');
+      var noteEl = document.getElementById('fe-whatif-note');
+      if (!data || !panel) return;
+
+      var html = `<div class="btn-row">`;
+      data.buttons.forEach(function(opt) {
+        html += `<button type="button" class="button button--secondary" onclick="applyPageFill('${opt.cls}', '${opt.label}')">${opt.label}</button>`;
+      });
+      html += `</div>`;
+      panel.innerHTML = html;
+      if (noteEl) noteEl.innerHTML = data.note;
+      if (data.buttons[0]) applyPageFill(data.buttons[0].cls, data.buttons[0].label);
+    }
+
+    function applyPageFill(clsName, labelText) {
+      var sheet = document.getElementById('fe-preview-sheet');
+      var lbl = document.getElementById('fe-active-label');
+      var noteEl = document.getElementById('fe-whatif-note');
+      if (!sheet) return;
+      sheet.className = 'word-sheet';
+      if (clsName !== 'none') sheet.classList.add(clsName);
+      if (lbl) lbl.textContent = labelText;
+      if (noteEl && clsName === 'sheet-dark-ink') {
+        noteEl.innerHTML = `<strong>What-If Contrast Insight:</strong> On dark backgrounds, Word flips Auto-colored text to white so students can still read every word!`;
+      }
+    }
+
+    /* =====================================================
+       LAB 2: WATERMARK STUDIO
+       ===================================================== */
+    var wmState = { layout: 'diagonal', washout: true };
+
+    function setWmLayout(layout) {
+      wmState.layout = layout;
+      var dBtn = document.getElementById('wm-btn-diag');
+      var hBtn = document.getElementById('wm-btn-horiz');
+      if (dBtn) dBtn.classList.toggle('is-active', layout === 'diagonal');
+      if (hBtn) hBtn.classList.toggle('is-active', layout === 'horizontal');
+      updateWatermarkSim();
+    }
+
+    function toggleWmWashout() {
+      wmState.washout = !wmState.washout;
+      var wBtn = document.getElementById('wm-btn-wash');
+      if (wBtn) {
+        wBtn.classList.toggle('is-active', wmState.washout);
+        wBtn.textContent = wmState.washout ? 'Washout / Faded: ON' : 'Washout / Faded: OFF';
+      }
+      updateWatermarkSim();
+    }
+
+    function updateWatermarkSim() {
+      var sel = document.getElementById('wm-mode-select');
+      var inp = document.getElementById('wm-text-input');
+      var textControls = document.getElementById('wm-text-controls');
+      var layer = document.getElementById('wm-layer');
+      var chip = document.getElementById('wm-status-chip');
+      var fb = document.getElementById('wm-feedback');
+      if (!sel || !layer) return;
+
+      var mode = sel.value;
+      if (textControls) textControls.style.display = mode === 'text' ? 'flex' : 'none';
+
+      if (mode === 'none') {
+        layer.innerHTML = '';
+        if (chip) chip.textContent = 'NO WATERMARK';
+        if (fb) fb.innerHTML = `<strong>No Watermark:</strong> Plain white sheet with no background status stamp.`;
+        return;
+      }
+
+      if (mode === 'text') {
+        var txt = (inp && inp.value.trim()) ? inp.value.trim() : 'CONFIDENTIAL';
+        var horizCls = wmState.layout === 'horizontal' ? ' is-horizontal' : '';
+        var darkCls = wmState.washout ? '' : ' is-bold-ink';
+        layer.innerHTML = `<span class="watermark-text-node${horizCls}${darkCls}">${escapeHtml(txt)}</span>`;
+        if (chip) chip.textContent = `TEXT • ${wmState.layout.toUpperCase()} • ${wmState.washout ? 'SEMITRANSPARENT' : 'DARK'}`;
+        if (fb) {
+          fb.innerHTML = wmState.washout
+            ? `<strong>Good Choice:</strong> Semitransparent keeps the main text 100% readable behind "${escapeHtml(txt)}".`
+            : `<strong>What-If Warning:</strong> With Semitransparent OFF, dark watermark letters clash with the foreground paragraph!`;
+        }
+      } else {
+        var op = wmState.washout ? '0.22' : '0.85';
+        layer.innerHTML = `<svg width="150" height="150" viewBox="0 0 120 120" aria-hidden="true" style="opacity: ${op};">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="5" style="color: var(--primary);"/>
+          <polygon points="60,18 72,46 102,46 78,64 87,94 60,76 33,94 42,64 18,46 48,46" style="fill: var(--tertiary);"/>
+        </svg>`;
+        if (chip) chip.textContent = `PICTURE • ${wmState.washout ? 'WASHOUT ON' : 'WASHOUT OFF'}`;
+        if (fb) {
+          fb.innerHTML = wmState.washout
+            ? `<strong>Washout ON:</strong> The school logo stays soft and faint behind the paragraph text.`
+            : `<strong>What-If Warning (Washout OFF):</strong> Dark logo shapes make the black paragraph text hard to read!`;
+        }
+      }
+    }
+
+    /* =====================================================
+       LAB 3: PAGE ANATOMY MARGIN INSPECTOR
+       ===================================================== */
+    var anatState = { header: true, footer: true };
+
+    function toggleAnatomy(part) {
+      anatState[part] = !anatState[part];
+      var hb = document.getElementById('anat-btn-hdr');
+      var fb = document.getElementById('anat-btn-ftr');
+      if (hb) {
+        hb.classList.toggle('is-active', anatState.header);
+        hb.textContent = anatState.header ? 'Header: ON' : 'Header: OFF';
+      }
+      if (fb) {
+        fb.classList.toggle('is-active', anatState.footer);
+        fb.textContent = anatState.footer ? 'Footer: ON' : 'Footer: OFF';
+      }
+      renderAnatomy();
+    }
+
+    function renderAnatomy() {
+      var pgSel = document.getElementById('anat-pgnum-pos');
+      var slider = document.getElementById('anat-margin-slider');
+      var mVal = document.getElementById('anat-margin-val');
+      var mBadge = document.getElementById('anat-margin-badge');
+      var hdrZone = document.getElementById('anat-zone-hdr');
+      var ftrZone = document.getElementById('anat-zone-ftr');
+      var topNum = document.getElementById('anat-num-top');
+      var botNum = document.getElementById('anat-num-bot');
+      if (!pgSel || !slider) return;
+
+      var pos = pgSel.value;
+      var inches = parseFloat(slider.value);
+      if (mVal) mVal.textContent = inches.toFixed(2) + ' in';
+      if (mBadge) mBadge.textContent = 'MARGINS: ' + inches.toFixed(2) + ' in';
+
+      var padPx = Math.round(inches * 18);
+      if (hdrZone) {
+        hdrZone.style.display = (anatState.header || pos === 'top') ? 'flex' : 'none';
+        hdrZone.style.paddingTop = padPx + 'px';
+        hdrZone.style.paddingBottom = Math.max(4, Math.round(padPx / 2)) + 'px';
+        hdrZone.firstElementChild.textContent = anatState.header
+          ? 'HEADER ZONE (Top Margin): "Class 10 CS Notes"'
+          : 'TOP MARGIN (Header Empty)';
+      }
+      if (ftrZone) {
+        ftrZone.style.display = (anatState.footer || pos === 'bottom') ? 'flex' : 'none';
+        ftrZone.style.paddingBottom = padPx + 'px';
+        ftrZone.style.paddingTop = Math.max(4, Math.round(padPx / 2)) + 'px';
+        ftrZone.firstElementChild.textContent = anatState.footer
+          ? 'FOOTER ZONE (Bottom Margin): "GSSS • Term 2"'
+          : 'BOTTOM MARGIN (Footer Empty)';
+      }
+      if (topNum) topNum.textContent = pos === 'top' ? 'Page 1 of 2' : '';
+      if (botNum) botNum.textContent = pos === 'bottom' ? 'Page 1 of 2' : '';
+    }
+
+    /* =====================================================
+       LAB 4: PAGE BORDERS VS PARAGRAPH SHADING
+       ===================================================== */
+    function updateBorderShading() {
+      var bSel = document.getElementById('pbs-border-sel');
+      var sSel = document.getElementById('pbs-shade-sel');
+      var sheet = document.getElementById('pbs-sheet');
+      var p1 = document.getElementById('pbs-para1');
+      var badge = document.getElementById('pbs-badge');
+      var sum = document.getElementById('pbs-summary');
+      if (!bSel || !sSel || !sheet || !p1) return;
+
+      sheet.className = 'word-sheet';
+      if (bSel.value === 'box') sheet.classList.add('pb-box');
+      if (bSel.value === 'shadow') sheet.classList.add('pb-shadow');
+      if (bSel.value === 'art') sheet.classList.add('pb-art');
+
+      p1.className = 'para-sample';
+      if (sSel.value === 'yellow') p1.classList.add('shade-yellow');
+      if (sSel.value === 'sky') p1.classList.add('shade-sky');
+      if (sSel.value === 'mint') p1.classList.add('shade-mint');
+
+      if (badge) badge.textContent = `${bSel.value.toUpperCase()} BORDER + ${sSel.value.toUpperCase()} SHADING`;
+      if (sum) {
+        sum.innerHTML = `<strong>Scope Comparison:</strong> Page Border (${bSel.value}) frames the <em>whole sheet perimeter</em>, while Paragraph Shading (${sSel.value}) colors <em>only Paragraph 1</em>.`;
+      }
+    }
+
+    /* =====================================================
+       LAB 5: NAVIGATION PANE (CTRL + F)
+       ===================================================== */
+    var navSourceParagraphs = [
+      `MS Word 2010 helps Class 10 students format clean digital documents. Using the Page Layout tab, you can change Page Color and Page Borders in seconds.`,
+      `When you press Ctrl + F in Word, the Navigation Pane opens on the left. Type any Word to highlight every occurrence across every Page automatically.`,
+      `Before printing your Word assignment, always check Print Preview so margins and page breaks look crisp.`
+    ];
+    var navMatchCount = 0;
+    var navFocusIdx = 0;
+
+    function quickNavSearch(word) {
+      var inp = document.getElementById('nav-search-input');
+      if (inp) inp.value = word;
+      navFocusIdx = 0;
+      runNavSearch();
+    }
+
+    function stepNavMatch(delta) {
+      if (navMatchCount <= 0) return;
+      navFocusIdx = (navFocusIdx + delta + navMatchCount) % navMatchCount;
+      runNavSearch();
+    }
+
+    function runNavSearch() {
+      var inp = document.getElementById('nav-search-input');
+      var body = document.getElementById('nav-doc-body');
+      var countLbl = document.getElementById('nav-count-label');
+      var focusLbl = document.getElementById('nav-focus-label');
+      if (!inp || !body) return;
+
+      var query = inp.value.trim();
+      if (!query) {
+        navMatchCount = 0;
+        body.innerHTML = navSourceParagraphs.map(function(p) {
+          return `<p style="font-size: 0.85rem;">${escapeHtml(p)}</p>`;
+        }).join('');
+        if (countLbl) countLbl.textContent = 'Type to search';
+        if (focusLbl) focusLbl.textContent = 'Enter a keyword above';
+        return;
+      }
+
+      var safeRegex = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      var total = 0;
+      navSourceParagraphs.forEach(function(p) {
+        var m = p.match(safeRegex);
+        if (m) total += m.length;
+      });
+      navMatchCount = total;
+      if (navFocusIdx >= total) navFocusIdx = 0;
+
+      var currentIdx = 0;
+      var html = navSourceParagraphs.map(function(p) {
+        var parts = p.split(safeRegex);
+        var built = parts.map(function(part) {
+          if (part.toLowerCase() === query.toLowerCase()) {
+            var cls = (currentIdx === navFocusIdx) ? 'nav-match-hl is-focused' : 'nav-match-hl';
+            currentIdx++;
+            return `<mark class="${cls}">${escapeHtml(part)}</mark>`;
+          }
+          return escapeHtml(part);
+        }).join('');
+        return `<p style="font-size: 0.85rem;">${built}</p>`;
+      }).join('');
+
+      body.innerHTML = html;
+      if (countLbl) countLbl.textContent = total === 0 ? 'No matches found' : `${total} result${total === 1 ? '' : 's'}`;
+      if (focusLbl) {
+        focusLbl.textContent = total === 0
+          ? `0 occurrences of "${query}"`
+          : `Match ${navFocusIdx + 1} of ${total} active (Yellow highlight)`;
+      }
+    }
+
+    /* =====================================================
+       LAB 6: PRINT DIALOG PERMUTATIONS
+       ===================================================== */
+    function updatePrintSim() {
+      var rSel = document.getElementById('pr-range');
+      var cSlider = document.getElementById('pr-copies');
+      var cVal = document.getElementById('pr-copies-val');
+      var colSel = document.getElementById('pr-collate');
+      var ppsSel = document.getElementById('pr-pps');
+      var tray = document.getElementById('pr-tray');
+      var totalEl = document.getElementById('pr-sheet-total');
+      var sumEl = document.getElementById('pr-summary-box');
+      if (!rSel || !cSlider || !colSel || !ppsSel || !tray) return;
+
+      var copies = parseInt(cSlider.value, 10);
+      if (cVal) cVal.textContent = String(copies);
+
+      var pages = [1, 2, 3, 4];
+      if (rSel.value === 'current') pages = [2];
+      if (rSel.value === 'custom') pages = [1, 3, 4];
+
+      var pps = parseInt(ppsSel.value, 10);
+      var sheetsPerCopy = [];
+      for (var i = 0; i < pages.length; i += pps) {
+        sheetsPerCopy.push(pages.slice(i, i + pps));
+      }
+
+      var outputSheets = [];
+      if (colSel.value === 'collated') {
+        for (var c = 1; c <= copies; c++) {
+          sheetsPerCopy.forEach(function(sh) {
+            outputSheets.push({ copy: c, pages: sh });
+          });
+        }
+      } else {
+        sheetsPerCopy.forEach(function(sh) {
+          for (var c = 1; c <= copies; c++) {
+            outputSheets.push({ copy: c, pages: sh });
+          }
+        });
+      }
+
+      var trayHtml = outputSheets.map(function(item) {
+        var gridCls = item.pages.length >= 2 ? ' cols-2' : '';
+        var cells = item.pages.map(function(pg) {
+          return `<div class="mini-page-cell">P${pg}</div>`;
+        }).join('');
+        return `<div class="printed-sheet${gridCls}" title="Copy ${item.copy}">
+          <div style="grid-column: 1 / -1; font-size: 0.65rem; color: var(--on-surface-variant);">Copy ${item.copy}</div>
+          ${cells}
+        </div>`;
+      }).join('');
+
+      tray.innerHTML = trayHtml;
+      if (totalEl) totalEl.textContent = `TOTAL: ${outputSheets.length} PAPER SHEETS`;
+      if (sumEl) {
+        var sortMsg = copies === 1
+          ? 'Single copy — Collate makes no difference when printing 1 copy.'
+          : (colSel.value === 'collated'
+            ? `<strong>Collated:</strong> Complete Copy 1 finishes before Copy 2 begins—ready to staple immediately!`
+            : `<strong>Uncollated:</strong> All Copy 1..${copies} of the first page print together—you must sort pages by hand!`);
+        sumEl.innerHTML = `<strong>Paper Math:</strong> ${pages.length} doc page(s) ÷ ${pps} per sheet × ${copies} copies = <strong>${outputSheets.length} physical sheets</strong>.<br>${sortMsg}`;
+      }
+    }
+
+    /* =====================================================
+       LAB 7: MAIL MERGE DATA-BINDING PIPELINE
+       ===================================================== */
+    var mmStudents = [
+      { name: 'Aarav Thakur', cls: '10-A', marks: '94%', result: 'Merit' },
+      { name: 'Diya Sharma', cls: '10-A', marks: '91%', result: 'Merit' },
+      { name: 'Kabir Verma', cls: '10-B', marks: '86%', result: 'Distinction' },
+      { name: 'Meera Negi', cls: '10-B', marks: '89%', result: 'Distinction' }
+    ];
+    var mmActiveIdx = 0;
+    var mmPreviewOn = true;
+
+    function renderMailSourceTable() {
+      var tbody = document.querySelector('#mm-source-table tbody');
+      if (!tbody) return;
+      tbody.innerHTML = mmStudents.map(function(st, idx) {
+        var active = idx === mmActiveIdx;
+        return `<tr style="${active ? 'background: var(--primary-container); font-weight: 700;' : ''}">
+          <td><button type="button" class="button button--secondary ${active ? 'is-active' : ''}" style="min-height: 36px; padding: 2px 8px;" onclick="pickMailRecord(${idx})">${active ? 'Bound' : 'Bind'}</button></td>
+          <td>${escapeHtml(st.name)}</td>
+          <td class="mono">${escapeHtml(st.cls)}</td>
+          <td class="mono">${escapeHtml(st.marks)}</td>
+        </tr>`;
+      }).join('');
+      renderMailLetter();
+    }
+
+    function pickMailRecord(idx) {
+      mmActiveIdx = idx;
+      var rn = document.getElementById('mm-row-num');
+      var rb = document.getElementById('mm-rec-badge');
+      if (rn) rn.textContent = String(idx + 1);
+      if (rb) rb.textContent = `RECORD ${idx + 1} OF ${mmStudents.length}`;
+      renderMailSourceTable();
+    }
+
+    function toggleMailPreview() {
+      mmPreviewOn = !mmPreviewOn;
+      var btn = document.getElementById('mm-preview-btn');
+      if (btn) btn.textContent = mmPreviewOn ? 'Preview Results: ON' : 'Preview Results: OFF (Show Fields)';
+      renderMailLetter();
+    }
+
+    function renderMailLetter() {
+      var box = document.getElementById('mm-letter-preview');
+      if (!box) return;
+      var st = mmStudents[mmActiveIdx];
+      var tok = function(field, val) {
+        return mmPreviewOn
+          ? `<span class="merge-bound">${escapeHtml(val)}</span>`
+          : `<span class="merge-token">&lt;&lt;${field}&gt;&gt;</span>`;
+      };
+      box.innerHTML = `
+        <div style="border-bottom: 2px solid var(--primary); padding-bottom: var(--space-xs); margin-bottom: var(--space-sm);">
+          <strong>GSSS COMPUTER SCIENCE MERIT LETTER</strong>
+        </div>
+        <p style="font-size: 0.88rem;">Dear ${tok('Name', st.name)},</p>
+        <p style="font-size: 0.88rem;">Congratulations! As a student of Class ${tok('Class', st.cls)}, you scored ${tok('Marks', st.marks)} in Unit 3 and earned ${tok('Result', st.result)} standing.</p>
+        <p class="hi-text" style="font-size: 0.82rem; color: var(--on-surface-variant);">(${mmPreviewOn ? 'Live Merged Output — रिकॉर्ड बाइंड हो चुका है' : 'Main Document Template — फ़ील्ड कोड दिख रहे हैं'})</p>
+      `;
+    }
+
+    /* =====================================================
+       LAB 8: NEW ADDRESS LIST — CUSTOMIZE COLUMNS & FILTER
+       ===================================================== */
+    var addrColumns = ['Name', 'City', 'Marks', 'Fax'];
+    var addrRecords = [
+      { Name: 'Aarav', City: 'Shimla', Marks: 92, Fax: '0177-221', House: 'Tagore', included: true },
+      { Name: 'Diya', City: 'Kangra', Marks: 88, Fax: '01892-11', House: 'Raman', included: true },
+      { Name: 'Kabir', City: 'Shimla', Marks: 79, Fax: '0177-402', House: 'Bose', included: true },
+      { Name: 'Meera', City: 'Mandi', Marks: 86, Fax: '01905-88', House: 'Sarabhai', included: true }
+    ];
+
+    function addAddressColumn() {
+      var inp = document.getElementById('col-add-input');
+      if (!inp) return;
+      var val = inp.value.trim();
+      if (!val || addrColumns.indexOf(val) !== -1) return;
+      addrColumns.push(val);
+      addrRecords.forEach(function(r) {
+        if (!r[val]) r[val] = '—';
+      });
+      renderAddressColumns();
+      renderRecipientTable();
+    }
+
+    function deleteAddressColumn(col) {
+      if (addrColumns.length <= 1) return;
+      addrColumns = addrColumns.filter(function(c) { return c !== col; });
+      renderAddressColumns();
+      renderRecipientTable();
+    }
+
+    function renderAddressColumns() {
+      var wrap = document.getElementById('col-chip-list');
+      if (!wrap) return;
+      wrap.innerHTML = addrColumns.map(function(col) {
+        return `<button type="button" class="button button--secondary" style="min-height: 36px; padding: 2px 10px;" onclick="deleteAddressColumn('${escapeHtml(col)}')">${escapeHtml(col)} ×</button>`;
+      }).join('');
+    }
+
+    function toggleRecipCheck(idx) {
+      if (addrRecords[idx]) {
+        addrRecords[idx].included = !addrRecords[idx].included;
+        renderRecipientTable();
+      }
+    }
+
+    function renderRecipientTable() {
+      var fSel = document.getElementById('recip-filter-sel');
+      var thead = document.getElementById('recip-thead');
+      var tbody = document.getElementById('recip-tbody');
+      var banner = document.getElementById('recip-count-banner');
+      if (!fSel || !thead || !tbody) return;
+
+      var rule = fSel.value;
+      var matching = addrRecords.filter(function(r) {
+        if (rule === 'Shimla') return r.City === 'Shimla';
+        if (rule === 'Kangra') return r.City === 'Kangra';
+        if (rule === 'top') return r.Marks >= 85;
+        return true;
+      });
+
+      thead.innerHTML = `<tr><th>Include</th>` + addrColumns.map(function(c) {
+        return `<th>${escapeHtml(c)}</th>`;
+      }).join('') + `</tr>`;
+
+      var activeCount = 0;
+      tbody.innerHTML = matching.map(function(r) {
+        var origIdx = addrRecords.indexOf(r);
+        if (r.included) activeCount++;
+        var cells = addrColumns.map(function(c) {
+          return `<td>${escapeHtml(String(r[c] !== undefined ? r[c] : '—'))}</td>`;
+        }).join('');
+        return `<tr>
+          <td><input type="checkbox" ${r.included ? 'checked' : ''} onchange="toggleRecipCheck(${origIdx})" aria-label="Include ${escapeHtml(r.Name)}"></td>
+          ${cells}
+        </tr>`;
+      }).join('');
+
+      if (banner) {
+        banner.innerHTML = `<strong>Mail Merge Recipients:</strong> <span class="mono">${activeCount}</span> of ${addrRecords.length} total records match your filter &amp; checkboxes.`;
+      }
+    }
+
+    /* =====================================================
+       LAB 9 & 10: ASSERTION-REASON + DELETE CELLS + LINE SPACING
+       ===================================================== */
+    function checkAR(qKey, choice, skipSave) {
+      appState.arSolved[qKey] = choice;
+      var box = document.getElementById('ar-feedback-' + qKey);
+      if (!box) return;
+
+      var isCorrect = choice === 'A';
+      box.className = isCorrect ? 'inset inset--positive' : 'inset inset--error';
+      if (qKey === 'q15m') {
+        box.innerHTML = isCorrect
+          ? `<strong>Correct! Option (A) (1M):</strong> Both A and R are true, and R correctly explains A.<br><strong>2-Line Justification (2M):</strong> <em>Delete Cells</em> deletes the cell container itself and shifts adjacent cells left/up, whereas the keyboard <em>Delete</em> key clears only the text while preserving the 3×3 grid.`
+          : `<strong>Not quite (${choice}). Try Option (A):</strong> Notice that R gives the exact mechanical reason why A happens—<em>Delete Cells</em> removes the box and shifts neighbors, while the keyboard <em>Delete</em> key only clears text.`;
+      } else {
+        box.innerHTML = isCorrect
+          ? `<strong>Correct! Option (A) (1M):</strong> Both A and R are true, and R correctly explains A.<br><strong>2-Line Justification (2M):</strong> Proportional modes (<em>1.5 lines</em>, <em>Double</em>) grow automatically around tall fonts, whereas <em>Exactly</em> locks line height to a fixed point size and clips taller letters.`
+          : `<strong>Not quite (${choice}). Try Option (A):</strong> R directly explains why A happens—proportional spacing scales with font size, while <em>Exactly</em> enforces a rigid point height.`;
+      }
+      if (!skipSave) persistState();
+    }
+
+    function runDeleteCellSim(mode) {
+      ['reset', 'key', 'left', 'up', 'row'].forEach(function(m) {
+        var b = document.getElementById('del-btn-' + m);
+        if (b) b.classList.toggle('is-active', m === mode);
+      });
+      var tbl = document.getElementById('del-sim-table');
+      var exp = document.getElementById('del-sim-explain');
+      if (!tbl) return;
+
+      if (mode === 'reset') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td>A2</td><td class="is-selected-cell">B2 (Target)</td><td>C2</td></tr>
+          <tr><td>A3</td><td>B3</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Original 3×3 Grid:</strong> Cell <strong>B2</strong> is selected.`;
+      } else if (mode === 'key') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td>A2</td><td class="is-selected-cell">[Empty]</td><td>C2</td></tr>
+          <tr><td>A3</td><td>B3</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Keyboard [Delete] Key:</strong> Text inside B2 is erased, but the <strong>cell box stays in place</strong>—C2 and B3 do NOT move!`;
+      } else if (mode === 'left') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td>A2</td><td class="is-shifted-cell">C2 (Moved Left!)</td><td style="border-style: dashed; color: var(--on-surface-variant);">[Gap]</td></tr>
+          <tr><td>A3</td><td>B3</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Delete Cells → Shift cells left:</strong> B2 box is removed and <strong>C2 shifts left</strong> into B2's spot (Row 2 now has 2 cells).`;
+      } else if (mode === 'up') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td>A2</td><td class="is-shifted-cell">B3 (Moved Up!)</td><td>C2</td></tr>
+          <tr><td>A3</td><td style="border-style: dashed; color: var(--on-surface-variant);">[Gap]</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Delete Cells → Shift cells up:</strong> B2 box is removed and <strong>B3 shifts upward</strong> into B2's spot.`;
+      } else if (mode === 'row') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td colspan="3" class="is-deleted-cell">Row 2 (A2, B2, C2) Completely Removed</td></tr>
+          <tr><td>A3</td><td>B3</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Delete Entire Row:</strong> All three cells in Row 2 vanish cleanly and Row 3 moves up.`;
+      }
+    }
+
+    var lsBigWord = false;
+    function toggleBigWord() {
+      lsBigWord = !lsBigWord;
+      var btn = document.getElementById('ls-bigword-btn');
+      if (btn) {
+        btn.classList.toggle('is-active', lsBigWord);
+        btn.textContent = lsBigWord ? 'Include 26pt Tall Word in Line 2: ON' : 'Include 26pt Tall Word in Line 2: OFF';
+      }
+      updateLineSpacingSim();
+    }
+
+    function updateLineSpacingSim() {
+      var sel = document.getElementById('ls-mode-sel');
+      var p1 = document.getElementById('ls-p1');
+      var bigSpan = document.getElementById('ls-big-span');
+      var badge = document.getElementById('ls-badge');
+      var exp = document.getElementById('ls-explain');
+      var box = document.getElementById('ls-preview-box');
+      if (!sel || !p1 || !bigSpan) return;
+
+      var val = sel.value;
+      bigSpan.style.fontSize = lsBigWord ? '1.75rem' : 'inherit';
+      bigSpan.style.fontWeight = lsBigWord ? '800' : 'inherit';
+      bigSpan.style.color = lsBigWord ? 'var(--data-2)' : 'inherit';
+
+      if (box) box.classList.remove('is-clipped');
+
+      if (val === '1.0' || val === '1.15' || val === '1.5' || val === '2.0') {
+        p1.style.lineHeight = val;
+        if (badge) badge.textContent = val + ' LINES';
+        if (exp) exp.innerHTML = `<strong>Proportional (${val} lines):</strong> Scales smoothly—even with a 26pt word in Line 2, nothing gets cut off!`;
+      } else if (val === 'atleast') {
+        p1.style.lineHeight = '1.35';
+        if (badge) badge.textContent = 'AT LEAST 14 PT';
+        if (exp) exp.innerHTML = `<strong>At least 14 pt:</strong> Guarantees a minimum 14pt line height, but automatically expands if a 26pt tall word appears!`;
+      } else if (val === 'exactly') {
+        p1.style.lineHeight = '14px';
+        if (box) box.classList.add('is-clipped');
+        if (badge) badge.textContent = 'EXACTLY 14 PT';
+        if (exp) {
+          exp.innerHTML = lsBigWord
+            ? `<strong>What-If Clipping (Exactly 14 pt):</strong> Look at Line 2—the 26pt tall text collides with Line 1 / gets clipped because Exactly refuses to grow!`
+            : `<strong>Exactly 14 pt:</strong> Locks every line rigidly to 14pt. Turn ON the 26pt word button above to see it overlap/clip!`;
+        }
+      }
+    }
+
+    /* =====================================================
+       LAB 11: MOUSE CLICKS & TABLE NAVIGATION SANDBOX
+       ===================================================== */
+    function simTextClick(kind) {
+      var box = document.getElementById('click-para-box');
+      var target = document.getElementById('click-target-word');
+      var msg = document.getElementById('click-status-msg');
+      if (!box || !target) return;
+
+      box.classList.remove('is-sel');
+      box.querySelectorAll('.click-word').forEach(function(w) { w.classList.remove('is-sel'); });
+
+      if (kind === 'single') {
+        if (msg) msg.innerHTML = `<strong>Single Click:</strong> Places the blinking insertion cursor inside the word—nothing is highlighted.`;
+      } else if (kind === 'double') {
+        target.classList.add('is-sel');
+        if (msg) msg.innerHTML = `<strong>Double Click:</strong> Automatically selects the entire single word <em>"${target.textContent}"</em>.`;
+      } else if (kind === 'triple') {
+        box.classList.add('is-sel');
+        if (msg) msg.innerHTML = `<strong>Triple Click:</strong> Selects the <em>entire paragraph</em> from start to end!`;
+      }
+    }
+
+    function simWordEvent(clicks, el) {
+      var box = document.getElementById('click-para-box');
+      var msg = document.getElementById('click-status-msg');
+      if (!box || !el) return;
+      box.classList.remove('is-sel');
+      box.querySelectorAll('.click-word').forEach(function(w) { w.classList.remove('is-sel'); });
+      if (clicks === 1) {
+        if (msg) msg.innerHTML = `<strong>Single Click on "${el.textContent}":</strong> Cursor placed at that word.`;
+      } else {
+        el.classList.add('is-sel');
+        if (msg) msg.innerHTML = `<strong>Double Click on "${el.textContent}":</strong> Whole word selected!`;
+      }
+    }
+
+    function handleTableKey(e, inputEl) {
+      if (e.key === 'Tab' && !e.shiftKey) {
+        var tbody = document.getElementById('nav-kbd-tbody');
+        var msg = document.getElementById('kbd-table-msg');
+        if (!tbody) return;
+        var inputs = Array.prototype.slice.call(tbody.querySelectorAll('input.cell-input'));
+        if (inputs[inputs.length - 1] === inputEl) {
+          e.preventDefault();
+          var rowNum = tbody.rows.length + 1;
+          var tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><input class="cell-input" value="10${rowNum}" onkeydown="handleTableKey(event, this)" aria-label="Row ${rowNum} Roll"></td>
+            <td><input class="cell-input" value="New" onkeydown="handleTableKey(event, this)" aria-label="Row ${rowNum} Student"></td>
+            <td><input class="cell-input" value="—" onkeydown="handleTableKey(event, this)" aria-label="Row ${rowNum} Marks"></td>`;
+          tbody.appendChild(tr);
+          var firstNew = tr.querySelector('input.cell-input');
+          if (firstNew) firstNew.focus();
+          if (msg) msg.innerHTML = `<strong>Tab in Last Cell Triggered!</strong> Row ${rowNum} was automatically created at the bottom of the table!`;
+        }
+      }
+    }
+
+    /* =====================================================
+       LAB 12: INSERT CELLS SHIFTING (Q16 OR)
+       ===================================================== */
+    function runInsertCellSim(mode) {
+      ['reset', 'right', 'down', 'row', 'col'].forEach(function(m) {
+        var b = document.getElementById('ins-btn-' + m);
+        if (b) b.classList.toggle('is-active', m === mode);
+      });
+      var tbl = document.getElementById('ins-sim-table');
+      var exp = document.getElementById('ins-sim-explain');
+      if (!tbl) return;
+
+      if (mode === 'reset') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td>A2</td><td class="is-selected-cell">B2 (Target)</td><td>C2</td></tr>
+          <tr><td>A3</td><td>B3</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Original 3×3 Grid:</strong> Cell <strong>B2</strong> is selected.`;
+      } else if (mode === 'right') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td><td style="border-style: dashed; color: var(--on-surface-variant);">[Empty]</td></tr>
+          <tr><td>A2</td><td class="is-new-cell">[NEW CELL]</td><td class="is-shifted-cell">B2 →</td><td class="is-shifted-cell">C2 →</td></tr>
+          <tr><td>A3</td><td>B3</td><td>C3</td><td style="border-style: dashed; color: var(--on-surface-variant);">[Empty]</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Shift cells right:</strong> New cell appears at B2's spot; old <strong>B2 and C2 shift right</strong>, making Row 2 wider!`;
+      } else if (mode === 'down') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td>A2</td><td class="is-new-cell">[NEW CELL]</td><td>C2</td></tr>
+          <tr><td>A3</td><td class="is-shifted-cell">B2 ↓</td><td>C3</td></tr>
+          <tr><td style="border-style: dashed;"></td><td class="is-shifted-cell">B3 ↓</td><td style="border-style: dashed;"></td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Shift cells down:</strong> New cell appears at B2's spot; old <strong>B2 and B3 shift downward</strong> into a 4th row!`;
+      } else if (mode === 'row') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td>B1</td><td>C1</td></tr>
+          <tr><td class="is-new-cell">[NEW]</td><td class="is-new-cell">[NEW]</td><td class="is-new-cell">[NEW]</td></tr>
+          <tr><td>A2</td><td class="is-shifted-cell">B2 ↓</td><td>C2</td></tr>
+          <tr><td>A3</td><td class="is-shifted-cell">B3 ↓</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Insert entire row:</strong> Inserts a complete 3-cell row above Row 2.`;
+      } else if (mode === 'col') {
+        tbl.innerHTML = `
+          <tr><td>A1</td><td class="is-new-cell">[NEW]</td><td class="is-shifted-cell">B1 →</td><td>C1</td></tr>
+          <tr><td>A2</td><td class="is-new-cell">[NEW]</td><td class="is-shifted-cell">B2 →</td><td>C2</td></tr>
+          <tr><td>A3</td><td class="is-new-cell">[NEW]</td><td class="is-shifted-cell">B3 →</td><td>C3</td></tr>`;
+        if (exp) exp.innerHTML = `<strong>Insert entire column:</strong> Inserts a full blank column before Column B.`;
+      }
+    }
+
+    /* =====================================================
+       LAB 13: MAGAZINE CASE STUDY BUILDER (Q17)
+       ===================================================== */
+    var magState = { landscape: true, texture: true, symbols: true, pagenum: true };
+
+    function toggleMagFeature(key) {
+      magState[key] = !magState[key];
+      var sheet = document.getElementById('mag-sheet');
+      var symEl = document.getElementById('mag-sym-text');
+      var pgEl = document.getElementById('mag-pgnum-text');
+      var btnMap = {
+        landscape: { id: 'mag-btn-orient', on: 'Orientation: Landscape (Wide)', off: 'Orientation: Portrait (Tall)' },
+        texture: { id: 'mag-btn-tex', on: 'Texture: Marble', off: 'Texture: Plain White' },
+        symbols: { id: 'mag-btn-sym', on: 'Symbols: π & Ω Added', off: 'Symbols: Plain Text' },
+        pagenum: { id: 'mag-btn-num', on: 'Page Number: Bottom', off: 'Page Number: Hidden' }
+      };
+      var cfg = btnMap[key];
+      var b = document.getElementById(cfg.id);
+      if (b) {
+        b.classList.toggle('is-active', magState[key]);
+        b.textContent = magState[key] ? cfg.on : cfg.off;
+      }
+      if (sheet) {
+        sheet.style.maxWidth = magState.landscape ? '540px' : '320px';
+        sheet.style.minHeight = magState.landscape ? '190px' : '240px';
+        sheet.classList.toggle('sheet-tex-marble', magState.texture);
+      }
+      if (symEl) {
+        symEl.textContent = magState.symbols ? 'Ω (Ohms) and circle area uses πr²' : 'Ohms and circle area uses pi*r^2';
+      }
+      if (pgEl) {
+        pgEl.textContent = magState.pagenum ? 'Page 1' : '';
+      }
+    }
+
+    /* =====================================================
+       LAB 14: CONTEXTUAL TABS EXPLORER (Q18 OR)
+       ===================================================== */
+    function selectContextObj(obj) {
+      ['none', 'shape', 'pic', 'table'].forEach(function(k) {
+        var b = document.getElementById('ctx-btn-' + k);
+        if (b) b.classList.toggle('is-active', k === obj);
+      });
+      var badge = document.getElementById('ctx-badge');
+      var tabEl = document.getElementById('ctx-dynamic-tab');
+      var detail = document.getElementById('ctx-detail-box');
+      if (!badge || !tabEl || !detail) return;
+
+      if (obj === 'none') {
+        badge.textContent = 'NO CONTEXTUAL TAB';
+        tabEl.style.display = 'none';
+        detail.innerHTML = `<strong>Plain Text Mode:</strong> Only standard Ribbon tabs (File, Home, Insert, Page Layout, Mailings...) are visible.`;
+      } else if (obj === 'shape') {
+        badge.textContent = 'CONTEXTUAL: DRAWING TOOLS';
+        tabEl.style.display = 'inline-block';
+        tabEl.textContent = 'Drawing Tools → Format';
+        detail.innerHTML = `<strong>Drawing Tools → Format:</strong> Appears automatically when you click a Shape or WordArt—controls Shape Fill, Outline, and Text Effects.`;
+      } else if (obj === 'pic') {
+        badge.textContent = 'CONTEXTUAL: PICTURE TOOLS';
+        tabEl.style.display = 'inline-block';
+        tabEl.textContent = 'Picture Tools → Format';
+        detail.innerHTML = `<strong>Picture Tools → Format:</strong> Appears automatically when you click a Picture—controls Crop, Corrections, Picture Styles, and Text Wrapping.`;
+      } else {
+        badge.textContent = 'CONTEXTUAL: TABLE TOOLS';
+        tabEl.style.display = 'inline-block';
+        tabEl.textContent = 'Table Tools → Design & Layout';
+        detail.innerHTML = `<strong>Table Tools → Design &amp; Layout:</strong> Gives you Shading, Borders, AutoFit, Insert/Delete Cells, and Cell Alignment!`;
+      }
+    }
+
+    /* =====================================================
+       CHECKLIST PERSISTENCE
+       ===================================================== */
+    function saveChecklistState() {
+      var boxes = document.querySelectorAll('#mastery-checklist input[type="checkbox"]');
+      boxes.forEach(function(cb) {
+        var key = cb.getAttribute('data-topic');
+        appState.checklist[key] = cb.checked;
+      });
+      updateChecklistBanner();
+      persistState();
+    }
+
+    function updateChecklistBanner() {
+      var boxes = document.querySelectorAll('#mastery-checklist input[type="checkbox"]');
+      var done = 0;
+      boxes.forEach(function(cb) { if (cb.checked) done++; });
+      var txt = document.getElementById('chk-progress-text');
+      if (txt) txt.textContent = `${done} / ${boxes.length} topics completed`;
+    }
+
+    function resetChecklist(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to confirm reset';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Checklist';
+      appState.checklist = {};
+      var boxes = document.querySelectorAll('#mastery-checklist input[type="checkbox"]');
+      boxes.forEach(function(cb) { cb.checked = false; });
+      updateChecklistBanner();
+      persistState();
+    }
+
+    /* =====================================================
+       UTILS & BOOTSTRAP
+       ===================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function initInteractiveLabs() {
+      selectFillTab('gradient');
+      updateWatermarkSim();
+      renderAnatomy();
+      updateBorderShading();
+      runNavSearch();
+      updatePrintSim();
+      renderMailSourceTable();
+      renderAddressColumns();
+      renderRecipientTable();
+      runDeleteCellSim('reset');
+      updateLineSpacingSim();
+      runInsertCellSim('reset');
+      selectContextObj('table');
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

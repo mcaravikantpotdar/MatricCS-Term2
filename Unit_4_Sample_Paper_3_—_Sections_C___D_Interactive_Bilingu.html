@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Class 10 Computer Science — Unit 4 Sample Paper 3 (Sections C &amp; D: Q11–Q18)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e5f4ec;
+      --warning: #944e00;
+      --warning-container: #fdf2e6;
+      --error-container: #fbeae7;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape (Handbook: square everywhere) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; background: var(--background); color: var(--on-surface); font-family: var(--font-body); font-size: var(--body-size); line-height: 1.55; }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (Handbook Treatment 4) */
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Top index bar (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .index-meta {
+      color: var(--on-surface-variant);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .hi-text {
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      line-height: 1.65;
+    }
+
+    .mono, code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-container-low);
+      padding: 0.1em 0.35em;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    /* Status tags & step badges */
+    .tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag--section-d {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tag--or {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--on-surface);
+    }
+    .tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      font-family: var(--font-label);
+      flex-shrink: 0;
+    }
+
+    /* Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font: 600 0.9375rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .button:hover { background: var(--tertiary); }
+    .button:active { transform: translateY(2px); box-shadow: none; }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover { background: var(--surface-container); }
+    .button--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      box-shadow: var(--button-ground);
+    }
+    .button--active:hover { background: var(--tertiary); }
+    .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* SVG chart anatomy token classes */
+    .svg-bg { fill: var(--background); stroke: var(--on-surface); stroke-width: 2; }
+    .svg-panel { fill: var(--surface-container-low); stroke: var(--outline-variant); }
+    .svg-legend-box { fill: var(--background); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-ink-stroke { stroke: var(--on-surface); stroke-width: 2.5; }
+    .svg-grid-stroke { stroke: var(--outline-variant); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .svg-ink-fill { fill: var(--on-surface); }
+    .svg-muted-fill { fill: var(--on-surface-variant); }
+    .svg-bar-1 { fill: var(--data-1); }
+    .svg-bar-2 { fill: var(--data-2); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Controls Bar & Quick Jump */
+    .control-bar {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .jump-link:hover {
+      text-decoration-thickness: 3px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .jump-link.is-done {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Bilingual 1:1 Mirrored Pair */
+    .bilingual-wrap { container-type: inline-size; }
+    .bilingual-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: start;
+    }
+    .bilingual-pair:last-child { border-bottom: 0; }
+    @container (max-width: 640px) {
+      .bilingual-pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+    .lang-col-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+    .lang-col-label--hi {
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Language Display Modes */
+    body.mode-en .col-hi { display: none; }
+    body.mode-en .bilingual-pair { grid-template-columns: minmax(0, 1fr); }
+    body.mode-hi .col-en { display: none; }
+    body.mode-hi .bilingual-pair { grid-template-columns: minmax(0, 1fr); }
+
+    /* Question Sections */
+    .q-section {
+      border-top: 3px solid var(--on-surface);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .q-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex: 1 1 320px;
+    }
+    .q-subtitle {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Inset callouts (Handbook Treatment 2) */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
+    }
+
+    /* OR Sub-block */
+    .branch-block {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .branch-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--primary);
+    }
+
+    /* Inputs & Labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.75rem;
+      min-height: 44px;
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 2rem;
+      font-family: var(--font-body);
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Handbook Tables (No vertical lines, no zebra stripes) */
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table.hb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.hb-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+    table.hb-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.hb-table .num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Excel Worksheet Grid Mock */
+    .excel-grid {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--background);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+    .excel-grid th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+    }
+    .excel-grid td {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      vertical-align: middle;
+    }
+    .excel-grid .row-head {
+      background: var(--surface-container);
+      font-weight: 700;
+      text-align: center;
+      width: 42px;
+    }
+    .excel-cell-input {
+      width: 100%;
+      min-height: 40px;
+      border: 2px solid var(--outline);
+      background: var(--background);
+      padding: 0.25rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Key Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--background);
+      border-left: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .figure-label {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 2-col interactive split */
+    .split-wrap { container-type: inline-size; }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      min-height: 340px;
+      height: 340px;
+    }
+
+    /* SVG Anatomy Interactive */
+    .anatomy-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .anatomy-target {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .anatomy-highlight {
+      fill: none;
+      stroke: var(--data-2);
+      stroke-width: 3;
+      stroke-dasharray: 5 3;
+      pointer-events: none;
+    }
+
+    /* Excel Ribbon & Dialog Mock */
+    .ribbon-mock {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm);
+    }
+    .ribbon-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .ribbon-tab {
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .ribbon-tab--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .ribbon-tab--hidden {
+      display: none;
+    }
+
+    .macro-dialog {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .macro-dialog-title {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) 0 calc(-1 * var(--space-md));
+    }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Formatted Sheet Demo in Q18 */
+    .demo-sheet-header {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 400;
+    }
+    .demo-sheet--styled .demo-sheet-header {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .demo-sheet--bordered td, .demo-sheet--bordered th {
+      border: 2px solid var(--on-surface);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .lab-panel { padding: var(--space-md); }
+      .slider-pair { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Top Index Header -->
+    <header class="index-header">
+      <span>Class 10 Computer Science · Unit 4 (MS Excel 2010)</span>
+      <span class="index-meta">Sample Paper 3 · Sections C &amp; D (Q11–Q18)</span>
+    </header>
+
+    <!-- Title & Bilingual Opening -->
+    <section aria-labelledby="doc-title">
+      <div class="tag">Step-by-Step Bilingual Visual Guide (English + हिन्दी)</div>
+      <h1 id="doc-title">Unit 4 Sample Paper 3: Functions, Charts &amp; Macros Explorer</h1>
+
+      <div class="bilingual-wrap">
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Simple English</span>
+            <p>This interactive guide walks you through <strong>every question in Section C (Q11–Q16, 3 Marks each)</strong> and <strong>Section D (Q17–Q18, 5 Marks each)</strong>, including all internal <strong>OR</strong> choices. Instead of memorizing formulas blindly, change numbers, test text cells, switch chart types, and record a live Macro to see exactly how MS Excel 2010 thinks.</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">सरल हिन्दी (1:1 अनुवाद)</span>
+            <p>यह इंटरैक्टिव गाइड आपको <strong>खंड C (प्र. 11–16, प्रत्येक 3 अंक)</strong> और <strong>खंड D (प्र. 17–18, प्रत्येक 5 अंक)</strong> के हर प्रश्न—सभी आंतरिक <strong>अथवा (OR)</strong> विकल्पों सहित—को विस्तार से समझाती है। फ़ॉर्मूले रटने के बजाय संख्याएँ बदलकर, टेक्स्ट सेल डालकर, चार्ट प्रकार बदलकर और लाइव Macro रिकॉर्ड करके देखें कि MS Excel 2010 वास्तव में कैसे काम करता है।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Display Mode & Question Navigator -->
+      <div class="control-bar" role="region" aria-label="Language mode and question navigation">
+        <div class="control-row">
+          <div>
+            <span class="field-label">Reading Mode / पढ़ने का तरीका:</span>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" id="btn-lang-both" class="button button--active" onclick="setLangMode('both')">1:1 Bilingual (EN + हिं)</button>
+              <button type="button" id="btn-lang-en" class="button button--secondary" onclick="setLangMode('en')">English Only</button>
+              <button type="button" id="btn-lang-hi" class="button button--secondary" onclick="setLangMode('hi')">केवल हिन्दी</button>
+            </div>
+          </div>
+          <div>
+            <span class="field-label" id="progress-readout">Practised: 0 / 8 Questions</span>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" id="btn-reset-all" class="button button--secondary" onclick="handleResetAll(this)">Reset All Practice</button>
+              <span id="reset-status" class="field-hint" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="jump-nav" aria-label="Jump to questions 11 to 18">
+          <a class="jump-link" id="nav-q11" href="#q11">Q11 (3M)</a>
+          <a class="jump-link" id="nav-q12" href="#q12">Q12 (3M)</a>
+          <a class="jump-link" id="nav-q13" href="#q13">Q13 (3M)</a>
+          <a class="jump-link" id="nav-q14" href="#q14">Q14 (3M)</a>
+          <a class="jump-link" id="nav-q15" href="#q15">Q15 (3M)</a>
+          <a class="jump-link" id="nav-q16" href="#q16">Q16 (3M)</a>
+          <a class="jump-link" id="nav-q17" href="#q17">Q17 Case (5M)</a>
+          <a class="jump-link" id="nav-q18" href="#q18">Q18 Case (5M)</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 11 (MAIN + OR) — SECTION C (3 MARKS)
+         ========================================================= -->
+    <section id="q11" class="q-section" aria-labelledby="q11-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q11</span>
+          <div>
+            <div class="q-subtitle">Section C · Short Answer · 3 Marks</div>
+            <h2 id="q11-heading">Statistical Functions (Text-Ignoring Rules) &amp; IF() Pass/Fail Evaluation</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q11" onclick="togglePractised('q11')">Mark Q11 Practised</button>
+      </div>
+
+      <!-- Q11 MAIN -->
+      <div class="branch-head">
+        <span class="tag">Q11 (Main)</span>
+        <strong>Evaluate <code class="mono">=SUM()</code>, <code class="mono">=AVERAGE()</code>, <code class="mono">=MAX()</code>, <code class="mono">=MIN()</code>, and <code class="mono">=COUNT()</code> — and test what happens with Text, Blanks &amp; Zero</strong>
+      </div>
+
+      <div class="bilingual-wrap">
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Simple English — Question &amp; Core Concept</span>
+            <p>Given values in cells <strong>A1:A5</strong> (for example <code class="mono">100, 200, 150, 250, 400</code>), MS Excel evaluates statistical functions automatically. A crucial exam rule in Excel is how these functions treat <strong>non-numeric cells</strong>:</p>
+            <p><strong>Text, empty cells, and logical values (<code class="mono">TRUE</code>/<code class="mono">FALSE</code>) inside a range are ignored</strong> by <code class="mono">SUM()</code>, <code class="mono">AVERAGE()</code>, <code class="mono">MAX()</code>, <code class="mono">MIN()</code>, and <code class="mono">COUNT()</code>. However, the number <code class="mono">0</code> IS counted as a number—so <code class="mono">0</code> lowers both <code class="mono">AVERAGE()</code> and <code class="mono">MIN()</code>!</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — प्रश्न व मुख्य नियम</span>
+            <p>यदि सेल <strong>A1:A5</strong> में मान दिए हों (जैसे <code class="mono">100, 200, 150, 250, 400</code>), तो MS Excel सांख्यिकीय (Statistical) फ़ंक्शन से तुरंत गणना करता है। परीक्षा के लिए एक बहुत ज़रूरी नियम है कि ये फ़ंक्शन <strong>गैर-संख्यात्मक (non-numeric) सेल</strong> के साथ कैसा व्यवहार करते हैं:</p>
+            <p>किसी रेंज में मौजूद <strong>टेक्स्ट, खाली सेल और तार्किक मान (<code class="mono">TRUE</code>/<code class="mono">FALSE</code>) को <code class="mono">SUM()</code>, <code class="mono">AVERAGE()</code>, <code class="mono">MAX()</code>, <code class="mono">MIN()</code> और <code class="mono">COUNT()</code> अनदेखा (ignore) करते हैं</strong>। लेकिन शून्य (<code class="mono">0</code>) एक संख्या है—इसलिए <code class="mono">0</code> लिखने पर <code class="mono">AVERAGE()</code> और <code class="mono">MIN()</code> दोनों कम हो जाते हैं!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 11A -->
+      <div class="lab-panel" role="region" aria-label="Interactive statistical range tester">
+        <div class="lab-header">
+          <span class="lab-title">Try-Changing-It Lab 11A: Edit A1:A5 &amp; Watch Text-Ignoring Behavior</span>
+          <div class="btn-row">
+            <button type="button" class="button button--secondary" onclick="setQ11Preset('source')">Source Values</button>
+            <button type="button" class="button button--secondary" onclick="setQ11Preset('text')">Put "Absent" in A3</button>
+            <button type="button" class="button button--secondary" onclick="setQ11Preset('zero')">Put 0 in A3</button>
+            <button type="button" class="button button--secondary" onclick="setQ11Preset('logical')">Put TRUE in A3</button>
+            <button type="button" class="button button--secondary" onclick="setQ11Preset('blank')">Leave A3 Blank</button>
+          </div>
+        </div>
+
+        <div class="split-wrap">
+          <div class="split-grid">
+            <div>
+              <table class="excel-grid" aria-label="Editable Excel cells A1 to A5">
+                <thead>
+                  <tr><th>Row</th><th>Column A (Input Value)</th><th>Excel Reads It As</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="row-head">1</td><td><input type="text" id="q11-a1" class="excel-cell-input" value="100" oninput="updateQ11A()" aria-label="Cell A1"></td><td id="q11-type-1">Number (100)</td></tr>
+                  <tr><td class="row-head">2</td><td><input type="text" id="q11-a2" class="excel-cell-input" value="200" oninput="updateQ11A()" aria-label="Cell A2"></td><td id="q11-type-2">Number (200)</td></tr>
+                  <tr><td class="row-head">3</td><td><input type="text" id="q11-a3" class="excel-cell-input" value="150" oninput="updateQ11A()" aria-label="Cell A3"></td><td id="q11-type-3">Number (150)</td></tr>
+                  <tr><td class="row-head">4</td><td><input type="text" id="q11-a4" class="excel-cell-input" value="250" oninput="updateQ11A()" aria-label="Cell A4"></td><td id="q11-type-4">Number (250)</td></tr>
+                  <tr><td class="row-head">5</td><td><input type="text" id="q11-a5" class="excel-cell-input" value="400" oninput="updateQ11A()" aria-label="Cell A5"></td><td id="q11-type-5">Number (400)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="figures-grid">
+              <div class="figure-card">
+                <div class="figure-label">=SUM(A1:A5)</div>
+                <div class="figure-value" id="q11-res-sum">1100</div>
+                <div class="figure-note" id="q11-note-sum">Adds 5 numbers</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">=AVERAGE(A1:A5)</div>
+                <div class="figure-value" id="q11-res-avg">220</div>
+                <div class="figure-note" id="q11-note-avg">1100 ÷ 5</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">=MAX(A1:A5)</div>
+                <div class="figure-value" id="q11-res-max">400</div>
+                <div class="figure-note" id="q11-note-max">Largest numeric value</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">=MIN(A1:A5)</div>
+                <div class="figure-value" id="q11-res-min">100</div>
+                <div class="figure-note" id="q11-note-min">Smallest numeric value</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">=COUNT(A1:A5)</div>
+                <div class="figure-value" id="q11-res-cnt">5</div>
+                <div class="figure-note" id="q11-note-cnt">Numeric cells only</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset" id="q11a-explain" aria-live="polite"></div>
+      </div>
+
+      <!-- Q11 OR -->
+      <div class="branch-block">
+        <div class="branch-head">
+          <span class="tag tag--or">Q11 (OR / अथवा)</span>
+          <strong>Exact Sample Paper Question: Scores in B1:B4 (<code class="mono">92, 65, 70, 69</code>) with <code class="mono">=IF(B1&gt;=70,"Pass","Fail")</code></strong>
+        </div>
+
+        <div class="bilingual-wrap">
+          <div class="bilingual-pair">
+            <div class="col-en">
+              <span class="lang-col-label">Simple English — Question &amp; Solution</span>
+              <p><strong>Question:</strong> Given scores in Column B (<code class="mono">B1=92, B2=65, B3=70, B4=69</code>): (a) Write an <code class="mono">IF()</code> formula in <code class="mono">C1</code> to display <code class="mono">"Pass"</code> for scores <code class="mono">&gt;=70</code> and <code class="mono">"Fail"</code> otherwise. (b) Write the output for <code class="mono">C1, C2, C3,</code> and <code class="mono">C4</code>.</p>
+              <p><strong>Answer:</strong> (a) Formula in <code class="mono">C1</code>: <code class="mono">=IF(B1&gt;=70,"Pass","Fail")</code>. When dragged down to <code class="mono">C4</code>, Relative Reference changes <code class="mono">B1</code> to <code class="mono">B2, B3, B4</code>. (b) Outputs: <strong>C1 = Pass</strong> (<code class="mono">92&gt;=70</code> TRUE), <strong>C2 = Fail</strong> (<code class="mono">65&gt;=70</code> FALSE), <strong>C3 = Pass</strong> (<code class="mono">70&gt;=70</code> TRUE), <strong>C4 = Fail</strong> (<code class="mono">69&gt;=70</code> FALSE).</p>
+            </div>
+            <div class="col-hi hi-text">
+              <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — प्रश्न व हल</span>
+              <p><strong>प्रश्न:</strong> कॉलम B में अंक दिए हैं (<code class="mono">B1=92, B2=65, B3=70, B4=69</code>): (a) <code class="mono">70</code> या अधिक अंक पर <code class="mono">"Pass"</code> और अन्यथा <code class="mono">"Fail"</code> दिखाने के लिए <code class="mono">C1</code> में <code class="mono">IF()</code> फ़ॉर्मूला लिखें। (b) <code class="mono">C1, C2, C3</code> व <code class="mono">C4</code> का आउटपुट लिखें।</p>
+              <p><strong>उत्तर:</strong> (a) <code class="mono">C1</code> में फ़ॉर्मूला: <code class="mono">=IF(B1&gt;=70,"Pass","Fail")</code>। नीचे खींचने (Drag) पर Relative Reference से <code class="mono">B1</code> अपने-आप <code class="mono">B2, B3, B4</code> बन जाता है। (b) परिणाम: <strong>C1 = Pass</strong> (<code class="mono">92&gt;=70</code> सत्य), <strong>C2 = Fail</strong> (<code class="mono">65&gt;=70</code> असत्य), <strong>C3 = Pass</strong> (<code class="mono">70&gt;=70</code> सत्य), <strong>C4 = Fail</strong> (<code class="mono">69&gt;=70</code> असत्य)।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 11B -->
+        <div class="lab-panel" role="region" aria-label="Interactive IF Pass Fail tester">
+          <div class="lab-header">
+            <span class="lab-title">Try-Changing-It Lab 11B: Test Boundary Score 70 &amp; Operators (&gt;= vs &gt;)</span>
+            <button type="button" class="button button--secondary" onclick="resetQ11B()">Reset Sample Scores (92, 65, 70, 69)</button>
+          </div>
+
+          <div class="split-wrap">
+            <div class="split-grid">
+              <div>
+                <div class="btn-row" style="margin-bottom: var(--space-md);">
+                  <div class="field-group" style="flex: 1 1 150px;">
+                    <label class="field-label" for="q11b-op">Comparison Operator / तुलना चिह्न</label>
+                    <select id="q11b-op" class="select-input" onchange="updateQ11B()">
+                      <option value=">=">&gt;= (Greater than or equal to)</option>
+                      <option value=">">&gt; (Strictly greater than)</option>
+                    </select>
+                  </div>
+                  <div class="field-group" style="flex: 1 1 150px;">
+                    <label class="field-label" for="q11b-thresh">Pass Threshold / पास अंक</label>
+                    <input type="number" id="q11b-thresh" class="text-input" value="70" min="0" max="100" oninput="updateQ11B()">
+                  </div>
+                </div>
+
+                <div class="inset" id="q11b-formula-display" style="margin-bottom: var(--space-md);">
+                  Active Formula in C1: <code class="mono">=IF(B1&gt;=70,"Pass","Fail")</code>
+                </div>
+              </div>
+
+              <div class="data-table-wrap">
+                <table class="excel-grid" aria-label="Interactive IF function evaluation table">
+                  <thead>
+                    <tr><th>Cell</th><th>Score (Col B)</th><th>Condition Check</th><th>Output (Col C)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="row-head">1</td>
+                      <td><input type="number" id="q11b-s1" class="excel-cell-input" value="92" min="0" max="100" oninput="updateQ11B()" aria-label="Score B1"></td>
+                      <td id="q11b-cond-1">92 &gt;= 70 → TRUE</td>
+                      <td id="q11b-out-1"><span class="tag tag--positive">Pass</span></td>
+                    </tr>
+                    <tr>
+                      <td class="row-head">2</td>
+                      <td><input type="number" id="q11b-s2" class="excel-cell-input" value="65" min="0" max="100" oninput="updateQ11B()" aria-label="Score B2"></td>
+                      <td id="q11b-cond-2">65 &gt;= 70 → FALSE</td>
+                      <td id="q11b-out-2"><span class="tag tag--error">Fail</span></td>
+                    </tr>
+                    <tr>
+                      <td class="row-head">3</td>
+                      <td><input type="number" id="q11b-s3" class="excel-cell-input" value="70" min="0" max="100" oninput="updateQ11B()" aria-label="Score B3"></td>
+                      <td id="q11b-cond-3">70 &gt;= 70 → TRUE</td>
+                      <td id="q11b-out-3"><span class="tag tag--positive">Pass</span></td>
+                    </tr>
+                    <tr>
+                      <td class="row-head">4</td>
+                      <td><input type="number" id="q11b-s4" class="excel-cell-input" value="69" min="0" max="100" oninput="updateQ11B()" aria-label="Score B4"></td>
+                      <td id="q11b-cond-4">69 &gt;= 70 → FALSE</td>
+                      <td id="q11b-out-4"><span class="tag tag--error">Fail</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 12 (MAIN + OR) — SECTION C (3 MARKS)
+         ========================================================= -->
+    <section id="q12" class="q-section" aria-labelledby="q12-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q12</span>
+          <div>
+            <div class="q-subtitle">Section C · Short Answer · 3 Marks</div>
+            <h2 id="q12-heading">Five Core Functions &amp; Compound Logic (Nested IF, AND, OR)</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q12" onclick="togglePractised('q12')">Mark Q12 Practised</button>
+      </div>
+
+      <!-- Q12 MAIN -->
+      <div class="branch-head">
+        <span class="tag">Q12 (Main)</span>
+        <strong>Define SUM(), AVG() / AVERAGE(), MAX(), MIN(), and IF() with one example each</strong>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="hb-table">
+          <thead>
+            <tr>
+              <th>Function &amp; Example</th>
+              <th>Simple English Definition</th>
+              <th class="hi-text">सरल हिन्दी परिभाषा</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. SUM()</strong><br><code class="mono">=SUM(A1:A5)</code> → <code class="mono">1100</code></td>
+              <td>Adds all numeric values in the selected cell range.</td>
+              <td class="hi-text">चुनी गई रेंज की सभी संख्याओं का कुल योग निकालता है।</td>
+            </tr>
+            <tr>
+              <td><strong>2. AVG() / AVERAGE()</strong><br><code class="mono">=AVERAGE(A1:A5)</code> → <code class="mono">220</code></td>
+              <td>Calculates the arithmetic mean (total divided by count of numbers). Note: Excel uses the full word <code class="mono">AVERAGE()</code>.</td>
+              <td class="hi-text">संख्याओं का औसत (Mean) निकालता है। नोट: Excel में पूरा नाम <code class="mono">AVERAGE()</code> लिखा जाता है।</td>
+            </tr>
+            <tr>
+              <td><strong>3. MAX()</strong><br><code class="mono">=MAX(A1:A5)</code> → <code class="mono">400</code></td>
+              <td>Returns the largest numeric value in a range (ignores text/blanks).</td>
+              <td class="hi-text">रेंज की सबसे बड़ी संख्या लौटाता है (टेक्स्ट/खाली सेल को छोड़कर)।</td>
+            </tr>
+            <tr>
+              <td><strong>4. MIN()</strong><br><code class="mono">=MIN(A1:A5)</code> → <code class="mono">100</code></td>
+              <td>Returns the smallest numeric value in a range (ignores text/blanks).</td>
+              <td class="hi-text">रेंज की सबसे छोटी संख्या लौटाता है (टेक्स्ट/खाली सेल को छोड़कर)।</td>
+            </tr>
+            <tr>
+              <td><strong>5. IF()</strong><br><code class="mono">=IF(A1&gt;=70,"Pass","Fail")</code></td>
+              <td>Tests a logical condition; returns the first value if TRUE and the second value if FALSE.</td>
+              <td class="hi-text">एक शर्त की जाँच करता है; शर्त सत्य (TRUE) होने पर पहला मान और असत्य (FALSE) होने पर दूसरा मान देता है।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Q12 OR -->
+      <div class="branch-block">
+        <div class="branch-head">
+          <span class="tag tag--or">Q12 (OR / अथवा)</span>
+          <strong>Compound Statements with IF(): How Nested IF(), AND(), and OR() Extend Decision-Making</strong>
+        </div>
+
+        <div class="bilingual-wrap">
+          <div class="bilingual-pair">
+            <div class="col-en">
+              <span class="lang-col-label">Simple English — Nested IF vs AND / OR</span>
+              <p>A single <code class="mono">IF()</code> only gives two choices (Pass or Fail). When real-life decisions need <strong>more than two outcomes</strong> or <strong>multiple conditions at once</strong>, we build compound statements:</p>
+              <p><strong>1. Nested IF():</strong> Placing one <code class="mono">IF()</code> inside the FALSE branch of another <code class="mono">IF()</code> lets Excel check a ladder of rules (for example Grade A, Grade B, Grade C, Fail). Excel stops at the <em>first</em> condition that is TRUE.</p>
+              <p><strong>2. AND() inside IF():</strong> Returns TRUE <em>only if every single condition</em> is TRUE (example: both Marks &ge; 75 AND Attendance &ge; 80).</p>
+              <p><strong>3. OR() inside IF():</strong> Returns TRUE if <em>at least one condition</em> is TRUE (example: either Maths &ge; 90 OR Science &ge; 90).</p>
+            </div>
+            <div class="col-hi hi-text">
+              <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — Nested IF बनाम AND / OR</span>
+              <p>एक सामान्य <code class="mono">IF()</code> केवल दो ही विकल्प देता है (Pass या Fail)। जब निर्णय के लिए <strong>दो से अधिक परिणाम</strong> चाहिए हों या <strong>एक साथ कई शर्तें</strong> जाँचनी हों, तो हम कंपाउंड स्टेटमेंट (Compound statements) बनाते हैं:</p>
+              <p><strong>1. Nested IF():</strong> एक <code class="mono">IF()</code> के असत्य (FALSE) हिस्से में दूसरा <code class="mono">IF()</code> रखने से ग्रेड की सीढ़ी बनती है (जैसे Grade A, B, C, Fail)। जो शर्त <em>सबसे पहले</em> सत्य होती है, Excel वहीं रुककर उत्तर दे देता है।</p>
+              <p><strong>2. IF() के साथ AND():</strong> तभी TRUE देता है जब <em>सभी शर्तें</em> एक साथ सत्य हों (जैसे अंक &ge; 75 और उपस्थिति &ge; 80 दोनों पूरे हों)।</p>
+              <p><strong>3. IF() के साथ OR():</strong> यदि <em>कोई भी एक शर्त</em> सत्य हो जाए तो TRUE देता है (जैसे गणित &ge; 90 या विज्ञान &ge; 90 में से कोई एक)।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 12 -->
+        <div class="lab-panel" role="region" aria-label="Interactive Nested IF, AND, OR simulator">
+          <div class="lab-header">
+            <span class="lab-title">Try-Changing-It Lab 12: Compound Logic Permutations (Nested IF, AND, OR)</span>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="setQ12Preset(92, 88, 70)">All-Rounder (92, 88%)</button>
+              <button type="button" class="button button--secondary" onclick="setQ12Preset(82, 65, 91)">High Marks, Low Attend.</button>
+              <button type="button" class="button button--secondary" onclick="setQ12Preset(58, 90, 60)">Average Marks (58, 90%)</button>
+              <button type="button" class="button button--secondary" onclick="setQ12Preset(40, 50, 95)">Low Total, 95 in Science</button>
+            </div>
+          </div>
+
+          <div class="figures-grid">
+            <div class="field-group">
+              <label class="field-label" for="q12-marks-num">Main Score / मुख्य अंक (0–100)</label>
+              <div class="slider-pair">
+                <input type="range" id="q12-marks-slider" class="range-input" min="0" max="100" value="82" oninput="syncQ12MarksFromSlider(this.value)">
+                <input type="number" id="q12-marks-num" class="text-input" min="0" max="100" value="82" oninput="syncQ12MarksFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q12-att-num">Attendance % / उपस्थिति (0–100)</label>
+              <div class="slider-pair">
+                <input type="range" id="q12-att-slider" class="range-input" min="0" max="100" value="85" oninput="syncQ12AttFromSlider(this.value)">
+                <input type="number" id="q12-att-num" class="text-input" min="0" max="100" value="85" oninput="syncQ12AttFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q12-sci-num">Science Score / विज्ञान अंक (0–100)</label>
+              <div class="slider-pair">
+                <input type="range" id="q12-sci-slider" class="range-input" min="0" max="100" value="76" oninput="syncQ12SciFromSlider(this.value)">
+                <input type="number" id="q12-sci-num" class="text-input" min="0" max="100" value="76" oninput="syncQ12SciFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="figures-grid">
+            <div class="figure-card" id="q12-card-nested">
+              <div class="figure-label">1. Nested IF() Grade Ladder</div>
+              <div class="figure-value" id="q12-out-nested">Grade B</div>
+              <div class="figure-note" id="q12-trace-nested"></div>
+            </div>
+            <div class="figure-card" id="q12-card-and">
+              <div class="figure-label">2. IF(AND(Marks&gt;=75, Att&gt;=80))</div>
+              <div class="figure-value" id="q12-out-and">Merit Award</div>
+              <div class="figure-note" id="q12-trace-and"></div>
+            </div>
+            <div class="figure-card" id="q12-card-or">
+              <div class="figure-label">3. IF(OR(Marks&gt;=90, Sci&gt;=90))</div>
+              <div class="figure-value" id="q12-out-or">Standard</div>
+              <div class="figure-note" id="q12-trace-or"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 13 (MAIN + OR) — SECTION C (3 MARKS)
+         ========================================================= -->
+    <section id="q13" class="q-section" aria-labelledby="q13-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q13</span>
+          <div>
+            <div class="q-subtitle">Section C · Diagram &amp; Data Visualization · 3 Marks</div>
+            <h2 id="q13-heading">Excel Chart Anatomy (8 Elements) &amp; Comparing All 6 Chart Types</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q13" onclick="togglePractised('q13')">Mark Q13 Practised</button>
+      </div>
+
+      <!-- Q13 MAIN -->
+      <div class="branch-head">
+        <span class="tag">Q13 (Main)</span>
+        <strong>Labeled Excel Chart Diagram + Definitions of Legend and Data Series</strong>
+      </div>
+
+      <div class="bilingual-wrap">
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Simple English — Key Definitions</span>
+            <p><strong>Data Series:</strong> A row or column of related numbers plotted on a chart (for example, all <em>Term 1</em> scores form one Data Series in blue, and <em>Term 2</em> scores form a second Data Series in orange).</p>
+            <p><strong>Legend:</strong> The key box on a chart that identifies the color, pattern, or symbol assigned to each Data Series so the reader knows what each bar or line represents.</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — मुख्य परिभाषाएँ</span>
+            <p><strong>Data Series (डेटा सीरीज़):</strong> चार्ट पर प्लॉट की जाने वाली संबंधित संख्याओं की एक पंक्ति या कॉलम (जैसे <em>Term 1</em> के सभी अंक नीले रंग में एक Data Series बनाते हैं और <em>Term 2</em> के अंक नारंगी रंग में दूसरी Data Series)।</p>
+            <p><strong>Legend (लीजेंड):</strong> चार्ट पर वह कुंजी (key box) जो हर Data Series के रंग, पैटर्न या चिह्न की पहचान बताती है ताकि पाठक समझ सके कि कौन-सा बार या लाइन किसे दर्शाती है।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 13A: Chart Anatomy SVG -->
+      <div class="lab-panel" role="region" aria-label="Interactive MS Excel 2010 Chart Anatomy Explorer">
+        <div class="lab-header">
+          <span class="lab-title">Interactive Chart Anatomy Explorer: Click Any Element to Inspect</span>
+        </div>
+
+        <div class="btn-row" id="anatomy-btn-row">
+          <button type="button" class="button button--active" data-anat="chart-area" onclick="selectAnatomy('chart-area')">1. Chart Area</button>
+          <button type="button" class="button button--secondary" data-anat="plot-area" onclick="selectAnatomy('plot-area')">2. Plot Area</button>
+          <button type="button" class="button button--secondary" data-anat="chart-title" onclick="selectAnatomy('chart-title')">3. Chart Title</button>
+          <button type="button" class="button button--secondary" data-anat="y-axis" onclick="selectAnatomy('y-axis')">4. Y-Axis</button>
+          <button type="button" class="button button--secondary" data-anat="x-axis" onclick="selectAnatomy('x-axis')">5. X-Axis</button>
+          <button type="button" class="button button--secondary" data-anat="gridlines" onclick="selectAnatomy('gridlines')">6. Gridlines</button>
+          <button type="button" class="button button--secondary" data-anat="data-marker" onclick="selectAnatomy('data-marker')">7. Data Marker</button>
+          <button type="button" class="button button--secondary" data-anat="legend" onclick="selectAnatomy('legend')">8. Legend</button>
+          <button type="button" class="button button--secondary" data-anat="data-series" onclick="selectAnatomy('data-series')">9. Data Series</button>
+        </div>
+
+        <div class="split-wrap">
+          <div class="split-grid">
+            <div>
+              <svg class="anatomy-svg" viewBox="0 0 640 380" role="img" aria-label="Interactive labeled diagram of an MS Excel 2010 Column Chart">
+                <!-- Chart Area -->
+                <rect x="8" y="8" width="624" height="364" class="svg-bg anatomy-target" onclick="selectAnatomy('chart-area')" />
+                <text x="20" y="30" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" class="svg-muted-fill">CHART AREA</text>
+
+                <!-- Chart Title -->
+                <g class="anatomy-target" onclick="selectAnatomy('chart-title')">
+                  <rect x="175" y="18" width="290" height="30" class="svg-panel" stroke-width="1" />
+                  <text x="320" y="38" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="16" font-weight="800" class="svg-ink-fill">Class 10 Term Marks</text>
+                </g>
+
+                <!-- Plot Area -->
+                <rect x="92" y="64" width="398" height="240" class="svg-panel anatomy-target" stroke-width="1.5" onclick="selectAnatomy('plot-area')" />
+
+                <!-- Horizontal Gridlines -->
+                <g class="anatomy-target" onclick="selectAnatomy('gridlines')">
+                  <line x1="92" y1="112" x2="490" y2="112" class="svg-grid-stroke" />
+                  <line x1="92" y1="160" x2="490" y2="160" class="svg-grid-stroke" />
+                  <line x1="92" y1="208" x2="490" y2="208" class="svg-grid-stroke" />
+                  <line x1="92" y1="256" x2="490" y2="256" class="svg-grid-stroke" />
+                </g>
+
+                <!-- Y-Axis -->
+                <g class="anatomy-target" onclick="selectAnatomy('y-axis')">
+                  <line x1="92" y1="64" x2="92" y2="304" class="svg-ink-stroke" />
+                  <text x="82" y="69" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" class="svg-ink-fill">100</text>
+                  <text x="82" y="116" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" class="svg-ink-fill">80</text>
+                  <text x="82" y="164" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" class="svg-ink-fill">60</text>
+                  <text x="82" y="212" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" class="svg-ink-fill">40</text>
+                  <text x="82" y="260" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" class="svg-ink-fill">20</text>
+                  <text x="82" y="308" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" class="svg-ink-fill">0</text>
+                  <text x="28" y="190" transform="rotate(-90 28 190)" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink-fill">Marks (Y-Axis)</text>
+                </g>
+
+                <!-- X-Axis -->
+                <g class="anatomy-target" onclick="selectAnatomy('x-axis')">
+                  <line x1="92" y1="304" x2="490" y2="304" class="svg-ink-stroke" />
+                  <text x="160" y="326" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink-fill">Maths</text>
+                  <text x="290" y="326" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink-fill">Science</text>
+                  <text x="420" y="326" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink-fill">Comp. Sci</text>
+                  <text x="290" y="352" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-muted-fill">Subjects (X-Axis Category)</text>
+                </g>
+
+                <!-- Data Bars (Term 1 blue = data-1, Term 2 orange = data-2) -->
+                <g class="anatomy-target" onclick="selectAnatomy('data-series')">
+                  <!-- Maths -->
+                  <rect x="126" y="124" width="32" height="180" class="svg-bar-1" />
+                  <rect x="162" y="100" width="32" height="204" class="svg-bar-2" />
+                  <!-- Science -->
+                  <rect x="256" y="136" width="32" height="168" class="svg-bar-1" />
+                  <rect x="292" y="112" width="32" height="192" class="svg-bar-2" />
+                  <!-- CS (first bar also acts as spotlight Data Marker) -->
+                  <rect x="386" y="88" width="32" height="216" class="svg-bar-1 anatomy-target" onclick="event.stopPropagation(); selectAnatomy('data-marker')" />
+                  <rect x="422" y="76" width="32" height="228" class="svg-bar-2" />
+                </g>
+
+                <!-- Legend -->
+                <g class="anatomy-target" onclick="selectAnatomy('legend')">
+                  <rect x="506" y="110" width="112" height="82" class="svg-legend-box" />
+                  <text x="518" y="130" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" class="svg-ink-fill">LEGEND</text>
+                  <rect x="518" y="142" width="14" height="14" class="svg-bar-1" />
+                  <text x="538" y="154" font-family="Public Sans, sans-serif" font-size="12" class="svg-ink-fill">Term 1</text>
+                  <rect x="518" y="166" width="14" height="14" class="svg-bar-2" />
+                  <text x="538" y="178" font-family="Public Sans, sans-serif" font-size="12" class="svg-ink-fill">Term 2</text>
+                </g>
+
+                <!-- Dynamic Spotlight Box -->
+                <rect id="anatomy-ring" class="anatomy-highlight" x="8" y="8" width="624" height="364" />
+              </svg>
+            </div>
+
+            <div class="inset" id="anatomy-info" aria-live="polite">
+              <h3 id="anat-name">1. Chart Area (चार्ट क्षेत्र)</h3>
+              <p id="anat-en" style="margin-top: var(--space-sm);"></p>
+              <p id="anat-hi" class="hi-text" style="color: var(--on-surface-variant);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q13 OR -->
+      <div class="branch-block">
+        <div class="branch-head">
+          <span class="tag tag--or">Q13 (OR / अथवा)</span>
+          <strong>Comparing the 6 MS Excel Chart Types: Column, Bar, Line, Area, Pie &amp; Scatter</strong>
+        </div>
+
+        <div class="lab-panel" role="region" aria-label="Interactive 6 Excel Chart Types Explorer">
+          <div class="lab-header">
+            <span class="lab-title">Interactive 6-Chart-Type Switcher: See How Each Chart Represents Data</span>
+          </div>
+
+          <div class="btn-row" id="chart-type-btns">
+            <button type="button" class="button button--active" data-ctype="column" onclick="setExplorerChart('column')">Column Chart</button>
+            <button type="button" class="button button--secondary" data-ctype="bar" onclick="setExplorerChart('bar')">Bar Chart</button>
+            <button type="button" class="button button--secondary" data-ctype="line" onclick="setExplorerChart('line')">Line Chart</button>
+            <button type="button" class="button button--secondary" data-ctype="area" onclick="setExplorerChart('area')">Area Chart</button>
+            <button type="button" class="button button--secondary" data-ctype="pie" onclick="setExplorerChart('pie')">Pie Chart</button>
+            <button type="button" class="button button--secondary" data-ctype="scatter" onclick="setExplorerChart('scatter')">Scatter Chart</button>
+          </div>
+
+          <div class="split-wrap">
+            <div class="split-grid">
+              <div class="chart-box">
+                <canvas id="q13-chart-canvas"></canvas>
+              </div>
+              <div class="inset" id="q13-chart-explain" aria-live="polite">
+                <h3 id="ctype-title">Column Chart (कॉलम चार्ट)</h3>
+                <p id="ctype-en" style="margin-top: var(--space-sm);"></p>
+                <p id="ctype-hi" class="hi-text"></p>
+                <p id="ctype-clue" style="font-weight: 700; color: var(--primary); margin-top: var(--space-sm);"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 14 (MAIN + OR) — SECTION C (3 MARKS)
+         ========================================================= -->
+    <section id="q14" class="q-section" aria-labelledby="q14-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q14</span>
+          <div>
+            <div class="q-subtitle">Section C · Short Answer · 3 Marks</div>
+            <h2 id="q14-heading">Macros in Excel, Enabling the Developer Tab &amp; Storage Scopes</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q14" onclick="togglePractised('q14')">Mark Q14 Practised</button>
+      </div>
+
+      <!-- Q14 MAIN -->
+      <div class="branch-head">
+        <span class="tag">Q14 (Main)</span>
+        <strong>What is a Macro? Steps to display the hidden Developer Tab on the Excel Ribbon</strong>
+      </div>
+
+      <div class="bilingual-wrap">
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Simple English — Macro &amp; 4 Steps</span>
+            <p><strong>Macro:</strong> A recorded sequence of commands and keystrokes saved under one name or shortcut key so repetitive formatting or calculations run automatically in a single click.</p>
+            <p><strong>How to show the Developer Tab:</strong><br>
+              1. Click the green <strong>File</strong> tab → choose <strong>Options</strong>.<br>
+              2. In Excel Options, click <strong>Customize Ribbon</strong> (left pane).<br>
+              3. Under <em>Main Tabs</em> (right side), tick the <strong>Developer</strong> checkbox.<br>
+              4. Click <strong>OK</strong>; the Developer tab now appears on the Ribbon.</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — मैक्रो व 4 चरण</span>
+            <p><strong>मैक्रो (Macro):</strong> कमांड और कुंजीपटल चरणों की एक रिकॉर्ड की गई श्रृंखला, जिसे एक नाम या शॉर्टकट से सहेजकर बार-बार दोहराए जाने वाले कार्य एक क्लिक में पूरे किए जाते हैं।</p>
+            <p><strong>Developer टैब चालू करने के चरण:</strong><br>
+              1. हरे <strong>File</strong> टैब पर क्लिक करें → <strong>Options</strong> चुनें।<br>
+              2. Excel Options में बाईं ओर <strong>Customize Ribbon</strong> चुनें।<br>
+              3. दाईं ओर <em>Main Tabs</em> में <strong>Developer</strong> बॉक्स पर टिक लगाएँ।<br>
+              4. <strong>OK</strong> दबाएँ; अब रिबन पर Developer टैब दिखाई देने लगेगा।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 OR -->
+      <div class="branch-block">
+        <div class="branch-head">
+          <span class="tag tag--or">Q14 (OR / अथवा)</span>
+          <strong>Explain the three 'Store macro in' options: This Workbook, New Workbook &amp; Personal Macro Workbook</strong>
+        </div>
+
+        <div class="lab-panel" role="region" aria-label="Interactive Developer Tab and Macro Storage Scope Simulator">
+          <div class="lab-header">
+            <span class="lab-title">Interactive Ribbon &amp; 'Store macro in' Scope Simulator</span>
+            <button type="button" id="btn-toggle-dev" class="button" onclick="toggleDevTab()">Enable Developer Tab (File → Options)</button>
+          </div>
+
+          <div class="ribbon-mock" aria-live="polite">
+            <div class="ribbon-tabs">
+              <span class="ribbon-tab">File</span>
+              <span class="ribbon-tab">Home</span>
+              <span class="ribbon-tab">Insert</span>
+              <span class="ribbon-tab">Page Layout</span>
+              <span class="ribbon-tab">Formulas</span>
+              <span class="ribbon-tab">Data</span>
+              <span class="ribbon-tab">Review</span>
+              <span class="ribbon-tab">View</span>
+              <span id="mock-dev-tab" class="ribbon-tab ribbon-tab--active ribbon-tab--hidden">Developer [Active]</span>
+            </div>
+            <div id="mock-dev-status" class="field-hint">Currently hidden by default so the Ribbon stays simple for beginners. Click the button above to tick Developer!</div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Test 'Store macro in' across 3 Excel files / 3 फ़ाइलों में स्कोप जाँचें:</span>
+            <div class="btn-row">
+              <button type="button" class="button button--active" id="scope-this" onclick="setMacroScope('this')">1. This Workbook</button>
+              <button type="button" class="button button--secondary" id="scope-new" onclick="setMacroScope('new')">2. New Workbook</button>
+              <button type="button" class="button button--secondary" id="scope-personal" onclick="setMacroScope('personal')">3. Personal Macro Workbook</button>
+            </div>
+          </div>
+
+          <div class="figures-grid" id="scope-cards">
+            <div class="figure-card" id="scope-file-1">
+              <div class="figure-label">Current File (Marks_Jan.xlsx)</div>
+              <div class="figure-value" id="scope-res-1">Works Here</div>
+              <div class="figure-note">Active file where you recorded</div>
+            </div>
+            <div class="figure-card" id="scope-file-2">
+              <div class="figure-label">New Session File (Book2.xlsx)</div>
+              <div class="figure-value" id="scope-res-2">Not Saved Here</div>
+              <div class="figure-note">Created in same Excel window</div>
+            </div>
+            <div class="figure-card" id="scope-file-3">
+              <div class="figure-label">Any Future File (Fees_Feb.xlsx)</div>
+              <div class="figure-value" id="scope-res-3">Not Available</div>
+              <div class="figure-note">Opened tomorrow or next month</div>
+            </div>
+          </div>
+
+          <div class="inset" id="scope-explain" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 15 (MAIN + OR) — SECTION C (3 MARKS)
+         ========================================================= -->
+    <section id="q15" class="q-section" aria-labelledby="q15-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q15</span>
+          <div>
+            <div class="q-subtitle">Section C · Assertion–Reason Analysis · 3 Marks</div>
+            <h2 id="q15-heading">Assertion–Reason: Statistical Function Rules &amp; Chart Selection Logic</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q15" onclick="togglePractised('q15')">Mark Q15 Practised</button>
+      </div>
+
+      <div class="bilingual-wrap">
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Q15 (Main) — Assertion &amp; Reason on AVERAGE() + Insert Function (fx)</span>
+            <p><strong>Assertion (A):</strong> If <code class="mono">A1:A5</code> contains <code class="mono">100, "Absent", 200, 300, 400</code>, then <code class="mono">=AVERAGE(A1:A5)</code> returns <code class="mono">250</code> rather than <code class="mono">200</code>.<br>
+            <strong>Reason (R):</strong> Statistical functions such as <code class="mono">AVERAGE()</code>, <code class="mono">MIN()</code>, and <code class="mono">MAX()</code> ignore text, empty cells, and logical values in a range and divide only by numeric entries.</p>
+            <p><strong>Correct Answer: (A)</strong> Both A and R are true, and R is the correct explanation of A. (Total = 1000 divided by 4 numbers = 250).</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">प्र. 15 (मुख्य) — अभिकथन व कारण (AVERAGE व टेक्स्ट नियम)</span>
+            <p><strong>अभिकथन (A):</strong> यदि <code class="mono">A1:A5</code> में <code class="mono">100, "Absent", 200, 300, 400</code> हो, तो <code class="mono">=AVERAGE(A1:A5)</code> का परिणाम <code class="mono">200</code> के बजाय <code class="mono">250</code> आता है।<br>
+            <strong>कारण (R):</strong> <code class="mono">AVERAGE()</code>, <code class="mono">MIN()</code> और <code class="mono">MAX()</code> जैसे सांख्यिकीय फ़ंक्शन रेंज में टेक्स्ट, खाली सेल और तार्किक मानों को अनदेखा कर केवल संख्यात्मक सेल से भाग देते हैं।</p>
+            <p><strong>सही उत्तर: (A)</strong> A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है। (योग = 1000 ÷ 4 संख्याएँ = 250)।</p>
+          </div>
+        </div>
+
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Q15 (OR) — Assertion &amp; Reason on Pie vs Column Chart</span>
+            <p><strong>Assertion (A):</strong> A Pie Chart is not the right choice when comparing Term 1 and Term 2 marks across 5 subjects.<br>
+            <strong>Reason (R):</strong> A Pie Chart displays only one data series as slices of a 100% total, whereas a Column Chart compares multiple series side by side using vertical bars.</p>
+            <p><strong>Correct Answer: (A)</strong> Both A and R are true, and R is the correct explanation of A.</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">प्र. 15 (अथवा) — अभिकथन व कारण (Pie बनाम Column चार्ट)</span>
+            <p><strong>अभिकथन (A):</strong> 5 विषयों में Term 1 और Term 2 के अंकों की तुलना के लिए Pie Chart सही विकल्प नहीं है।<br>
+            <strong>कारण (R):</strong> Pie Chart एक बार में केवल एक ही Data Series को 100% के हिस्सों में दिखाता है, जबकि Column Chart ऊर्ध्वाधर बार से कई सीरीज़ की तुलना करता है।</p>
+            <p><strong>सही उत्तर: (A)</strong> A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 15: Assertion-Reason Logic Tester -->
+      <div class="lab-panel" role="region" aria-label="Assertion Reason Option Decoder">
+        <div class="lab-header">
+          <span class="lab-title">Interactive Assertion–Reason Option Decoder (How to Pick A, B, C, or D)</span>
+        </div>
+        <div class="figures-grid">
+          <div class="field-group">
+            <label class="field-label" for="ar-a">Is Assertion (A) True? / क्या A सत्य है?</label>
+            <select id="ar-a" class="select-input" onchange="updateARChecker()">
+              <option value="true">True / सत्य</option>
+              <option value="false">False / असत्य</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ar-r">Is Reason (R) True? / क्या R सत्य है?</label>
+            <select id="ar-r" class="select-input" onchange="updateARChecker()">
+              <option value="true">True / सत्य</option>
+              <option value="false">False / असत्य</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ar-exp">Does R explain A? / क्या R, A की वजह है?</label>
+            <select id="ar-exp" class="select-input" onchange="updateARChecker()">
+              <option value="yes">Yes / हाँ</option>
+              <option value="no">No / नहीं</option>
+            </select>
+          </div>
+        </div>
+        <div class="inset inset--positive" id="ar-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 16 (MAIN + OR) — SECTION C (3 MARKS)
+         ========================================================= -->
+    <section id="q16" class="q-section" aria-labelledby="q16-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q16</span>
+          <div>
+            <div class="q-subtitle">Section C · Comparison &amp; Syntax Rules · 3 Marks</div>
+            <h2 id="q16-heading">Column vs Bar &amp; Line vs Area Charts; Macro &amp; Formula Syntax Rules</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q16" onclick="togglePractised('q16')">Mark Q16 Practised</button>
+      </div>
+
+      <!-- Q16 MAIN -->
+      <div class="branch-head">
+        <span class="tag">Q16 (Main)</span>
+        <strong>Compare Column Chart vs Bar Chart and Line Chart vs Area Chart</strong>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="hb-table">
+          <thead>
+            <tr>
+              <th>Comparison Pair</th>
+              <th>Simple English Distinction</th>
+              <th class="hi-text">सरल हिन्दी अंतर</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Column vs Bar Chart</strong></td>
+              <td><strong>Column Chart</strong> displays <em>vertical</em> bars (categories along X-axis) and is best for comparing values across categories. <strong>Bar Chart</strong> displays <em>horizontal</em> bars and is helpful when category names are long.</td>
+              <td class="hi-text"><strong>Column Chart</strong> में बार <em>ऊर्ध्वाधर (Vertical)</em> होते हैं (X-अक्ष पर श्रेणियाँ)। <strong>Bar Chart</strong> में बार <em>क्षैतिज (Horizontal)</em> होते हैं, जो लंबे नामों के लिए उपयोगी हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>Line vs Area Chart</strong></td>
+              <td><strong>Line Chart</strong> plots connected points to show trends over time. <strong>Area Chart</strong> is a Line Chart with the area below the lines filled with color to emphasize magnitude/contribution over time.</td>
+              <td class="hi-text"><strong>Line Chart</strong> समय के साथ बदलाव दिखाता है। <strong>Area Chart</strong> एक लाइन चार्ट ही है जिसमें रेखा के नीचे का क्षेत्र रंग से भरा होता है ताकि कुल योगदान स्पष्ट दिखे।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Q16 OR -->
+      <div class="branch-block">
+        <div class="branch-head">
+          <span class="tag tag--or">Q16 (OR / अथवा)</span>
+          <strong>Essential Formula &amp; Macro Naming Rules (Avoiding Common Beginner Errors)</strong>
+        </div>
+
+        <div class="bilingual-wrap">
+          <div class="bilingual-pair">
+            <div class="col-en">
+              <span class="lang-col-label">Simple English — Rules Checklist</span>
+              <p><strong>1. Formula Start Rule:</strong> Every Excel formula or function must begin with an equal sign (<code class="mono">=</code>).<br>
+              <strong>2. Text Quotes Rule:</strong> In <code class="mono">=IF(B1&gt;=70,"Pass","Fail")</code>, words like <code class="mono">"Pass"</code> must be inside double quotes; otherwise Excel shows <code class="mono">#NAME?</code>.<br>
+              <strong>3. Macro Name Rule:</strong> A Macro name must start with a <strong>letter</strong>, cannot contain <strong>spaces</strong> (use underscore <code class="mono">_</code>), and must not look like a cell address (like <code class="mono">A1</code>).</p>
+            </div>
+            <div class="col-hi hi-text">
+              <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — मुख्य नियम</span>
+              <p><strong>1. फ़ॉर्मूला शुरुआत नियम:</strong> Excel में हर फ़ॉर्मूला या फ़ंक्शन बराबर चिह्न (<code class="mono">=</code>) से शुरू होना चाहिए।<br>
+              <strong>2. टेक्स्ट कोट्स नियम:</strong> <code class="mono">=IF(B1&gt;=70,"Pass","Fail")</code> में <code class="mono">"Pass"</code> जैसे शब्द डबल कोट्स में होने चाहिए, वरना <code class="mono">#NAME?</code> त्रुटि आती है।<br>
+              <strong>3. मैक्रो नाम नियम:</strong> मैक्रो का नाम हमेशा <strong>अक्षर (Letter)</strong> से शुरू होना चाहिए, उसमें <strong>स्पेस नहीं</strong> होना चाहिए (अंडरस्कोर <code class="mono">_</code> इस्तेमाल करें), और वह सेल नाम (<code class="mono">A1</code>) जैसा नहीं होना चाहिए।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 16: Live Validator -->
+        <div class="lab-panel" role="region" aria-label="Interactive Macro Name and Formula Validator">
+          <div class="lab-header">
+            <span class="lab-title">Try-Changing-It Lab 16: Live Macro Name &amp; IF() Formula Syntax Checker</span>
+          </div>
+
+          <div class="split-wrap">
+            <div class="split-grid">
+              <div>
+                <div class="field-group">
+                  <label class="field-label" for="q16-macro-in">Test a Macro Name / मैक्रो नाम जाँचें</label>
+                  <input type="text" id="q16-macro-in" class="text-input" value="SalesFormat" oninput="validateMacroName()">
+                </div>
+                <div class="btn-row" style="margin-top: var(--space-sm);">
+                  <button type="button" class="button button--secondary" onclick="setMacroTest('SalesFormat')">SalesFormat</button>
+                  <button type="button" class="button button--secondary" onclick="setMacroTest('1stReport')">1stReport</button>
+                  <button type="button" class="button button--secondary" onclick="setMacroTest('Sales Format')">Sales Format</button>
+                  <button type="button" class="button button--secondary" onclick="setMacroTest('Sales_2026')">Sales_2026</button>
+                </div>
+                <div class="inset" id="q16-macro-out" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <div class="field-group">
+                  <label class="field-label" for="q16-if-in">Test an IF() Formula / IF() फ़ॉर्मूला जाँचें</label>
+                  <input type="text" id="q16-if-in" class="text-input" value='=IF(B1>=70,"Pass","Fail")' oninput="validateIFFormula()">
+                </div>
+                <div class="btn-row" style="margin-top: var(--space-sm);">
+                  <button type="button" class="button button--secondary" onclick="setIFTest('valid')">Valid IF</button>
+                  <button type="button" class="button button--secondary" onclick="setIFTest('no_eq')">Missing =</button>
+                  <button type="button" class="button button--secondary" onclick="setIFTest('no_quotes')">Missing Quotes</button>
+                </div>
+                <div class="inset" id="q16-if-out" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 17 (MAIN + OR) — SECTION D CASE STUDY 1 (5 MARKS)
+         ========================================================= -->
+    <section id="q17" class="q-section" aria-labelledby="q17-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q17</span>
+          <div>
+            <div class="q-subtitle">Section D · Case Study Long Answer · 5 Marks</div>
+            <h2 id="q17-heading">Case Study 1: Live Spreadsheet Evaluation (Functions + IF/AND + Chart)</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q17" onclick="togglePractised('q17')">Mark Q17 Practised</button>
+      </div>
+
+      <div class="bilingual-wrap">
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Simple English — Case Study Questions (5 Marks)</span>
+            <p><strong>Main Case (Student Result Sheet):</strong> Five students took 3 assessments (T1, T2, T3) with an Attendance column. Answer: (a) Write formulas in Row 2 for Total (<code class="mono">=SUM(B2:D2)</code>), Average (<code class="mono">=AVERAGE(B2:D2)</code>), Highest (<code class="mono">=MAX(B2:D2)</code>), and Lowest (<code class="mono">=MIN(B2:D2)</code>). [2M] (b) Write <code class="mono">=IF(AVERAGE(B2:D2)&gt;=70,"Pass","Fail")</code> and <code class="mono">=IF(AND(AVERAGE(B2:D2)&gt;=80,E2&gt;=85),"Merit","Regular")</code>. [2M] (c) Suggest the best chart to compare students' averages (Column Chart) and name two elements (Chart Title, Legend). [1M]</p>
+            <p><strong>OR Case (Monthly Sales Target Sheet):</strong> Given 5 items/months (<code class="mono">100, 200, 150, 250, 400</code>), compute <code class="mono">=SUM()</code> (<code class="mono">1100</code>), <code class="mono">=AVERAGE()</code> (<code class="mono">220</code>), <code class="mono">=MAX()</code> (<code class="mono">400</code>), <code class="mono">=MIN()</code> (<code class="mono">100</code>), and apply <code class="mono">=IF(B2&gt;=200,"Target Met","Below")</code>.</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — केस स्टडी प्रश्न (5 अंक)</span>
+            <p><strong>मुख्य केस (छात्र परिणाम शीट):</strong> पाँच छात्रों ने 3 टेस्ट (T1, T2, T3) दिए और उपस्थिति (Attendance) दर्ज है। उत्तर दें: (a) पंक्ति 2 में कुल (<code class="mono">=SUM(B2:D2)</code>), औसत (<code class="mono">=AVERAGE(B2:D2)</code>), अधिकतम (<code class="mono">=MAX(B2:D2)</code>) और न्यूनतम (<code class="mono">=MIN(B2:D2)</code>) के फ़ॉर्मूले लिखें। [2 अंक] (b) <code class="mono">=IF(AVERAGE(B2:D2)&gt;=70,"Pass","Fail")</code> तथा मेरिट के लिए <code class="mono">=IF(AND(AVERAGE(B2:D2)&gt;=80,E2&gt;=85),"Merit","Regular")</code> लिखें। [2 अंक] (c) तुलना के लिए सर्वश्रेष्ठ चार्ट (Column Chart) व दो तत्व (Chart Title, Legend) बताएँ। [1 अंक]</p>
+            <p><strong>अथवा केस (मासिक बिक्री शीट):</strong> 5 मानों (<code class="mono">100, 200, 150, 250, 400</code>) पर <code class="mono">=SUM()</code> (<code class="mono">1100</code>), <code class="mono">=AVERAGE()</code> (<code class="mono">220</code>), <code class="mono">=MAX()</code> (<code class="mono">400</code>), <code class="mono">=MIN()</code> (<code class="mono">100</code>) तथा <code class="mono">=IF(B2&gt;=200,"Target Met","Below")</code> लागू करें।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 17: Live Case Study Sheet + Chart -->
+      <div class="lab-panel" role="region" aria-label="Interactive Case Study 1 Spreadsheet and Live Chart">
+        <div class="lab-header">
+          <span class="lab-title">Interactive Case Study Lab 17: Edit Any Score &amp; Watch Formulas + Chart Update</span>
+          <div class="btn-row">
+            <button type="button" id="q17-mode-main" class="button button--active" onclick="setQ17Mode('main')">Main: Student Sheet</button>
+            <button type="button" id="q17-mode-or" class="button button--secondary" onclick="setQ17Mode('or')">OR: Sales Sheet</button>
+            <button type="button" class="button button--secondary" onclick="resetQ17Data()">Reset Case Data</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="excel-grid" id="q17-table" aria-label="Editable Case Study Spreadsheet">
+            <thead id="q17-thead"></thead>
+            <tbody id="q17-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="figures-grid" id="q17-summary"></div>
+
+        <div class="chart-box">
+          <canvas id="q17-chart-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUESTION 18 (MAIN + OR) — SECTION D CASE STUDY 2 (5 MARKS)
+         ========================================================= -->
+    <section id="q18" class="q-section" aria-labelledby="q18-heading">
+      <div class="q-header">
+        <div class="q-title-group">
+          <span class="step-badge">Q18</span>
+          <div>
+            <div class="q-subtitle">Section D · Case Study Long Answer · 5 Marks</div>
+            <h2 id="q18-heading">Case Study 2: Automating Reports with Record Macro &amp; Chart Selection</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="done-btn-q18" onclick="togglePractised('q18')">Mark Q18 Practised</button>
+      </div>
+
+      <!-- Q18 MAIN -->
+      <div class="branch-head">
+        <span class="tag">Q18 (Main — Exact Sample Paper)</span>
+        <strong>Recording <code class="mono">SalesFormat</code> (<code class="mono">Ctrl + Shift + N</code>) &amp; Global Macro Storage (5 Marks)</strong>
+      </div>
+
+      <div class="bilingual-wrap">
+        <div class="bilingual-pair">
+          <div class="col-en">
+            <span class="lang-col-label">Simple English — Exact 5-Mark Marking Breakdown</span>
+            <p><strong>(a) Why hidden &amp; how to enable [1.5M]:</strong> MS Excel hides the <strong>Developer</strong> tab by default to keep the Ribbon simple for beginners. Enable via <strong>File → Options → Customize Ribbon → tick Developer → OK</strong>.</p>
+            <p><strong>(b) 5 Steps to Record &amp; Stop Macro [2.5M]:</strong><br>
+              1. Click <strong>Developer → Record Macro</strong>.<br>
+              2. Enter Macro name (letter first, no spaces, e.g., <code class="mono">SalesFormat</code>) &amp; Shortcut key (<code class="mono">Ctrl + Shift + N</code>).<br>
+              3. Select <em>Store macro in</em> → click <strong>OK</strong>.<br>
+              4. Perform header styling, cell borders, and <code class="mono">=SUM()</code> totals.<br>
+              5. Click <strong>Developer → Stop Recording</strong>.</p>
+            <p><strong>(c) Global Storage [1M]:</strong> Choose <strong>Personal Macro Workbook</strong> so the macro works in all future workbooks.</p>
+          </div>
+          <div class="col-hi hi-text">
+            <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — 5 अंकों का पूरा उत्तर</span>
+            <p><strong>(a) छिपा क्यों व कैसे चालू करें [1.5 अंक]:</strong> शुरुआती उपयोगकर्ताओं के लिए रिबन सरल रखने हेतु Excel <strong>Developer</strong> टैब छिपाकर रखता है। इसे <strong>File → Options → Customize Ribbon → Developer टिक → OK</strong> से चालू करें।</p>
+            <p><strong>(b) मैक्रो रिकॉर्ड व बंद करने के 5 चरण [2.5 अंक]:</strong><br>
+              1. <strong>Developer → Record Macro</strong> पर क्लिक करें।<br>
+              2. नाम (अक्षर से शुरू, बिना स्पेस, जैसे <code class="mono">SalesFormat</code>) व शॉर्टकट कुंजी (<code class="mono">Ctrl + Shift + N</code>) भरें।<br>
+              3. संग्रहण स्थान (<em>Store macro in</em>) चुनें → <strong>OK</strong> दबाएँ।<br>
+              4. अब हेडर स्टाइल, बॉर्डर और <code class="mono">=SUM()</code> टोटल की क्रियाएँ करें।<br>
+              5. अंत में <strong>Developer → Stop Recording</strong> दबाएँ।</p>
+            <p><strong>(c) सभी फ़ाइलों हेतु [1 अंक]:</strong> <strong>Personal Macro Workbook</strong> चुनें ताकि मैक्रो हर भविष्य की वर्कबुक में चले।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 18: Record Macro Stepper & Playback -->
+      <div class="lab-panel" role="region" aria-label="Interactive MS Excel 2010 Record Macro Simulator">
+        <div class="lab-header">
+          <span class="lab-title">Interactive Lab 18: Record &amp; Replay the 'SalesFormat' Macro Yourself</span>
+          <span id="macro-status-badge" class="tag">Step 1: Configure &amp; Start Recording</span>
+        </div>
+
+        <div class="split-wrap">
+          <div class="split-grid">
+            <div class="macro-dialog">
+              <div class="macro-dialog-title">Record Macro — MS Excel 2010 (Developer → Code)</div>
+              <div class="field-group">
+                <label class="field-label" for="m-name">Macro name (letter first, no spaces):</label>
+                <input type="text" id="m-name" class="text-input" value="SalesFormat">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="m-key">Shortcut key:</label>
+                <select id="m-key" class="select-input">
+                  <option value="Ctrl + Shift + N">Ctrl + Shift + N</option>
+                  <option value="Ctrl + Shift + F">Ctrl + Shift + F</option>
+                  <option value="Ctrl + Shift + R">Ctrl + Shift + R</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="m-store">Store macro in:</label>
+                <select id="m-store" class="select-input">
+                  <option value="Personal Macro Workbook">Personal Macro Workbook</option>
+                  <option value="This Workbook">This Workbook</option>
+                  <option value="New Workbook">New Workbook</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btn-rec-start" class="button" onclick="startMacroRecording()">1. Record Macro (OK)</button>
+                <button type="button" id="btn-rec-stop" class="button button--secondary" onclick="stopMacroRecording()" disabled>3. Stop Recording</button>
+              </div>
+              <div class="btn-row" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+                <button type="button" id="btn-act-header" class="button button--secondary" onclick="recordAction('header')" disabled>Action A: Navy Header</button>
+                <button type="button" id="btn-act-border" class="button button--secondary" onclick="recordAction('border')" disabled>Action B: Add Borders</button>
+                <button type="button" id="btn-act-sum" class="button button--secondary" onclick="recordAction('sum')" disabled>Action C: =SUM() Total</button>
+              </div>
+              <div id="macro-log" class="inset" aria-live="polite">
+                Recorded Steps: None yet. Click "1. Record Macro (OK)" to begin.
+              </div>
+            </div>
+
+            <div>
+              <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+                <strong id="demo-sheet-label">January_Sales.xlsx (Recording Sheet)</strong>
+                <div class="btn-row">
+                  <button type="button" id="btn-new-sheet" class="button button--secondary" onclick="loadFreshSheet()" disabled>Load Fresh Feb Sheet</button>
+                  <button type="button" id="btn-run-macro" class="button" onclick="runSavedMacro()" disabled>Run Macro (1 Click)</button>
+                </div>
+              </div>
+
+              <table class="excel-grid" id="demo-macro-sheet" aria-label="Macro formatting preview worksheet">
+                <thead>
+                  <tr class="demo-sheet-header"><th>Item</th><th>Week 1</th><th>Week 2</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Notebooks</td><td class="num">250</td><td class="num">300</td></tr>
+                  <tr><td>Pens</td><td class="num">150</td><td class="num">200</td></tr>
+                  <tr><td>Folders</td><td class="num">100</td><td class="num">180</td></tr>
+                  <tr id="demo-total-row" style="display: none; font-weight: 700;">
+                    <td>Total (=SUM)</td><td class="num">500</td><td class="num">680</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q18 OR -->
+      <div class="branch-block">
+        <div class="branch-head">
+          <span class="tag tag--or">Q18 (OR / अथवा)</span>
+          <strong>Case Study: Designing &amp; Troubleshooting an Annual House-Points Chart (5 Marks)</strong>
+        </div>
+
+        <div class="bilingual-wrap">
+          <div class="bilingual-pair">
+            <div class="col-en">
+              <span class="lang-col-label">Simple English — Case &amp; Answers</span>
+              <p>A school tracks 4 Houses (Red, Blue, Green, Yellow) across Term 1 and Term 2: (a) Which chart best compares both terms across the 4 Houses? <strong>Column Chart</strong> (vertical bars show side-by-side comparison clearly). [1M] (b) If you want to show each House's percentage share of the <em>Total Annual Points</em> (single series), which chart fits? <strong>Pie Chart</strong>. [1M] (c) Explain <strong>Plot Area</strong> vs <strong>Chart Area</strong> and why <strong>Gridlines</strong> + <strong>Legend</strong> are needed. [3M]</p>
+              <p><strong>Key Answer:</strong> The <strong>Chart Area</strong> is the entire outer box holding all objects, whereas the <strong>Plot Area</strong> is the inner rectangle bounded by axes where bars/lines are drawn. <strong>Gridlines</strong> help read values accurately against the Y-Axis, and the <strong>Legend</strong> identifies Term 1 vs Term 2 colors.</p>
+            </div>
+            <div class="col-hi hi-text">
+              <span class="lang-col-label lang-col-label--hi">सरल हिन्दी — केस व उत्तर</span>
+              <p>एक विद्यालय 4 हाउस (Red, Blue, Green, Yellow) के Term 1 व Term 2 अंकों को दर्शाना चाहता है: (a) दोनों टर्म की तुलना के लिए कौन-सा चार्ट श्रेष्ठ है? <strong>Column Chart</strong> (ऊर्ध्वाधर बार स्पष्ट तुलना करते हैं)। [1 अंक] (b) यदि केवल <em>कुल वार्षिक अंकों</em> में हर हाउस का प्रतिशत हिस्सा (एक सीरीज़) दिखाना हो, तो कौन-सा चार्ट चुनेंगे? <strong>Pie Chart</strong>। [1 अंक] (c) <strong>Plot Area</strong> बनाम <strong>Chart Area</strong> समझाएँ तथा <strong>Gridlines</strong> व <strong>Legend</strong> क्यों ज़रूरी हैं। [3 अंक]</p>
+              <p><strong>मुख्य उत्तर:</strong> <strong>Chart Area</strong> पूरा बाहरी क्षेत्र है जिसमें सभी तत्व रहते हैं, जबकि <strong>Plot Area</strong> अक्षों के अंदर का क्षेत्र है जहाँ डेटा बार/लाइन बनती हैं। <strong>Gridlines</strong> मान पढ़ने में मदद करती हैं और <strong>Legend</strong> Term 1 व Term 2 के रंग पहचानता है।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXAM-DAY CHECKLIST & SOURCES
+         ========================================================= -->
+    <section class="q-section" aria-labelledby="checklist-heading">
+      <div class="q-header">
+        <div>
+          <div class="q-subtitle">Final Self-Check · Save Automatically</div>
+          <h2 id="checklist-heading">8-Point Exam Readiness Checklist (Unit 4 Sample Paper 3)</h2>
+        </div>
+      </div>
+
+      <div id="exam-checklist">
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c1" onchange="saveChecklist()">
+          <span><strong>Formula Start &amp; Quotes:</strong> Every formula starts with <code class="mono">=</code> and text strings like <code class="mono">"Pass"</code> use double quotes. <span class="hi-text">(हर फ़ॉर्मूला <code class="mono">=</code> से शुरू होता है और टेक्स्ट डबल कोट्स में रहता है।)</span></span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c2" onchange="saveChecklist()">
+          <span><strong>Text-Ignoring Rule:</strong> <code class="mono">SUM()</code>, <code class="mono">AVERAGE()</code>, <code class="mono">MAX()</code>, <code class="mono">MIN()</code> ignore text, blanks, and <code class="mono">TRUE/FALSE</code> in ranges—but <code class="mono">0</code> IS counted. <span class="hi-text">(रेंज में टेक्स्ट व खाली सेल अनदेखे होते हैं, पर <code class="mono">0</code> गिना जाता है।)</span></span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c3" onchange="saveChecklist()">
+          <span><strong>Compound Logic:</strong> <code class="mono">Nested IF()</code> handles 3+ outcomes; <code class="mono">AND()</code> requires all TRUE; <code class="mono">OR()</code> needs any one TRUE. <span class="hi-text">(Nested IF कई ग्रेड देता है; AND में सब सत्य, OR में कोई एक सत्य चाहिए।)</span></span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c4" onchange="saveChecklist()">
+          <span><strong>8 Chart Elements:</strong> Can draw and label Chart Area, Plot Area, Chart Title, Y-Axis, X-Axis, Gridlines, Data Marker, Legend (+ Data Series). <span class="hi-text">(सभी 8 चार्ट तत्वों का चित्र व नामांकन याद है।)</span></span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c5" onchange="saveChecklist()">
+          <span><strong>6 Chart Types:</strong> Column (vertical), Bar (horizontal), Line (trend), Area (filled line), Pie (single series %), Scatter (XY pairs). <span class="hi-text">(सभी 6 चार्ट प्रकारों के उपयोग में अंतर स्पष्ट है।)</span></span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c6" onchange="saveChecklist()">
+          <span><strong>Developer Tab Steps:</strong> Hidden by default; enable via <code class="mono">File → Options → Customize Ribbon → tick Developer → OK</code>. <span class="hi-text">(Developer टैब चालू करने के चारों चरण याद हैं।)</span></span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c7" onchange="saveChecklist()">
+          <span><strong>Macro Naming &amp; Storage:</strong> Letter first, no spaces; choose <code class="mono">Personal Macro Workbook</code> for all future workbooks. <span class="hi-text">(अक्षर से शुरुआत, बिना स्पेस, व सभी फ़ाइलों हेतु Personal Macro Workbook।)</span></span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" data-chk="c8" onchange="saveChecklist()">
+          <span><strong>Insert Function (fx):</strong> Located on the <code class="mono">Formulas</code> tab of the MS Excel 2010 Ribbon. <span class="hi-text">(Insert Function कमांड Formulas टैब पर स्थित होता है।)</span></span>
+        </label>
+      </div>
+
+      <footer class="inset" style="margin-top: var(--space-md);">
+        <p style="font-size: 0.875rem; color: var(--on-surface-variant);"><strong>Source Attribution:</strong> Content and question structure grounded in Class 10 Computer Science Unit 4: Digital Data Tabulation (Spreadsheet — MS Excel 2010), Unit 4 Sample Paper 3 (Sections C &amp; D: Questions 11–18 with Bilingual Answer Key), and HPBOSE Class 10 Computer Science blueprint.</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ============================================================ */
+    const DEFAULT_STATE = {
+      langMode: 'both',
+      practised: {},
+      q11a: ['100', '200', '150', '250', '400'],
+      q11b: { op: '>=', thresh: 70, scores: [92, 65, 70, 69] },
+      q12: { marks: 82, att: 85, sci: 76 },
+      q13Anat: 'chart-area',
+      q13Type: 'column',
+      q14DevShown: false,
+      q14Scope: 'this',
+      q17Mode: 'main',
+      checklist: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let q13ChartInstance = null;
+    let q17ChartInstance = null;
+
+    let q17MainRows = [
+      { name: `Asha`, t1: `92`, t2: `88`, t3: `85`, att: 90 },
+      { name: `Rohan`, t1: `65`, t2: `72`, t3: `68`, att: 82 },
+      { name: `Meera`, t1: `70`, t2: `70`, t3: `74`, att: 88 },
+      { name: `Kabir`, t1: `69`, t2: `60`, t3: `64`, att: 75 },
+      { name: `Diya`, t1: `84`, t2: `Absent`, t3: `90`, att: 94 }
+    ];
+
+    let q17OrRows = [
+      { item: `Jan (Q1)`, val: `100` },
+      { item: `Feb (Q2)`, val: `200` },
+      { item: `Mar (Q3)`, val: `150` },
+      { item: `Apr (Q4)`, val: `250` },
+      { item: `May (Q5)`, val: `400` }
+    ];
+
+    let macroState = {
+      recording: false,
+      actions: [],
+      savedActions: [],
+      isFreshSheet: false
+    };
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Safe silent fallback */
+        }
+      }
+    }
+
+    /* ============================================================
+       LANGUAGE MODE & PRACTISED TRACKING
+       ============================================================ */
+    function setLangMode(mode) {
+      appState.langMode = mode;
+      document.body.classList.remove('mode-en', 'mode-hi');
+      if (mode === 'en') document.body.classList.add('mode-en');
+      if (mode === 'hi') document.body.classList.add('mode-hi');
+
+      const map = { both: 'btn-lang-both', en: 'btn-lang-en', hi: 'btn-lang-hi' };
+      Object.keys(map).forEach(function (k) {
+        const el = document.getElementById(map[k]);
+        if (!el) return;
+        el.className = (k === mode) ? 'button button--active' : 'button button--secondary';
+      });
+      persistState();
+    }
+
+    function togglePractised(qId) {
+      appState.practised[qId] = !appState.practised[qId];
+      renderPractisedUI();
+      persistState();
+    }
+
+    function renderPractisedUI() {
+      const ids = ['q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18'];
+      let count = 0;
+      ids.forEach(function (id) {
+        const done = Boolean(appState.practised[id]);
+        if (done) count += 1;
+        const btn = document.getElementById('done-btn-' + id);
+        if (btn) {
+          btn.textContent = done ? `${id.toUpperCase()} Practised (Done)` : `Mark ${id.toUpperCase()} Practised`;
+          btn.className = done ? 'button button--active' : 'button button--secondary';
+        }
+        const nav = document.getElementById('nav-' + id);
+        if (nav) {
+          if (done) nav.classList.add('is-done');
+          else nav.classList.remove('is-done');
+        }
+      });
+      const readout = document.getElementById('progress-readout');
+      if (readout) {
+        readout.textContent = `Practised: ${count} / 8 Questions`;
+      }
+    }
+
+    function handleResetAll(btn) {
+      const status = document.getElementById('reset-status');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        if (status) status.textContent = `Are you sure? Click once more to reset progress.`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset All Practice`;
+      if (status) status.textContent = `All practice inputs and checkboxes reset.`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      restoreUI();
+      persistState();
+    }
+
+    /* ============================================================
+       Q11A: STATISTICAL RANGE & TEXT-IGNORING TESTER
+       ============================================================ */
+    function classifyCell(raw) {
+      const trimmed = String(raw).trim();
+      if (trimmed === '') return { type: 'blank', label: 'Blank (Ignored)', num: null };
+      const upper = trimmed.toUpperCase();
+      if (upper === 'TRUE' || upper === 'FALSE') {
+        return { type: 'logical', label: `Logical ${upper} (Ignored)`, num: null };
+      }
+      const n = Number(trimmed);
+      if (!Number.isNaN(n) && Number.isFinite(n)) {
+        return { type: 'number', label: `Number (${n})`, num: n };
+      }
+      return { type: 'text', label: `Text "${trimmed}" (Ignored)`, num: null };
+    }
+
+    function setQ11Preset(preset) {
+      const vals = ['100', '200', '150', '250', '400'];
+      if (preset === 'text') vals[2] = 'Absent';
+      if (preset === 'zero') vals[2] = '0';
+      if (preset === 'logical') vals[2] = 'TRUE';
+      if (preset === 'blank') vals[2] = '';
+      for (let i = 1; i <= 5; i++) {
+        const inp = document.getElementById('q11-a' + i);
+        if (inp) inp.value = vals[i - 1];
+      }
+      updateQ11A();
+    }
+
+    function updateQ11A() {
+      const nums = [];
+      let ignoredCount = 0;
+      const rawArr = [];
+      for (let i = 1; i <= 5; i++) {
+        const inp = document.getElementById('q11-a' + i);
+        const typeEl = document.getElementById('q11-type-' + i);
+        const raw = inp ? inp.value : '';
+        rawArr.push(raw);
+        const info = classifyCell(raw);
+        if (typeEl) typeEl.textContent = info.label;
+        if (info.type === 'number') nums.push(info.num);
+        else ignoredCount += 1;
+      }
+      appState.q11a = rawArr;
+
+      const sum = nums.reduce(function (a, b) { return a + b; }, 0);
+      const cnt = nums.length;
+      const avg = cnt > 0 ? (Math.round((sum / cnt) * 100) / 100) : '—';
+      const max = cnt > 0 ? Math.max.apply(null, nums) : '—';
+      const min = cnt > 0 ? Math.min.apply(null, nums) : '—';
+
+      const setText = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(txt);
+      };
+      setText('q11-res-sum', cnt > 0 ? sum : '0');
+      setText('q11-note-sum', `Adds ${cnt} numeric cell(s)`);
+      setText('q11-res-avg', avg);
+      setText('q11-note-avg', cnt > 0 ? `${sum} ÷ ${cnt}` : `No numbers`);
+      setText('q11-res-max', max);
+      setText('q11-res-min', min);
+      setText('q11-res-cnt', cnt);
+      setText('q11-note-cnt', `${ignoredCount} non-numeric ignored`);
+
+      const expEl = document.getElementById('q11a-explain');
+      if (expEl) {
+        expEl.innerHTML = `<strong>Live Behavior / लाइव परिणाम:</strong> Excel found <strong>${cnt}</strong> numeric cell(s) and ignored <strong>${ignoredCount}</strong> non-numeric cell(s). Notice how <code class="mono">AVERAGE()</code> divides <code class="mono">${sum}</code> by <code class="mono">${cnt}</code> (not always 5!). <span class="hi-text">Excel ने <strong>${cnt}</strong> संख्यात्मक सेल गिने और <strong>${ignoredCount}</strong> गैर-संख्यात्मक सेल को अनदेखा किया।</span>`;
+      }
+      persistState();
+    }
+
+    /* ============================================================
+       Q11B: IF() PASS / FAIL TESTER
+       ============================================================ */
+    function resetQ11B() {
+      const defaults = [92, 65, 70, 69];
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('q11b-s' + i);
+        if (el) el.value = String(defaults[i - 1]);
+      }
+      const opEl = document.getElementById('q11b-op');
+      const thEl = document.getElementById('q11b-thresh');
+      if (opEl) opEl.value = '>=';
+      if (thEl) thEl.value = '70';
+      updateQ11B();
+    }
+
+    function updateQ11B() {
+      const opEl = document.getElementById('q11b-op');
+      const thEl = document.getElementById('q11b-thresh');
+      const op = opEl ? opEl.value : '>=';
+      const thresh = thEl ? Number(thEl.value || 0) : 70;
+
+      const fDisp = document.getElementById('q11b-formula-display');
+      if (fDisp) {
+        fDisp.innerHTML = `Active Formula in C1: <code class="mono">=IF(B1${op}${thresh},"Pass","Fail")</code>`;
+      }
+
+      const scores = [];
+      for (let i = 1; i <= 4; i++) {
+        const sEl = document.getElementById('q11b-s' + i);
+        const condEl = document.getElementById('q11b-cond-' + i);
+        const outEl = document.getElementById('q11b-out-' + i);
+        const val = sEl ? Number(sEl.value || 0) : 0;
+        scores.push(val);
+        const passed = (op === '>=') ? (val >= thresh) : (val > thresh);
+        if (condEl) condEl.textContent = `${val} ${op} ${thresh} → ${passed ? 'TRUE' : 'FALSE'}`;
+        if (outEl) {
+          outEl.innerHTML = passed
+            ? `<span class="tag tag--positive">Pass</span>`
+            : `<span class="tag tag--error">Fail</span>`;
+        }
+      }
+      appState.q11b = { op: op, thresh: thresh, scores: scores };
+      persistState();
+    }
+
+    /* ============================================================
+       Q12: NESTED IF, AND, OR SIMULATOR (Dual-Input Sync)
+       ============================================================ */
+    function clampScore(v) {
+      let n = Number(v);
+      if (Number.isNaN(n)) n = 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function syncQ12MarksFromSlider(val) {
+      const n = clampScore(val);
+      const numEl = document.getElementById('q12-marks-num');
+      if (numEl) numEl.value = String(n);
+      appState.q12.marks = n;
+      updateQ12();
+    }
+    function syncQ12MarksFromNumber(val) {
+      const n = clampScore(val);
+      const slEl = document.getElementById('q12-marks-slider');
+      if (slEl) slEl.value = String(n);
+      appState.q12.marks = n;
+      updateQ12();
+    }
+
+    function syncQ12AttFromSlider(val) {
+      const n = clampScore(val);
+      const numEl = document.getElementById('q12-att-num');
+      if (numEl) numEl.value = String(n);
+      appState.q12.att = n;
+      updateQ12();
+    }
+    function syncQ12AttFromNumber(val) {
+      const n = clampScore(val);
+      const slEl = document.getElementById('q12-att-slider');
+      if (slEl) slEl.value = String(n);
+      appState.q12.att = n;
+      updateQ12();
+    }
+
+    function syncQ12SciFromSlider(val) {
+      const n = clampScore(val);
+      const numEl = document.getElementById('q12-sci-num');
+      if (numEl) numEl.value = String(n);
+      appState.q12.sci = n;
+      updateQ12();
+    }
+    function syncQ12SciFromNumber(val) {
+      const n = clampScore(val);
+      const slEl = document.getElementById('q12-sci-slider');
+      if (slEl) slEl.value = String(n);
+      appState.q12.sci = n;
+      updateQ12();
+    }
+
+    function setQ12Preset(m, a, s) {
+      appState.q12 = { marks: m, att: a, sci: s };
+      const pairs = [
+        ['q12-marks-slider', 'q12-marks-num', m],
+        ['q12-att-slider', 'q12-att-num', a],
+        ['q12-sci-slider', 'q12-sci-num', s]
+      ];
+      pairs.forEach(function (p) {
+        const sEl = document.getElementById(p[0]);
+        const nEl = document.getElementById(p[1]);
+        if (sEl) sEl.value = String(p[2]);
+        if (nEl) nEl.value = String(p[2]);
+      });
+      updateQ12();
+    }
+
+    function updateQ12() {
+      const m = appState.q12.marks;
+      const a = appState.q12.att;
+      const s = appState.q12.sci;
+
+      let grade = 'Fail';
+      let gradeTrace = '';
+      if (m >= 90) {
+        grade = 'Grade A';
+        gradeTrace = `First branch (${m}>=90) is TRUE → stops at Grade A.`;
+      } else if (m >= 75) {
+        grade = 'Grade B';
+        gradeTrace = `${m}>=90 FALSE → second branch (${m}>=75) TRUE → Grade B.`;
+      } else if (m >= 50) {
+        grade = 'Grade C';
+        gradeTrace = `Top 2 FALSE → third branch (${m}>=50) TRUE → Grade C.`;
+      } else {
+        grade = 'Fail';
+        gradeTrace = `All conditions FALSE → final else branch → Fail.`;
+      }
+
+      const c1 = (m >= 75);
+      const c2 = (a >= 80);
+      const andRes = (c1 && c2);
+      const or1 = (m >= 90);
+      const or2 = (s >= 90);
+      const orRes = (or1 || or2);
+
+      const setTxt = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('q12-out-nested', grade);
+      setTxt('q12-trace-nested', gradeTrace);
+      setTxt('q12-out-and', andRes ? 'Merit Award' : 'Not Eligible');
+      setTxt('q12-trace-and', `Marks>=75 (${c1}) AND Att>=80 (${c2}) → ${andRes}`);
+      setTxt('q12-out-or', orRes ? 'Subject Topper' : 'Standard');
+      setTxt('q12-trace-or', `Marks>=90 (${or1}) OR Sci>=90 (${or2}) → ${orRes}`);
+
+      persistState();
+    }
+
+    /* ============================================================
+       Q13A: CHART ANATOMY SVG EXPLORER
+       ============================================================ */
+    const ANATOMY_DATA = {
+      'chart-area': {
+        title: `1. Chart Area (चार्ट क्षेत्र)`,
+        en: `The entire outer boundary box of the chart that contains every element—title, plot area, axes, bars, and legend.`,
+        hi: `पूरे चार्ट का सबसे बाहरी बॉक्स, जिसके अंदर चार्ट का हर हिस्सा (शीर्षक, प्लॉट एरिया, अक्ष, बार और लीजेंड) मौजूद रहता है।`,
+        box: { x: 8, y: 8, w: 624, h: 364 }
+      },
+      'plot-area': {
+        title: `2. Plot Area (प्लॉट क्षेत्र)`,
+        en: `The inner rectangular area bounded by the X-Axis and Y-Axis where the actual data bars, lines, or points are drawn.`,
+        hi: `X-अक्ष और Y-अक्ष के बीच का भीतरी आयताकार क्षेत्र, जहाँ वास्तविक डेटा बार, लाइन या बिंदु बनाए जाते हैं।`,
+        box: { x: 92, y: 64, w: 398, h: 240 }
+      },
+      'chart-title': {
+        title: `3. Chart Title (चार्ट शीर्षक)`,
+        en: `The main heading at the top of the chart explaining what the data is about (here: "Class 10 Term Marks").`,
+        hi: `चार्ट के सबसे ऊपर लिखा मुख्य शीर्षक, जो बताता है कि चार्ट किस विषय का है (यहाँ: "Class 10 Term Marks")।`,
+        box: { x: 175, y: 18, w: 290, h: 30 }
+      },
+      'y-axis': {
+        title: `4. Y-Axis / Value Axis (Y-अक्ष / मान अक्ष)`,
+        en: `The vertical axis on the left showing numeric scale values (0 to 100 marks).`,
+        hi: `बाईं ओर की ऊर्ध्वाधर (सीधी खड़ी) रेखा, जो संख्यात्मक मानों (0 से 100 अंक) का पैमाना दिखाती है।`,
+        box: { x: 14, y: 56, w: 82, h: 256 }
+      },
+      'x-axis': {
+        title: `5. X-Axis / Category Axis (X-अक्ष / श्रेणी अक्ष)`,
+        en: `The horizontal axis at the bottom showing categories being compared (Maths, Science, Comp. Sci).`,
+        hi: `नीचे की क्षैतिज (आड़ी) रेखा, जो तुलना की जा रही श्रेणियों (Maths, Science, Comp. Sci) को दिखाती है।`,
+        box: { x: 90, y: 300, w: 404, h: 62 }
+      },
+      'gridlines': {
+        title: `6. Gridlines (ग्रिडलाइंस)`,
+        en: `Faint horizontal or vertical reference lines across the Plot Area that make it easy to read exact bar heights.`,
+        hi: `प्लॉट एरिया में फैली हल्की रेखाएँ, जिनकी मदद से बार या बिंदु का सटीक मान पढ़ना आसान होता है।`,
+        box: { x: 92, y: 106, w: 398, h: 158 }
+      },
+      'data-marker': {
+        title: `7. Data Marker (डेटा मार्कर)`,
+        en: `A single visual symbol—one bar, one dot, or one pie slice—representing one single cell value (e.g., Term 1 Comp. Sci mark).`,
+        hi: `कोई एक अकेला बार, बिंदु या पाई टुकड़ा, जो वर्कशीट के किसी एक सेल के मान को दर्शाता है (जैसे Term 1 Comp. Sci अंक)।`,
+        box: { x: 382, y: 84, w: 40, h: 222 }
+      },
+      'legend': {
+        title: `8. Legend (लीजेंड)`,
+        en: `The key box showing which color, pattern, or symbol belongs to each Data Series (Blue = Term 1, Orange = Term 2).`,
+        hi: `वह कुंजी बॉक्स जो बताता है कि कौन-सा रंग या पैटर्न किस Data Series का है (नीला = Term 1, नारंगी = Term 2)।`,
+        box: { x: 502, y: 106, w: 120, h: 90 }
+      },
+      'data-series': {
+        title: `9. Data Series (डेटा सीरीज़)`,
+        en: `A group of related data points plotted together from one row or column (e.g., all three Blue bars together form the Term 1 Data Series).`,
+        hi: `एक ही पंक्ति या कॉलम से जुड़े संबंधित मानों का पूरा समूह (जैसे तीनों नीले बार मिलकर Term 1 की Data Series बनाते हैं)।`,
+        box: { x: 122, y: 72, w: 336, h: 234 }
+      }
+    };
+
+    function selectAnatomy(key) {
+      const info = ANATOMY_DATA[key];
+      if (!info) return;
+      appState.q13Anat = key;
+
+      const btns = document.querySelectorAll('#anatomy-btn-row button');
+      btns.forEach(function (b) {
+        b.className = (b.dataset.anat === key) ? 'button button--active' : 'button button--secondary';
+      });
+
+      const ring = document.getElementById('anatomy-ring');
+      if (ring) {
+        ring.setAttribute('x', String(info.box.x));
+        ring.setAttribute('y', String(info.box.y));
+        ring.setAttribute('width', String(info.box.w));
+        ring.setAttribute('height', String(info.box.h));
+      }
+
+      const tEl = document.getElementById('anat-name');
+      const enEl = document.getElementById('anat-en');
+      const hiEl = document.getElementById('anat-hi');
+      if (tEl) tEl.textContent = info.title;
+      if (enEl) enEl.textContent = info.en;
+      if (hiEl) hiEl.textContent = info.hi;
+
+      persistState();
+    }
+
+    /* ============================================================
+       Q13B: 6 CHART TYPES EXPLORER (Chart.js)
+       ============================================================ */
+    const CHART_TYPE_INFO = {
+      column: {
+        title: `Column Chart (कॉलम चार्ट)`,
+        en: `Displays vertical bars. Best for comparing values side-by-side across categories (e.g., Maths vs Science vs CS).`,
+        hi: `ऊर्ध्वाधर (Vertical) बार दिखाता है। विभिन्न श्रेणियों के बीच मानों की तुलना करने के लिए सबसे उत्तम।`,
+        clue: `Exam Clue: "Vertical bars comparing categories" → Column Chart.`
+      },
+      bar: {
+        title: `Bar Chart (बार चार्ट)`,
+        en: `Displays horizontal bars. Ideal when category labels are long or when ranking items from highest to lowest.`,
+        hi: `क्षैतिज (Horizontal) बार दिखाता है। जब श्रेणियों के नाम लंबे हों या रैंकिंग दिखानी हो, तब यह श्रेष्ठ है।`,
+        clue: `Exam Clue: "Horizontal bars" → Bar Chart.`
+      },
+      line: {
+        title: `Line Chart (लाइन चार्ट)`,
+        en: `Connects data points with straight lines to highlight trends, increases, or drops over continuous time (Tests 1 to 5).`,
+        hi: `बिंदुओं को रेखा से जोड़कर समय के साथ होने वाले उतार-चढ़ाव (Trend) को दिखाता है।`,
+        clue: `Exam Clue: "Trends over time" → Line Chart.`
+      },
+      area: {
+        title: `Area Chart (एरिया चार्ट)`,
+        en: `A Line Chart with the space below the lines filled with color, emphasizing total volume or contribution over time.`,
+        hi: `यह एक लाइन चार्ट है जिसमें रेखा के नीचे का क्षेत्र रंग से भरा होता है, ताकि समय के साथ कुल योगदान दिखे।`,
+        clue: `Exam Clue: "Line chart with filled area below lines" → Area Chart.`
+      },
+      pie: {
+        title: `Pie Chart (पाई चार्ट)`,
+        en: `A circular chart split into slices showing how one single Data Series adds up to 100% of a whole.`,
+        hi: `एक वृत्ताकार चार्ट जो किसी एक ही Data Series के भागों का 100% में प्रतिशत हिस्सा दिखाता है।`,
+        clue: `Exam Clue: "Parts of a whole / percentage share of 1 series" → Pie Chart.`
+      },
+      scatter: {
+        title: `Scatter / XY Chart (स्कैटर चार्ट)`,
+        en: `Plots numeric (X, Y) pairs as dots to show the relationship or correlation between two number variables (e.g., Study Hours vs Marks).`,
+        hi: `दो संख्यात्मक चरों (X, Y) के बीच संबंध दिखाने के लिए बिंदुओं (Dots) को प्लॉट करता है (जैसे पढ़ाई के घंटे बनाम अंक)।`,
+        clue: `Exam Clue: "XY numeric pairs / correlation" → Scatter Chart.`
+      }
+    };
+
+    function setExplorerChart(ctype) {
+      appState.q13Type = ctype;
+      const btns = document.querySelectorAll('#chart-type-btns button');
+      btns.forEach(function (b) {
+        b.className = (b.dataset.ctype === ctype) ? 'button button--active' : 'button button--secondary';
+      });
+
+      const meta = CHART_TYPE_INFO[ctype];
+      if (meta) {
+        const t = document.getElementById('ctype-title');
+        const e = document.getElementById('ctype-en');
+        const h = document.getElementById('ctype-hi');
+        const c = document.getElementById('ctype-clue');
+        if (t) t.textContent = meta.title;
+        if (e) e.textContent = meta.en;
+        if (h) h.textContent = meta.hi;
+        if (c) c.textContent = meta.clue;
+      }
+
+      renderQ13Canvas(ctype);
+      persistState();
+    }
+
+    function renderQ13Canvas(ctype) {
+      const canvas = document.getElementById('q13-chart-canvas');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      if (q13ChartInstance) {
+        q13ChartInstance.destroy();
+        q13ChartInstance = null;
+      }
+
+      const d1 = cssVar('--data-1');
+      const d2 = cssVar('--data-2');
+      const d3 = cssVar('--data-3');
+      const d4 = cssVar('--data-4');
+      const ink = cssVar('--on-surface');
+
+      let cfg;
+      if (ctype === 'column' || ctype === 'bar') {
+        cfg = {
+          type: 'bar',
+          data: {
+            labels: ['Maths', 'Science', 'Computer Sci', 'English'],
+            datasets: [
+              { label: 'Term 1', data: [75, 70, 88, 72], backgroundColor: d1 },
+              { label: 'Term 2', data: [85, 80, 94, 78], backgroundColor: d2 }
+            ]
+          },
+          options: {
+            indexAxis: (ctype === 'bar') ? 'y' : 'x',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: ink } } }
+          }
+        };
+      } else if (ctype === 'line' || ctype === 'area') {
+        cfg = {
+          type: 'line',
+          data: {
+            labels: ['Test 1', 'Test 2', 'Test 3', 'Test 4', 'Test 5'],
+            datasets: [
+              {
+                label: 'Monthly Attendance %',
+                data: [78, 82, 80, 88, 94],
+                borderColor: d1,
+                backgroundColor: d1 + '33',
+                fill: (ctype === 'area'),
+                borderWidth: 3,
+                tension: 0.1
+              },
+              {
+                label: 'Class Average %',
+                data: [70, 74, 76, 79, 84],
+                borderColor: d2,
+                backgroundColor: d2 + '33',
+                fill: (ctype === 'area'),
+                borderWidth: 2,
+                tension: 0.1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: ink } } }
+          }
+        };
+      } else if (ctype === 'pie') {
+        cfg = {
+          type: 'pie',
+          data: {
+            labels: ['Theory (40%)', 'Practical (30%)', 'Project (20%)', 'Oral (10%)'],
+            datasets: [{
+              data: [40, 30, 20, 10],
+              backgroundColor: [d1, d2, d3, d4]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: ink } } }
+          }
+        };
+      } else {
+        cfg = {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'Study Hours (X) vs Score (Y)',
+              data: [
+                { x: 1, y: 45 }, { x: 2, y: 58 }, { x: 3, y: 69 },
+                { x: 4, y: 78 }, { x: 5, y: 88 }, { x: 6, y: 95 }
+              ],
+              backgroundColor: d1,
+              pointRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { title: { display: true, text: 'Hours Studied', color: ink } },
+              y: { title: { display: true, text: 'Marks Scored', color: ink }, min: 30, max: 100 }
+            }
+          }
+        };
+      }
+
+      q13ChartInstance = new Chart(canvas.getContext('2d'), cfg);
+    }
+
+    /* ============================================================
+       Q14: DEVELOPER TAB & MACRO STORAGE SCOPE
+       ============================================================ */
+    function toggleDevTab() {
+      appState.q14DevShown = !appState.q14DevShown;
+      renderDevTabUI();
+      persistState();
+    }
+
+    function renderDevTabUI() {
+      const shown = Boolean(appState.q14DevShown);
+      const tab = document.getElementById('mock-dev-tab');
+      const btn = document.getElementById('btn-toggle-dev');
+      const status = document.getElementById('mock-dev-status');
+      if (tab) {
+        if (shown) tab.classList.remove('ribbon-tab--hidden');
+        else tab.classList.add('ribbon-tab--hidden');
+      }
+      if (btn) {
+        btn.textContent = shown ? 'Hide Developer Tab (Default)' : 'Enable Developer Tab (File → Options)';
+      }
+      if (status) {
+        status.textContent = shown
+          ? 'Developer Tab is now VISIBLE on the Ribbon! Inside Developer → Code, you will find "Record Macro".'
+          : 'Currently hidden by default so the Ribbon stays simple for beginners. Click the button above to tick Developer!';
+      }
+    }
+
+    function setMacroScope(scope) {
+      appState.q14Scope = scope;
+      const map = { this: 'scope-this', new: 'scope-new', personal: 'scope-personal' };
+      Object.keys(map).forEach(function (k) {
+        const el = document.getElementById(map[k]);
+        if (el) el.className = (k === scope) ? 'button button--active' : 'button button--secondary';
+      });
+
+      const r1 = document.getElementById('scope-res-1');
+      const r2 = document.getElementById('scope-res-2');
+      const r3 = document.getElementById('scope-res-3');
+      const exp = document.getElementById('scope-explain');
+
+      if (scope === 'this') {
+        if (r1) r1.textContent = 'Works Here';
+        if (r2) r2.textContent = 'Not Available';
+        if (r3) r3.textContent = 'Not Available';
+        if (exp) exp.innerHTML = `<strong>This Workbook:</strong> Macro is saved inside <em>Marks_Jan.xlsx</em> only. <span class="hi-text">यह मैक्रो केवल वर्तमान खुली हुई फ़ाइल में ही सहेजा जाता है।</span>`;
+      } else if (scope === 'new') {
+        if (r1) r1.textContent = 'Wait / Session';
+        if (r2) r2.textContent = 'Works in New Book';
+        if (r3) r3.textContent = 'Only If Saved';
+        if (exp) exp.innerHTML = `<strong>New Workbook:</strong> Opens a brand-new workbook and saves the macro there for workbooks created in that session. <span class="hi-text">वर्तमान सत्र में बनने वाली नई वर्कबुक के लिए मैक्रो सहेजता है।</span>`;
+      } else {
+        if (r1) r1.textContent = 'Works Here';
+        if (r2) r2.textContent = 'Works Here';
+        if (r3) r3.textContent = 'Works Everywhere!';
+        if (exp) exp.innerHTML = `<strong>Personal Macro Workbook (PERSONAL.XLSB):</strong> Saved in a hidden global file so the macro works in <strong>every workbook</strong> you open anytime! <span class="hi-text">एक छिपी हुई ग्लोबल फ़ाइल में सहेजता है ताकि मैक्रो <strong>हर</strong> वर्कबुक में चले।</span>`;
+      }
+      persistState();
+    }
+
+    /* ============================================================
+       Q15: ASSERTION-REASON LOGIC DECODER
+       ============================================================ */
+    function updateARChecker() {
+      const aEl = document.getElementById('ar-a');
+      const rEl = document.getElementById('ar-r');
+      const expEl = document.getElementById('ar-exp');
+      const outEl = document.getElementById('ar-result');
+      if (!aEl || !rEl || !expEl || !outEl) return;
+
+      const a = aEl.value === 'true';
+      const r = rEl.value === 'true';
+      const exp = expEl.value === 'yes';
+
+      if (a && r && exp) {
+        outEl.className = 'inset inset--positive';
+        outEl.innerHTML = `<strong>Option (A):</strong> Both A and R are true, and R is the correct explanation of A. <span class="hi-text">(A और R दोनों सत्य हैं, तथा R, A की सही व्याख्या है।)</span>`;
+      } else if (a && r && !exp) {
+        outEl.className = 'inset';
+        outEl.innerHTML = `<strong>Option (B):</strong> Both A and R are true, but R is NOT the correct explanation of A. <span class="hi-text">(दोनों सत्य हैं, पर R, A का कारण नहीं है।)</span>`;
+      } else if (a && !r) {
+        outEl.className = 'inset';
+        outEl.innerHTML = `<strong>Option (C):</strong> A is true, but R is false. <span class="hi-text">(A सत्य है, लेकिन R असत्य है।)</span>`;
+      } else if (!a && r) {
+        outEl.className = 'inset';
+        outEl.innerHTML = `<strong>Option (D):</strong> A is false, but R is true. <span class="hi-text">(A असत्य है, लेकिन R सत्य है।)</span>`;
+      } else {
+        outEl.className = 'inset inset--error';
+        outEl.innerHTML = `<strong>Both False:</strong> Neither A nor R is true (rarely an exam key option—re-check your statement!).`;
+      }
+    }
+
+    /* ============================================================
+       Q16: MACRO NAME & IF() FORMULA VALIDATOR
+       ============================================================ */
+    function setMacroTest(val) {
+      const inp = document.getElementById('q16-macro-in');
+      if (inp) inp.value = val;
+      validateMacroName();
+    }
+    function validateMacroName() {
+      const inp = document.getElementById('q16-macro-in');
+      const out = document.getElementById('q16-macro-out');
+      if (!inp || !out) return;
+      const v = inp.value;
+
+      if (v.length === 0) {
+        out.className = 'inset inset--error';
+        out.textContent = `Invalid: Macro name cannot be empty.`;
+        return;
+      }
+      if (/^[0-9]/.test(v)) {
+        out.className = 'inset inset--error';
+        out.innerHTML = `<strong>Invalid!</strong> Starts with a digit (<code class="mono">${v[0]}</code>). Macro names must start with a <strong>letter</strong>. <span class="hi-text">(गलत: नाम अंक से शुरू नहीं हो सकता।)</span>`;
+        return;
+      }
+      if (/\s/.test(v)) {
+        out.className = 'inset inset--error';
+        out.innerHTML = `<strong>Invalid!</strong> Contains spaces. Replace spaces with underscore (<code class="mono">${v.replace(/\s+/g, '_')}</code>). <span class="hi-text">(गलत: नाम में स्पेस नहीं होना चाहिए।)</span>`;
+        return;
+      }
+      if (/^[A-Za-z]{1,3}[0-9]+$/.test(v)) {
+        out.className = 'inset inset--error';
+        out.innerHTML = `<strong>Invalid!</strong> Looks like a cell reference (like <code class="mono">A1</code>). Add a descriptive word!`;
+        return;
+      }
+      if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(v)) {
+        out.className = 'inset inset--error';
+        out.textContent = `Invalid: Use only letters, digits, or underscore (_).`;
+        return;
+      }
+      out.className = 'inset inset--positive';
+      out.innerHTML = `<strong>Valid Macro Name!</strong> Starts with a letter and has no spaces. <span class="hi-text">(सही मैक्रो नाम!)</span>`;
+    }
+
+    function setIFTest(presetKey) {
+      const map = {
+        valid: `=IF(B1>=70,"Pass","Fail")`,
+        no_eq: `IF(B1>=70,"Pass","Fail")`,
+        no_quotes: `=IF(B1>=70,Pass,Fail)`
+      };
+      const inp = document.getElementById('q16-if-in');
+      if (inp) inp.value = map[presetKey] || map.valid;
+      validateIFFormula();
+    }
+    function validateIFFormula() {
+      const inp = document.getElementById('q16-if-in');
+      const out = document.getElementById('q16-if-out');
+      if (!inp || !out) return;
+      const v = inp.value.trim();
+
+      if (!v.startsWith('=')) {
+        out.className = 'inset inset--error';
+        out.innerHTML = `<strong>Error!</strong> Missing <code class="mono">=</code> at the start. Excel will treat this as plain text, not a formula! <span class="hi-text">(शुरुआत में <code class="mono">=</code> गायब है।)</span>`;
+        return;
+      }
+      if (!/^=IF\(/i.test(v)) {
+        out.className = 'inset inset--error';
+        out.textContent = `Expected an =IF(...) function starting with =IF(.`;
+        return;
+      }
+      if (!v.includes('"')) {
+        out.className = 'inset inset--error';
+        out.innerHTML = `<strong>#NAME? Error!</strong> Text results like Pass/Fail must be inside double quotes <code class="mono">"Pass","Fail"</code>. <span class="hi-text">(टेक्स्ट उत्तर डबल कोट्स में लिखें।)</span>`;
+        return;
+      }
+      out.className = 'inset inset--positive';
+      out.innerHTML = `<strong>Valid IF() Syntax!</strong> Starts with <code class="mono">=</code> and wraps text outputs in quotes. <span class="hi-text">(सही IF() फ़ॉर्मूला!)</span>`;
+    }
+
+    /* ============================================================
+       Q17: CASE STUDY 1 LIVE SPREADSHEET + CHART
+       ============================================================ */
+    function setQ17Mode(mode) {
+      appState.q17Mode = mode;
+      const bMain = document.getElementById('q17-mode-main');
+      const bOr = document.getElementById('q17-mode-or');
+      if (bMain) bMain.className = (mode === 'main') ? 'button button--active' : 'button button--secondary';
+      if (bOr) bOr.className = (mode === 'or') ? 'button button--active' : 'button button--secondary';
+      renderQ17Table();
+      persistState();
+    }
+
+    function resetQ17Data() {
+      q17MainRows = [
+        { name: `Asha`, t1: `92`, t2: `88`, t3: `85`, att: 90 },
+        { name: `Rohan`, t1: `65`, t2: `72`, t3: `68`, att: 82 },
+        { name: `Meera`, t1: `70`, t2: `70`, t3: `74`, att: 88 },
+        { name: `Kabir`, t1: `69`, t2: `60`, t3: `64`, att: 75 },
+        { name: `Diya`, t1: `84`, t2: `Absent`, t3: `90`, att: 94 }
+      ];
+      q17OrRows = [
+        { item: `Jan (Q1)`, val: `100` },
+        { item: `Feb (Q2)`, val: `200` },
+        { item: `Mar (Q3)`, val: `150` },
+        { item: `Apr (Q4)`, val: `250` },
+        { item: `May (Q5)`, val: `400` }
+      ];
+      renderQ17Table();
+    }
+
+    function onQ17CellEdit(rowIdx, field, val) {
+      if (appState.q17Mode === 'main') {
+        q17MainRows[rowIdx][field] = (field === 'att') ? clampScore(val) : val;
+      } else {
+        q17OrRows[rowIdx][field] = val;
+      }
+      computeQ17Outputs();
+    }
+
+    function escAttr(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    }
+
+    function renderQ17Table() {
+      const thead = document.getElementById('q17-thead');
+      const tbody = document.getElementById('q17-tbody');
+      if (!thead || !tbody) return;
+
+      if (appState.q17Mode === 'main') {
+        thead.innerHTML = `<tr><th>Row</th><th>Student (A)</th><th>T1 (B)</th><th>T2 (C)</th><th>T3 (D)</th><th>Att % (E)</th><th>=SUM()</th><th>=AVERAGE()</th><th>=IF(Avg&gt;=70)</th><th>=IF(AND)</th></tr>`;
+        let html = '';
+        q17MainRows.forEach(function (r, idx) {
+          html += `<tr>
+            <td class="row-head">${idx + 2}</td>
+            <td>${r.name}</td>
+            <td><input type="text" class="excel-cell-input" value="${escAttr(r.t1)}" oninput="onQ17CellEdit(${idx}, 't1', this.value)" aria-label="${r.name} T1"></td>
+            <td><input type="text" class="excel-cell-input" value="${escAttr(r.t2)}" oninput="onQ17CellEdit(${idx}, 't2', this.value)" aria-label="${r.name} T2"></td>
+            <td><input type="text" class="excel-cell-input" value="${escAttr(r.t3)}" oninput="onQ17CellEdit(${idx}, 't3', this.value)" aria-label="${r.name} T3"></td>
+            <td><input type="number" class="excel-cell-input" min="0" max="100" value="${escAttr(r.att)}" oninput="onQ17CellEdit(${idx}, 'att', this.value)" aria-label="${r.name} Attendance"></td>
+            <td class="num" id="q17-sum-${idx}"></td>
+            <td class="num" id="q17-avg-${idx}"></td>
+            <td id="q17-if-${idx}"></td>
+            <td id="q17-and-${idx}"></td>
+          </tr>`;
+        });
+        tbody.innerHTML = html;
+      } else {
+        thead.innerHTML = `<tr><th>Row</th><th>Month (A)</th><th>Sales (B)</th><th>=IF(B&gt;=200,"Target Met","Below")</th></tr>`;
+        let html = '';
+        q17OrRows.forEach(function (r, idx) {
+          html += `<tr>
+            <td class="row-head">${idx + 2}</td>
+            <td>${r.item}</td>
+            <td><input type="text" class="excel-cell-input" value="${escAttr(r.val)}" oninput="onQ17CellEdit(${idx}, 'val', this.value)" aria-label="${r.item} Sales"></td>
+            <td id="q17-or-if-${idx}"></td>
+          </tr>`;
+        });
+        tbody.innerHTML = html;
+      }
+      computeQ17Outputs();
+    }
+
+    function computeQ17Outputs() {
+      const sumBox = document.getElementById('q17-summary');
+      const labels = [];
+      const chartData = [];
+
+      if (appState.q17Mode === 'main') {
+        const allAvgs = [];
+        q17MainRows.forEach(function (r, idx) {
+          const vals = [r.t1, r.t2, r.t3].map(classifyCell).filter(function (c) { return c.type === 'number'; }).map(function (c) { return c.num; });
+          const s = vals.reduce(function (a, b) { return a + b; }, 0);
+          const avg = vals.length > 0 ? Math.round((s / vals.length) * 10) / 10 : 0;
+          allAvgs.push(avg);
+          labels.push(r.name);
+          chartData.push(avg);
+
+          const sEl = document.getElementById('q17-sum-' + idx);
+          const aEl = document.getElementById('q17-avg-' + idx);
+          const iEl = document.getElementById('q17-if-' + idx);
+          const nEl = document.getElementById('q17-and-' + idx);
+          if (sEl) sEl.textContent = String(s);
+          if (aEl) aEl.textContent = String(avg);
+          if (iEl) iEl.innerHTML = (avg >= 70) ? `<span class="tag tag--positive">Pass</span>` : `<span class="tag tag--error">Fail</span>`;
+          if (nEl) nEl.textContent = (avg >= 80 && Number(r.att) >= 85) ? 'Merit' : 'Regular';
+        });
+
+        const classMax = Math.max.apply(null, allAvgs);
+        const classMin = Math.min.apply(null, allAvgs);
+        const classAvg = Math.round((allAvgs.reduce(function (a, b) { return a + b; }, 0) / allAvgs.length) * 10) / 10;
+
+        if (sumBox) {
+          sumBox.innerHTML = `
+            <div class="figure-card"><div class="figure-label">=MAX(Avg)</div><div class="figure-value">${classMax}</div><div class="figure-note">Highest student avg</div></div>
+            <div class="figure-card"><div class="figure-label">=MIN(Avg)</div><div class="figure-value">${classMin}</div><div class="figure-note">Lowest student avg</div></div>
+            <div class="figure-card"><div class="figure-label">=AVERAGE(Avg)</div><div class="figure-value">${classAvg}</div><div class="figure-note">Overall class average</div></div>
+          `;
+        }
+      } else {
+        const nums = [];
+        q17OrRows.forEach(function (r, idx) {
+          const info = classifyCell(r.val);
+          const n = info.type === 'number' ? info.num : 0;
+          if (info.type === 'number') nums.push(n);
+          labels.push(r.item);
+          chartData.push(n);
+          const oEl = document.getElementById('q17-or-if-' + idx);
+          if (oEl) {
+            oEl.innerHTML = (info.type === 'number' && n >= 200)
+              ? `<span class="tag tag--positive">Target Met</span>`
+              : `<span class="tag tag--error">Below</span>`;
+          }
+        });
+        const total = nums.reduce(function (a, b) { return a + b; }, 0);
+        const avg = nums.length > 0 ? Math.round((total / nums.length) * 10) / 10 : 0;
+        const max = nums.length > 0 ? Math.max.apply(null, nums) : 0;
+        const min = nums.length > 0 ? Math.min.apply(null, nums) : 0;
+        if (sumBox) {
+          sumBox.innerHTML = `
+            <div class="figure-card"><div class="figure-label">=SUM(B2:B6)</div><div class="figure-value">${total}</div><div class="figure-note">Total sales</div></div>
+            <div class="figure-card"><div class="figure-label">=AVERAGE(B2:B6)</div><div class="figure-value">${avg}</div><div class="figure-note">Monthly mean</div></div>
+            <div class="figure-card"><div class="figure-label">=MAX(B2:B6)</div><div class="figure-value">${max}</div><div class="figure-note">Peak month</div></div>
+            <div class="figure-card"><div class="figure-label">=MIN(B2:B6)</div><div class="figure-value">${min}</div><div class="figure-note">Lowest month</div></div>
+          `;
+        }
+      }
+
+      renderQ17Chart(labels, chartData);
+    }
+
+    function renderQ17Chart(labels, data) {
+      const canvas = document.getElementById('q17-chart-canvas');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (q17ChartInstance) {
+        q17ChartInstance.destroy();
+        q17ChartInstance = null;
+      }
+      const d1 = cssVar('--data-1');
+      const ink = cssVar('--on-surface');
+      q17ChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: (appState.q17Mode === 'main') ? 'Student Average Score' : 'Monthly Sales',
+            data: data,
+            backgroundColor: d1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: ink } } }
+        }
+      });
+    }
+
+    /* ============================================================
+       Q18: RECORD MACRO STEPPER & PLAYBACK
+       ============================================================ */
+    function startMacroRecording() {
+      const nameEl = document.getElementById('m-name');
+      const logEl = document.getElementById('macro-log');
+      const badge = document.getElementById('macro-status-badge');
+      const name = nameEl ? nameEl.value.trim() : 'SalesFormat';
+
+      if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) {
+        if (logEl) {
+          logEl.className = 'inset inset--error';
+          logEl.textContent = `Macro name "${name}" is invalid! Use a letter first and no spaces (e.g., SalesFormat).`;
+        }
+        return;
+      }
+
+      macroState.recording = true;
+      macroState.actions = [];
+
+      const sheet = document.getElementById('demo-macro-sheet');
+      const tot = document.getElementById('demo-total-row');
+      if (sheet) sheet.className = 'excel-grid';
+      if (tot) tot.style.display = 'none';
+
+      setDisabled('btn-rec-start', true);
+      setDisabled('btn-rec-stop', false);
+      setDisabled('btn-act-header', false);
+      setDisabled('btn-act-border', false);
+      setDisabled('btn-act-sum', false);
+      setDisabled('btn-new-sheet', true);
+      setDisabled('btn-run-macro', true);
+
+      if (badge) {
+        badge.className = 'tag tag--error';
+        badge.textContent = `RECORDING "${name}" — Perform Actions A, B, C`;
+      }
+      if (logEl) {
+        logEl.className = 'inset';
+        logEl.textContent = `Recording started! Click Action A, B, and/or C, then click "3. Stop Recording".`;
+      }
+    }
+
+    function recordAction(act) {
+      if (!macroState.recording) return;
+      if (macroState.actions.indexOf(act) === -1) macroState.actions.push(act);
+      applyActionsToSheet(macroState.actions);
+      const logEl = document.getElementById('macro-log');
+      if (logEl) {
+        logEl.textContent = `Recorded steps: ${macroState.actions.join(' → ')}`;
+      }
+    }
+
+    function applyActionsToSheet(actions) {
+      const sheet = document.getElementById('demo-macro-sheet');
+      const tot = document.getElementById('demo-total-row');
+      if (!sheet) return;
+      if (actions.indexOf('header') !== -1) sheet.classList.add('demo-sheet--styled');
+      if (actions.indexOf('border') !== -1) sheet.classList.add('demo-sheet--bordered');
+      if (actions.indexOf('sum') !== -1 && tot) tot.style.display = 'table-row';
+    }
+
+    function stopMacroRecording() {
+      macroState.recording = false;
+      macroState.savedActions = macroState.actions.slice();
+
+      setDisabled('btn-rec-start', false);
+      setDisabled('btn-rec-stop', true);
+      setDisabled('btn-act-header', true);
+      setDisabled('btn-act-border', true);
+      setDisabled('btn-act-sum', true);
+      setDisabled('btn-new-sheet', false);
+
+      const badge = document.getElementById('macro-status-badge');
+      const logEl = document.getElementById('macro-log');
+      if (badge) {
+        badge.className = 'tag tag--positive';
+        badge.textContent = `Macro Saved! Now test on a Fresh Sheet`;
+      }
+      if (logEl) {
+        const keyEl = document.getElementById('m-key');
+        const stEl = document.getElementById('m-store');
+        const key = keyEl ? keyEl.value : 'Ctrl + Shift + N';
+        const store = stEl ? stEl.value : 'Personal Macro Workbook';
+        logEl.className = 'inset inset--positive';
+        logEl.textContent = `Saved (${macroState.savedActions.length} actions) in "${store}" with shortcut ${key}. Click "Load Fresh Feb Sheet" next!`;
+      }
+    }
+
+    function loadFreshSheet() {
+      macroState.isFreshSheet = true;
+      const lbl = document.getElementById('demo-sheet-label');
+      const sheet = document.getElementById('demo-macro-sheet');
+      const tot = document.getElementById('demo-total-row');
+      if (lbl) lbl.textContent = `February_Sales.xlsx (Unformatted New Workbook)`;
+      if (sheet) sheet.className = 'excel-grid';
+      if (tot) tot.style.display = 'none';
+      setDisabled('btn-run-macro', false);
+    }
+
+    function runSavedMacro() {
+      if (macroState.savedActions.length === 0) return;
+      applyActionsToSheet(macroState.savedActions);
+      const logEl = document.getElementById('macro-log');
+      if (logEl) {
+        logEl.textContent = `Macro executed in 1 click! Applied: ${macroState.savedActions.join(' + ')} to February_Sales.xlsx.`;
+      }
+    }
+
+    function setDisabled(id, flag) {
+      const el = document.getElementById(id);
+      if (el) el.disabled = Boolean(flag);
+    }
+
+    /* ============================================================
+       CHECKLIST & INITIALIZATION
+       ============================================================ */
+    function saveChecklist() {
+      const boxes = document.querySelectorAll('#exam-checklist input[type="checkbox"]');
+      boxes.forEach(function (b) {
+        appState.checklist[b.dataset.chk] = b.checked;
+      });
+      persistState();
+    }
+
+    function restoreUI() {
+      setLangMode(appState.langMode || 'both');
+      renderPractisedUI();
+
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById('q11-a' + i);
+        if (el && appState.q11a[i - 1] !== undefined) el.value = appState.q11a[i - 1];
+      }
+      updateQ11A();
+
+      const opEl = document.getElementById('q11b-op');
+      const thEl = document.getElementById('q11b-thresh');
+      if (opEl) opEl.value = appState.q11b.op || '>=';
+      if (thEl) thEl.value = String(appState.q11b.thresh !== undefined ? appState.q11b.thresh : 70);
+      for (let i = 1; i <= 4; i++) {
+        const sEl = document.getElementById('q11b-s' + i);
+        if (sEl && appState.q11b.scores[i - 1] !== undefined) sEl.value = String(appState.q11b.scores[i - 1]);
+      }
+      updateQ11B();
+
+      setQ12Preset(appState.q12.marks, appState.q12.att, appState.q12.sci);
+      selectAnatomy(appState.q13Anat || 'chart-area');
+      setExplorerChart(appState.q13Type || 'column');
+      renderDevTabUI();
+      setMacroScope(appState.q14Scope || 'this');
+      updateARChecker();
+      validateMacroName();
+      validateIFFormula();
+      setQ17Mode(appState.q17Mode || 'main');
+
+      const boxes = document.querySelectorAll('#exam-checklist input[type="checkbox"]');
+      boxes.forEach(function (b) {
+        b.checked = Boolean(appState.checklist[b.dataset.chk]);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async function () {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        } catch (e) {
+          /* Keep defaults */
+        }
+      }
+
+      restoreUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

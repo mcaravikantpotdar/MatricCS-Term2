@@ -1,0 +1,3984 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Unit 4 (MS Excel) Sample Paper 1 — Interactive Bilingual Explainer (Class 10)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 2. Semantic & MS Excel 2010 Mockup tokens */
+      --positive: #00703c;
+      --positive-bg: #e6f2ec;
+      --warning: #b85d00;
+      --warning-bg: #fdf2e6;
+      --error-bg: #fceae8;
+
+      --excel-green: #217346;
+      --excel-green-dark: #145330;
+      --excel-green-tint: #e8f3ec;
+      --excel-ribbon-bg: #f5f6f7;
+      --excel-ribbon-border: #d0d7de;
+      --excel-grid-line: #d4d4d4;
+      --excel-header-bg: #eef0f2;
+      --excel-header-active: #d3e5d9;
+      --excel-select-ring: #217346;
+      --excel-dialog-bar: #e3e6ea;
+      --win-start-bg: #1f2937;
+      --win-start-panel: #f9fafb;
+      --win-start-hover: #d2e2f1;
+
+      /* 3. Shared scale tokens */
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: 0.78rem;
+
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --border-thin: 1px;
+      --border-mid: 2px;
+      --border-thick: 3px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      max-width: 70ch;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 70ch;
+    }
+
+    li + li {
+      margin-top: var(--space-xs);
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    a:visited {
+      color: var(--secondary);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      background: var(--surface-container-low);
+      padding: var(--space-2xs) var(--space-xs);
+      border: var(--border-thin) solid var(--outline-variant);
+      letter-spacing: 0;
+    }
+
+    .kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      font-weight: 700;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-mid) solid var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      padding: var(--space-2xs) var(--space-sm);
+      letter-spacing: 0;
+    }
+
+    .hi {
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface);
+    }
+
+    .hi-sub {
+      display: block;
+      margin-top: var(--space-xs);
+      color: var(--on-surface);
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Language Focus Modes */
+    body.mode-en .hi-block {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+
+    body.mode-hi .en-block {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+
+    /* Handbook Treatments */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: var(--border-thin) solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .status-tag--or {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .status-tag--error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .step-badge--or {
+      background: var(--tertiary);
+    }
+
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--background);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--surface-container-low);
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: var(--border-thin) solid var(--outline-variant);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button--secondary.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .button--excel {
+      background: var(--excel-green);
+      color: var(--on-primary);
+      box-shadow: 0 2px 0 var(--excel-green-dark);
+    }
+
+    .button--excel:hover {
+      background: var(--excel-green-dark);
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Control Strip */
+    .control-bar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-top: var(--border-thin) solid var(--outline-variant);
+      border-bottom: var(--border-thin) solid var(--outline-variant);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--border-thin) solid var(--outline-variant);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .jump-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Section Dividers */
+    .section-banner {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Question Article */
+    .question-block {
+      border-top: var(--border-mid) solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .variant-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .variant-block + .variant-block {
+      border-top: var(--border-thin) dashed var(--outline-variant);
+      padding-top: var(--space-lg);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--border-mid) solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .check-btn.is-done {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .prompt-box {
+      background: var(--surface-container-low);
+      border-left: 5px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .lang-card {
+      border-top: var(--border-thin) solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .lang-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tertiary);
+    }
+
+    .lang-label--hi {
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--primary);
+    }
+
+    /* Tables (Handbook Ruled Style) */
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    table.handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    table.handbook-table th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--border-mid) solid var(--on-surface);
+      vertical-align: bottom;
+    }
+
+    table.handbook-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--border-thin) solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.handbook-table .num {
+      text-align: right;
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-mid) solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+    }
+
+    .select-input {
+      font-family: var(--font-body);
+      padding-right: var(--space-lg);
+    }
+
+    .lab-panel {
+      border: var(--border-mid) solid var(--on-surface);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thin) solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .lab-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    /* ===================================================
+       CUSTOM MS EXCEL 2010 UI MOCKUP STYLES (NO IMAGES)
+       =================================================== */
+    .excel-window {
+      border: var(--border-mid) solid var(--excel-green-dark);
+      background: var(--background);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+
+    .excel-titlebar {
+      background: var(--excel-green);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .excel-qat {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .excel-qat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      background: var(--excel-green-dark);
+      color: var(--on-primary);
+      border: var(--border-thin) solid var(--on-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .excel-qat-btn:hover {
+      background: var(--primary);
+    }
+
+    .excel-ribbon-tabs {
+      background: var(--excel-ribbon-bg);
+      border-bottom: var(--border-thin) solid var(--excel-ribbon-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+      padding: var(--space-xs) var(--space-sm) 0;
+    }
+
+    .excel-tab-btn {
+      min-height: 34px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: var(--border-thin) solid transparent;
+      border-bottom: 0;
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .excel-tab-btn.is-file {
+      background: var(--excel-green);
+      color: var(--on-primary);
+    }
+
+    .excel-tab-btn.is-active {
+      background: var(--background);
+      border-color: var(--excel-ribbon-border);
+      color: var(--excel-green-dark);
+      font-weight: 800;
+    }
+
+    .excel-ribbon-strip {
+      background: var(--excel-ribbon-bg);
+      border-bottom: var(--border-thin) solid var(--excel-ribbon-border);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .excel-ribbon-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      padding-right: var(--space-md);
+      border-right: var(--border-thin) solid var(--excel-ribbon-border);
+    }
+
+    .excel-ribbon-group:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .excel-formula-row {
+      display: grid;
+      grid-template-columns: 92px 42px minmax(0, 1fr);
+      border-bottom: var(--border-thin) solid var(--excel-grid-line);
+      background: var(--background);
+      align-items: stretch;
+    }
+
+    .excel-namebox {
+      display: flex;
+      align-items: center;
+      border-right: var(--border-thin) solid var(--excel-grid-line);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--background);
+    }
+
+    .excel-namebox-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--on-surface);
+      padding: 0;
+    }
+
+    .excel-fx {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: var(--border-thin) solid var(--excel-grid-line);
+      font-family: var(--font-mono);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--excel-header-bg);
+    }
+
+    .excel-formulabar {
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    .excel-formulabar-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+
+    .excel-grid-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    table.excel-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      table-layout: fixed;
+      min-width: 440px;
+    }
+
+    table.excel-grid th,
+    table.excel-grid td {
+      border: var(--border-thin) solid var(--excel-grid-line);
+      padding: var(--space-xs) var(--space-sm);
+      height: 34px;
+      vertical-align: middle;
+    }
+
+    table.excel-grid th {
+      background: var(--excel-header-bg);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    table.excel-grid th.row-num {
+      width: 44px;
+    }
+
+    table.excel-grid th.is-col-active,
+    table.excel-grid td.row-num.is-row-active {
+      background: var(--excel-header-active);
+      color: var(--excel-green-dark);
+      font-weight: 800;
+    }
+
+    table.excel-grid td.row-num {
+      background: var(--excel-header-bg);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 44px;
+    }
+
+    table.excel-grid td.cell {
+      background: var(--background);
+      cursor: pointer;
+      position: relative;
+      font-size: 0.88rem;
+    }
+
+    table.excel-grid td.cell.is-num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    table.excel-grid td.cell.is-header-cell {
+      font-weight: 700;
+      background: var(--surface-container-low);
+    }
+
+    table.excel-grid td.cell.is-active {
+      outline: 2px solid var(--excel-select-ring);
+      outline-offset: -2px;
+      background: var(--excel-green-tint);
+    }
+
+    table.excel-grid td.cell.is-range {
+      background: var(--primary-container);
+    }
+
+    table.excel-grid td.cell.is-error {
+      color: var(--error);
+      font-weight: 800;
+      background: var(--error-bg);
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .excel-sheetbar {
+      background: var(--excel-header-bg);
+      border-top: var(--border-thin) solid var(--excel-grid-line);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .excel-sheet-tab {
+      min-height: 30px;
+      padding: var(--space-2xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--border-thin) solid var(--excel-grid-line);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .excel-sheet-tab.is-active {
+      background: var(--background);
+      border-bottom: 3px solid var(--excel-green);
+      color: var(--excel-green-dark);
+      font-weight: 800;
+    }
+
+    .excel-statusbar {
+      background: var(--excel-green);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+    }
+
+    .excel-cell-input {
+      width: 100%;
+      border: var(--border-thin) solid var(--tertiary);
+      padding: var(--space-2xs) var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      text-align: right;
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    /* Highlighted anatomy zones */
+    .anatomy-highlight {
+      outline: 3px solid var(--data-2) !important;
+      outline-offset: -2px;
+      background: var(--warning-bg) !important;
+      color: var(--on-surface) !important;
+    }
+
+    /* Confirm Save Dialog Mockup */
+    .excel-dialog {
+      border: var(--border-mid) solid var(--on-surface);
+      background: var(--background);
+      max-width: 440px;
+    }
+
+    .excel-dialog-title {
+      background: var(--excel-dialog-bar);
+      border-bottom: var(--border-thin) solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .excel-dialog-body {
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .warn-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--warning-bg);
+      border: var(--border-mid) solid var(--warning);
+      color: var(--warning);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .excel-dialog-actions {
+      background: var(--surface-container-low);
+      border-top: var(--border-thin) solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Wrap Text Demo Cell */
+    .wrap-demo-table {
+      width: 100%;
+      max-width: 520px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .wrap-demo-table th,
+    .wrap-demo-table td {
+      border: var(--border-thin) solid var(--excel-grid-line);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.9rem;
+    }
+
+    .wrap-demo-table th {
+      background: var(--excel-header-bg);
+      text-align: center;
+    }
+
+    .wrap-cell-nowrap {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    .wrap-cell-spill {
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .wrap-cell-wrapped {
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    /* Print Preview Paper Stacks */
+    .paper-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .copy-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-left: 4px solid var(--tertiary);
+      padding-left: var(--space-sm);
+    }
+
+    .sheet-pages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .paper-sheet {
+      width: 56px;
+      height: 72px;
+      border: var(--border-mid) solid var(--on-surface);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .paper-sheet small {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Windows Start Menu Mockup */
+    .win-menu {
+      border: var(--border-mid) solid var(--on-surface);
+      background: var(--win-start-panel);
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .win-menu-list {
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .win-item {
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .win-item.is-active {
+      background: var(--win-start-hover);
+      border-left-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 800;
+    }
+
+    .win-search-bar {
+      background: var(--win-start-bg);
+      color: var(--on-primary);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .win-search-box {
+      flex: 1;
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      border: var(--border-thin) solid var(--outline-variant);
+    }
+
+    /* Formula step tree */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      padding: var(--space-xs) 0;
+      border-bottom: var(--border-thin) solid var(--outline-variant);
+    }
+
+    .step-row:last-child {
+      border-bottom: 0;
+    }
+
+    /* Source Footer */
+    .source-footer {
+      border-top: var(--border-mid) solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .excel-formula-row {
+        grid-template-columns: 74px 36px minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- TOP INDEX RULE & MASTHEAD -->
+    <header>
+      <div class="index-header">
+        <span>HPBOSE CLASS 10 COMPUTER SCIENCE (CS-204) • UNIT 4: MS EXCEL 2010</span>
+        <span class="status-tag">SAMPLE PAPER 1 • SECTIONS C &amp; D</span>
+      </div>
+      <h1>MS Excel Sample Paper 1: Step-by-Step Bilingual Guide</h1>
+      <p class="en-block">
+        Every short-answer question (<strong>Q11–Q16</strong>) and case-study question (<strong>Q17–Q18</strong>)—including every internal <strong>OR</strong> choice—written in simple classroom English and natural Hindi, with live MS Excel 2010 mockups you can click, edit, and test yourself.
+      </p>
+      <p class="hi hi-sub hi-block">
+        कक्षा 10 के विद्यार्थियों के लिए सरल अंग्रेज़ी और हिंदी में पूरा अभ्यास-पत्र 1 (खंड C और D — सभी OR विकल्पों सहित)। नीचे दिए लाइव एमएस एक्सेल 2010 मॉकअप में आप खुद नंबर बदलकर, फ़ॉर्मूले चलाकर और शॉर्टकट आज़माकर अभ्यास कर सकते हैं।
+      </p>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="Exam Overview">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Section C (Q11–Q16)</span>
+          <span class="kpi-value">18 Marks</span>
+          <span class="muted">6 short questions × 3 marks + 6 internal OR choices</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Section D (Q17–Q18)</span>
+          <span class="kpi-value">10 Marks</span>
+          <span class="muted">2 case studies × 5 marks + 2 internal OR choices</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Excel 2010 Sheet Size</span>
+          <span class="kpi-value">1,048,576 × 16,384</span>
+          <span class="muted">Rows (1–1,048,576) × Columns (A–XFD)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Revision Progress</span>
+          <span class="kpi-value"><span id="progress-count">0</span> / 16</span>
+          <span class="muted">Topics marked “Understood” (auto-saved)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY CONTROLS -->
+    <section class="control-bar" aria-label="Study and Navigation Controls">
+      <div class="control-row">
+        <div class="field-group">
+          <span class="field-label">Reading Mode / पढ़ने का तरीका:</span>
+          <div class="btn-row" role="group" aria-label="Language focus toggle">
+            <button type="button" id="lang-btn-both" class="button button--secondary is-active" onclick="setLangMode('both')">Bilingual (EN + हिन्दी)</button>
+            <button type="button" id="lang-btn-en" class="button button--secondary" onclick="setLangMode('en')">English Focus</button>
+            <button type="button" id="lang-btn-hi" class="button button--secondary" onclick="setLangMode('hi')">सरल हिन्दी Focus</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="reset-progress-btn" class="button button--secondary" onclick="resetProgress(this)">Reset Revision Checklist</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Jump to Question / सीधे प्रश्न पर जाएँ:</span>
+        <nav class="jump-nav" aria-label="Question quick links">
+          <a class="jump-link" href="#q11">Q11</a>
+          <a class="jump-link" href="#q12">Q12</a>
+          <a class="jump-link" href="#q13">Q13</a>
+          <a class="jump-link" href="#q14">Q14</a>
+          <a class="jump-link" href="#q15">Q15</a>
+          <a class="jump-link" href="#q16">Q16</a>
+          <a class="jump-link" href="#q17">Q17 (Case Study)</a>
+          <a class="jump-link" href="#q18">Q18 (Case Study)</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION C: SHORT ANSWER QUESTIONS (Q11 - Q16)
+         ========================================================== -->
+    <section class="section-banner" id="section-c">
+      <span class="status-tag">Section C • 6 Questions × 3 Marks = 18 Marks</span>
+      <h2>Short Answer Questions (Q11–Q16) | खंड C — लघु उत्तरीय प्रश्न</h2>
+      <p class="muted">Every question includes both the Main question and its internal OR (अथवा) choice, followed by a hands-on Excel 2010 lab.</p>
+    </section>
+
+    <!-- ========================= Q11 ========================= -->
+    <article class="question-block" id="q11">
+      <!-- Q11 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q11</span>
+            <div>
+              <h3>Worksheet Snippet Calculation &amp; Purpose of Formulas</h3>
+              <span class="muted">3 Marks • Book p. 136–137 | MG p. 18, 34</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q11-main" class="check-btn" onclick="toggleDone('q11-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question:</strong> Observe the worksheet snippet below (A1: Number 1, B1: Number 2, C1: Result; Row 2: 35, 15, <code>=A2+B2</code>; Row 3: 60, 20, <code>=A3+B3</code>) and answer: (a) What is the result in C3? (b) Which symbol starts a formula? (c) Explain the purpose of formulas in MS Excel.</p>
+          <p class="hi hi-block"><strong>प्रश्न:</strong> नीचे दी गई वर्कशीट तालिका को देखें और उत्तर दें: (a) C3 का परिणाम क्या होगा? (b) फ़ॉर्मूला किस प्रतीक से शुरू होता है? (c) एमएस एक्सेल में फ़ॉर्मूले का उद्देश्य समझाइए।</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <ul>
+              <li><strong>(a) Result in C3:</strong> <strong>80</strong> (because <code>=A3+B3</code> adds <code>60 + 20</code>).</li>
+              <li><strong>(b) Starting Symbol:</strong> Every Excel formula must begin with an <strong>equal sign (<code>=</code>)</strong>.</li>
+              <li><strong>(c) Purpose of Formulas:</strong> Formulas perform automatic mathematical, statistical, and financial calculations using cell references. Whenever you change an input number (like A3 or B3), Excel updates the answer automatically.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>(a) C3 का परिणाम:</strong> <strong>80</strong> (क्योंकि <code>=A3+B3</code> सेल A3 के 60 और B3 के 20 को जोड़ता है: <code>60 + 20 = 80</code>)।</li>
+              <li><strong>(b) शुरुआती प्रतीक:</strong> एमएस एक्सेल में हर फ़ॉर्मूला <strong>बराबर के चिह्न (<code>=</code>)</strong> से शुरू होता है।</li>
+              <li><strong>(c) फ़ॉर्मूले का उद्देश्य:</strong> फ़ॉर्मूले सेल के मानों पर अपने-आप गणितीय और सांख्यिकीय गणना करते हैं। यदि आप इनपुट संख्या बदलते हैं, तो परिणाम भी तुरंत अपने-आप बदल जाता है।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q11 MAIN INTERACTIVE LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself Lab: What Happens With &amp; Without the “=” Sign?</span>
+            <button type="button" class="button button--secondary" onclick="q11Reset()">Reset Exam Numbers</button>
+          </div>
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q11-a2">A2 (Row 2, Num 1)</label>
+              <input class="text-input" id="q11-a2" type="number" value="35" oninput="q11Update()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11-b2">B2 (Row 2, Num 2)</label>
+              <input class="text-input" id="q11-b2" type="number" value="15" oninput="q11Update()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11-a3">A3 (Row 3, Num 1)</label>
+              <input class="text-input" id="q11-a3" type="number" value="60" oninput="q11Update()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11-b3">B3 (Row 3, Num 2)</label>
+              <input class="text-input" id="q11-b3" type="number" value="20" oninput="q11Update()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11-mode">What-If Formula in C3</label>
+              <select class="select-input" id="q11-mode" onchange="q11Update()">
+                <option value="add">Exam Original: =A3+B3 (Addition)</option>
+                <option value="noeq">Beginner Trap: A3+B3 (Missing = sign!)</option>
+                <option value="sub">Subtract: =A3-B3</option>
+                <option value="mul">Multiply: =A3*B3</option>
+                <option value="div">Divide: =A3/B3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="excel-window">
+            <div class="excel-titlebar">
+              <span>Q11_Snippet.xlsx - Microsoft Excel</span>
+              <span>Active Cell: C3</span>
+            </div>
+            <div class="excel-formula-row">
+              <div class="excel-namebox">C3</div>
+              <div class="excel-fx">fx</div>
+              <div class="excel-formulabar" id="q11-fx">=A3+B3</div>
+            </div>
+            <div class="excel-grid-scroll">
+              <table class="excel-grid">
+                <thead>
+                  <tr>
+                    <th class="row-num"></th>
+                    <th>A</th>
+                    <th>B</th>
+                    <th class="is-col-active">C</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="row-num">1</td>
+                    <td class="cell is-header-cell">Number 1</td>
+                    <td class="cell is-header-cell">Number 2</td>
+                    <td class="cell is-header-cell">Result</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">2</td>
+                    <td class="cell is-num" id="q11-cell-a2">35</td>
+                    <td class="cell is-num" id="q11-cell-b2">15</td>
+                    <td class="cell is-num" id="q11-cell-c2">50</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num is-row-active">3</td>
+                    <td class="cell is-num" id="q11-cell-a3">60</td>
+                    <td class="cell is-num" id="q11-cell-b3">20</td>
+                    <td class="cell is-num is-active" id="q11-cell-c3">80</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="inset" id="q11-explain">
+            <strong>Live Takeaway:</strong> C3 shows <strong>80</strong> because <code>=A3+B3</code> starts with <code>=</code>, telling Excel to add 60 and 20. Try choosing <em>“Missing = sign!”</em> above to see why typing <code>A3+B3</code> without <code>=</code> fails!
+          </div>
+        </div>
+      </div>
+
+      <!-- Q11 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q11 OR</span>
+            <div>
+              <h3>Evaluating Formulas &amp; Order of Evaluation (BODMAS)</h3>
+              <span class="muted">3 Marks • Book p. 137–138 | MG p. 18–19</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q11-or" class="check-btn" onclick="toggleDone('q11-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question (OR):</strong> Evaluate the following Excel formulas given <code>A1=2, A2=2, A3=1, B1=40, B2=8</code>: (i) <code>=A1*(A2+A3)</code> (ii) <code>=B1/B2</code> (iii) <code>=A1-A2</code>. Show the order of evaluation for (i).</p>
+          <p class="hi hi-block"><strong>प्रश्न (अथवा):</strong> यदि A1=2, A2=2, A3=1, B1=40, B2=8 है, तो निम्न एक्सेल फ़ॉर्मूलों का मान ज्ञात करें: (i) <code>=A1*(A2+A3)</code> (ii) <code>=B1/B2</code> (iii) <code>=A1-A2</code>। (i) के मूल्यांकन का क्रम भी बताएँ।</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <ul>
+              <li><strong>(i) <code>=A1*(A2+A3)</code> = 6:</strong>
+                Order of evaluation (BODMAS): Step 1 calculates inside brackets <code>(A2+A3) = (2+1) = 3</code>. Step 2 multiplies <code>A1 * 3 = 2 * 3 = 6</code>.</li>
+              <li><strong>(ii) <code>=B1/B2</code> = 5:</strong> Divides <code>40 / 8 = 5</code>.</li>
+              <li><strong>(iii) <code>=A1-A2</code> = 0:</strong> Subtracts <code>2 - 2 = 0</code>.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>(i) <code>=A1*(A2+A3)</code> = 6:</strong>
+                मूल्यांकन का क्रम (BODMAS): पहले कोष्ठक (Brackets) हल होता है: <code>(2+1) = 3</code>। फिर गुणा होता है: <code>2 * 3 = 6</code>।</li>
+              <li><strong>(ii) <code>=B1/B2</code> = 5:</strong> <code>40 / 8 = 5</code>।</li>
+              <li><strong>(iii) <code>=A1-A2</code> = 0:</strong> <code>2 - 2 = 0</code>।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q11 OR INTERACTIVE BODMAS LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself Lab: BODMAS &amp; Brackets Permutation Explorer</span>
+            <button type="button" class="button button--secondary" onclick="q11OrReset()">Reset A1–B2</button>
+          </div>
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q11or-a1">A1</label>
+              <input class="text-input" id="q11or-a1" type="number" value="2" style="width:84px" oninput="q11OrUpdate()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11or-a2">A2</label>
+              <input class="text-input" id="q11or-a2" type="number" value="2" style="width:84px" oninput="q11OrUpdate()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11or-a3">A3</label>
+              <input class="text-input" id="q11or-a3" type="number" value="1" style="width:84px" oninput="q11OrUpdate()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11or-b1">B1</label>
+              <input class="text-input" id="q11or-b1" type="number" value="40" style="width:84px" oninput="q11OrUpdate()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11or-b2">B2</label>
+              <input class="text-input" id="q11or-b2" type="number" value="8" style="width:84px" oninput="q11OrUpdate()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q11or-formula">Choose Formula to Trace</label>
+              <select class="select-input" id="q11or-formula" onchange="q11OrUpdate()">
+                <option value="p1">(i) =A1*(A2+A3) — With Brackets</option>
+                <option value="nobrack">What-If Without Brackets: =A1*A2+A3</option>
+                <option value="p2">(ii) =B1/B2 — Division</option>
+                <option value="p3">(iii) =A1-A2 — Subtraction</option>
+                <option value="mix">Combo: =A1+B1/B2 (Division before Addition!)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="inset" id="q11or-steps">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================= Q12 ========================= -->
+    <article class="question-block" id="q12">
+      <!-- Q12 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q12</span>
+            <div>
+              <h3>Spreadsheet, Workbook &amp; Worksheet + Total Rows &amp; Columns</h3>
+              <span class="muted">3 Marks • Book p. 110, 112 | MG p. 3–4, 35</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q12-main" class="check-btn" onclick="toggleDone('q12-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question:</strong> Define Spreadsheet, Workbook, and Worksheet. Mention the total number of rows and columns in an MS Excel worksheet.</p>
+          <p class="hi hi-block"><strong>प्रश्न:</strong> स्प्रेडशीट (Spreadsheet), वर्कबुक (Workbook) और वर्कशीट (Worksheet) को परिभाषित कीजिए। एमएस एक्सेल वर्कशीट में कुल पंक्तियों और स्तंभों की संख्या लिखिए।</p>
+        </div>
+
+        <div class="inset">
+          <strong>Easy Classroom Analogy / आसान उदाहरण:</strong> Think of a <strong>Workbook</strong> as a full <em>Maths Register</em>, and each <strong>Worksheet</strong> as a <em>single page</em> inside that register! / <strong>वर्कबुक</strong> एक पूरी रजिस्टर कॉपी है, और <strong>वर्कशीट</strong> उस कॉपी का एक सिंगल पेज है!
+        </div>
+
+        <div class="table-wrap">
+          <table class="handbook-table">
+            <thead>
+              <tr>
+                <th>Term / शब्द</th>
+                <th>Simple English Definition</th>
+                <th>सरल हिन्दी परिभाषा</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Spreadsheet</strong><br><span class="muted">स्प्रेडशीट</span></td>
+                <td>An electronic computer program (like MS Excel) that arranges data in rows and columns to store and calculate numbers automatically.</td>
+                <td class="hi">एक ऐसा कंप्यूटर प्रोग्राम (जैसे MS Excel) जो डेटा को पंक्तियों और स्तंभों में रखकर अपने-आप गणना करता है।</td>
+              </tr>
+              <tr>
+                <td><strong>Workbook</strong><br><span class="muted">वर्कबुक</span></td>
+                <td>An Excel file (<code>.xlsx</code>, default name <code>Book1</code>) that holds one or more worksheets together in one file.</td>
+                <td class="hi">एक पूरी एक्सेल फ़ाइल (जैसे <code>Book1.xlsx</code>), जिसके अंदर एक या कई वर्कशीटें होती हैं।</td>
+              </tr>
+              <tr>
+                <td><strong>Worksheet</strong><br><span class="muted">वर्कशीट</span></td>
+                <td>A single grid page inside a workbook made of rows and columns where you type data (default tabs: <code>Sheet1, Sheet2, Sheet3</code>).</td>
+                <td class="hi">वर्कबुक के अंदर का एक सिंगल पेज (ग्रिड), जहाँ पंक्तियों और स्तंभों में डेटा लिखा जाता है।</td>
+              </tr>
+              <tr>
+                <td><strong>Total Rows &amp; Columns</strong></td>
+                <td><strong>Rows:</strong> <code>1,048,576</code> (numbered <code>1</code> to <code>1,048,576</code>)<br><strong>Columns:</strong> <code>16,384</code> (labeled <code>A</code> to <code>XFD</code>)</td>
+                <td class="hi"><strong>कुल पंक्तियाँ (Rows):</strong> <code>1,048,576</code><br><strong>कुल स्तंभ (Columns):</strong> <code>16,384</code> (A से XFD तक)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Q12 MAIN INTERACTIVE LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself Lab: Register (Workbook) vs Pages (Worksheets) &amp; Grid Limit Tester</span>
+          </div>
+
+          <div class="excel-window">
+            <div class="excel-titlebar">
+              <span>Maths_Register_Book1.xlsx - Microsoft Excel (1 Workbook File)</span>
+              <span id="q12-sheet-indicator">Viewing: Sheet1</span>
+            </div>
+            <div style="padding: var(--space-md); background: var(--background);" id="q12-sheet-content">
+              <strong>Sheet1 (Page 1 of Workbook):</strong> Student Marks Table — Rows: 1 to 1,048,576 | Columns: A to XFD.
+            </div>
+            <div class="excel-sheetbar">
+              <button type="button" class="excel-sheet-tab is-active" id="q12-tab-1" onclick="q12SwitchSheet(1)">Sheet1 (Marks)</button>
+              <button type="button" class="excel-sheet-tab" id="q12-tab-2" onclick="q12SwitchSheet(2)">Sheet2 (Attendance)</button>
+              <button type="button" class="excel-sheet-tab" id="q12-tab-3" onclick="q12SwitchSheet(3)">Sheet3 (Budget)</button>
+              <span class="muted" style="margin-left: var(--space-sm);">Click tabs to switch pages inside one Workbook</span>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q12-cell-test">Test Any Cell Address (e.g., A1, XFD1048576, XFE1)</label>
+              <input class="text-input" id="q12-cell-test" type="text" value="XFD1048576" oninput="q12CheckAddress()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="q12SetAddr('A1')">First Cell (A1)</button>
+              <button type="button" class="button button--secondary" onclick="q12SetAddr('XFD1048576')">Last Cell (XFD1048576)</button>
+              <button type="button" class="button button--secondary" onclick="q12SetAddr('XFE1')">Beyond Column Limit (XFE1)</button>
+              <button type="button" class="button button--secondary" onclick="q12SetAddr('A1048577')">Beyond Row Limit (A1048577)</button>
+            </div>
+          </div>
+          <div class="inset inset--positive" id="q12-addr-result">
+            <strong>Valid Cell:</strong> <code>XFD1048576</code> is the very last cell in MS Excel 2010 (Column 16,384, Row 1,048,576)!
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q12 OR</span>
+            <div>
+              <h3>Two Methods to Create a New Workbook &amp; Four Daily Uses of Excel</h3>
+              <span class="muted">3 Marks • Book p. 112 | MG p. 4</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q12-or" class="check-btn" onclick="toggleDone('q12-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question (OR):</strong> What are the two methods to create a new workbook in MS Excel? List any four major uses of Excel in daily office or school work.</p>
+          <p class="hi hi-block"><strong>प्रश्न (अथवा):</strong> एमएस एक्सेल में नई वर्कबुक बनाने के दो तरीके कौन-से हैं? दैनिक कार्यालय या स्कूल कार्य में एक्सेल के किन्हीं चार प्रमुख उपयोगों की सूची बनाइए।</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <p><strong>Two Methods to Create a New Workbook:</strong></p>
+            <ol>
+              <li><strong>Using File Menu:</strong> Click <code>File</code> tab &rarr; <code>New</code> &rarr; <code>Blank workbook</code> &rarr; click <code>Create</code>.</li>
+              <li><strong>Using Keyboard Shortcut:</strong> Press <span class="kbd">Ctrl</span> + <span class="kbd">N</span> to open a fresh blank workbook immediately.</li>
+            </ol>
+            <p><strong>Four Major Daily Uses:</strong></p>
+            <ul>
+              <li>Preparing school marksheets, result sheets, and attendance registers.</li>
+              <li>Creating monthly household or office budgets and expense logs.</li>
+              <li>Generating shop bills, invoices, and employee salary sheets.</li>
+              <li>Analyzing data and drawing charts/graphs (Bar, Line, Pie charts).</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <p class="hi"><strong>नई वर्कबुक बनाने के 2 तरीके:</strong></p>
+            <ol class="hi">
+              <li><strong>File मेनू द्वारा:</strong> <code>File</code> टैब &rarr; <code>New</code> &rarr; <code>Blank workbook</code> &rarr; <code>Create</code> पर क्लिक करें।</li>
+              <li><strong>शॉर्टकट कुंजी द्वारा:</strong> कीबोर्ड पर <span class="kbd">Ctrl</span> + <span class="kbd">N</span> दबाएँ।</li>
+            </ol>
+            <p class="hi"><strong>दैनिक कार्य में 4 प्रमुख उपयोग:</strong></p>
+            <ul class="hi">
+              <li>स्कूल की मार्कशीट, परीक्षा परिणाम और हाज़िरी रजिस्टर बनाना।</li>
+              <li>मासिक घरेलू या कार्यालय का बजट और खर्च का हिसाब रखना।</li>
+              <li>दुकान के बिल, रसीद और वेतन तालिका (Salary Sheet) तैयार करना।</li>
+              <li>डेटा का विश्लेषण करना और ग्राफ़/चार्ट बनाना।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q12 OR INTERACTIVE -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself: Create a New Workbook (Compare Both Methods)</span>
+            <div class="btn-row">
+              <button type="button" class="button" onclick="q12OrCreate('ctrl')">Simulate Ctrl + N</button>
+              <button type="button" class="button button--secondary" onclick="q12OrCreate('menu')">Simulate File &rarr; New &rarr; Create</button>
+            </div>
+          </div>
+          <div class="inset" id="q12or-output">
+            Click either button above to see a new workbook (<code>Book2.xlsx</code>, <code>Book3.xlsx</code>…) created step by step.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================= Q13 ========================= -->
+    <article class="question-block" id="q13">
+      <!-- Q13 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q13</span>
+            <div>
+              <h3>MS Excel 2010 Window Anatomy &amp; Fast Keyboard Navigation</h3>
+              <span class="muted">3 Marks • Book p. 113–116 | MG p. 4–6</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q13-main" class="check-btn" onclick="toggleDone('q13-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question:</strong> Explain the main parts of the MS Excel 2010 window (Title Bar, Quick Access Toolbar, Name Box, Formula Bar, and Status Bar) and name the keyboard shortcuts to jump to the first cell (A1), last used cell, or a specific cell.</p>
+          <p class="hi hi-block"><strong>प्रश्न:</strong> एमएस एक्सेल 2010 विंडो के मुख्य भागों (Title Bar, Quick Access Toolbar, Name Box, Formula Bar और Status Bar) को समझाइए तथा पहले सेल (A1), अंतिम प्रयुक्त सेल या किसी विशेष सेल पर जाने के शॉर्टकट लिखिए।</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <ul>
+              <li><strong>Title Bar:</strong> Topmost bar showing the current workbook name (e.g., <code>Book1 - Microsoft Excel</code>).</li>
+              <li><strong>Quick Access Toolbar (QAT):</strong> Small top-left bar holding <code>Save</code>, <code>Undo</code>, and <code>Redo</code> buttons.</li>
+              <li><strong>Name Box:</strong> Left of the Formula Bar; shows the address of the active cell (e.g., <code>B3</code>) and lets you jump to any cell.</li>
+              <li><strong>Formula Bar (<code>fx</code>):</strong> Shows and lets you edit the real content or formula inside the selected cell.</li>
+              <li><strong>Status Bar:</strong> Bottom bar showing live <code>Sum</code>, <code>Average</code>, and <code>Count</code> of selected numbers.</li>
+              <li><strong>Navigation Shortcuts:</strong> <span class="kbd">Ctrl</span>+<span class="kbd">Home</span> jumps to <code>A1</code>; <span class="kbd">Ctrl</span>+<span class="kbd">End</span> jumps to the last used cell; <span class="kbd">Ctrl</span>+<span class="kbd">G</span> opens <em>Go To</em>.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>Title Bar:</strong> सबसे ऊपर की पट्टी जो वर्तमान वर्कबुक का नाम (जैसे <code>Book1</code>) दिखाती है।</li>
+              <li><strong>Quick Access Toolbar:</strong> ऊपर बाएँ कोने में जिसमें <code>Save</code>, <code>Undo</code> और <code>Redo</code> बटन होते हैं।</li>
+              <li><strong>Name Box:</strong> सक्रिय सेल का पता (Address, जैसे <code>B3</code>) दिखाता है। यहाँ नया पता लिखकर सीधे उस सेल पर जाया जा सकता है।</li>
+              <li><strong>Formula Bar (<code>fx</code>):</strong> चुने हुए सेल का असली डेटा या फ़ॉर्मूला दिखाता व संपादित करता है।</li>
+              <li><strong>Status Bar:</strong> सबसे नीचे की पट्टी जो चुनी हुई संख्याओं का <code>Sum</code>, <code>Average</code> और <code>Count</code> दिखाती है।</li>
+              <li><strong>नेविगेशन शॉर्टकट:</strong> <span class="kbd">Ctrl</span>+<span class="kbd">Home</span> से सेल <code>A1</code> पर; <span class="kbd">Ctrl</span>+<span class="kbd">End</span> से अंतिम सेल पर; <span class="kbd">Ctrl</span>+<span class="kbd">G</span> से <em>Go To</em> बॉक्स खुलता है।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q13 MAIN INTERACTIVE EXCEL WINDOW ANATOMY -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Interactive MS Excel 2010 Window Anatomy &amp; Name Box Navigator</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Highlight window parts">
+            <button type="button" class="button button--secondary" onclick="q13Highlight('title')">1. Title Bar</button>
+            <button type="button" class="button button--secondary" onclick="q13Highlight('qat')">2. Quick Access Toolbar</button>
+            <button type="button" class="button button--secondary" onclick="q13Highlight('namebox')">3. Name Box</button>
+            <button type="button" class="button button--secondary" onclick="q13Highlight('formulabar')">4. Formula Bar</button>
+            <button type="button" class="button button--secondary" onclick="q13Highlight('statusbar')">5. Status Bar</button>
+            <button type="button" class="button button--excel" onclick="q13Jump('A1')">Ctrl + Home (A1)</button>
+            <button type="button" class="button button--secondary" onclick="q13Jump('D4')">Ctrl + End (D4)</button>
+            <button type="button" class="button button--secondary" onclick="q13Jump('C3')">Ctrl + G &rarr; C3</button>
+          </div>
+
+          <div class="excel-window">
+            <div class="excel-titlebar" id="q13-el-title">
+              <div class="excel-qat" id="q13-el-qat">
+                <button type="button" class="excel-qat-btn" title="Save" onclick="q13Highlight('qat')">Save</button>
+                <button type="button" class="excel-qat-btn" title="Undo" onclick="q13Highlight('qat')">Undo</button>
+                <button type="button" class="excel-qat-btn" title="Redo" onclick="q13Highlight('qat')">Redo</button>
+              </div>
+              <span>Book1 - Microsoft Excel</span>
+              <span>[ _ ] [ □ ] [ × ]</span>
+            </div>
+            <div class="excel-ribbon-tabs">
+              <span class="excel-tab-btn is-file">File</span>
+              <span class="excel-tab-btn is-active">Home</span>
+              <span class="excel-tab-btn">Insert</span>
+              <span class="excel-tab-btn">Page Layout</span>
+              <span class="excel-tab-btn">Formulas</span>
+              <span class="excel-tab-btn">View</span>
+            </div>
+            <div class="excel-formula-row">
+              <div class="excel-namebox" id="q13-el-namebox">
+                <input class="excel-namebox-input" id="q13-namebox-input" type="text" value="C3" aria-label="Name Box cell address" onchange="q13Jump(this.value)">
+              </div>
+              <div class="excel-fx">fx</div>
+              <div class="excel-formulabar" id="q13-el-formulabar">=B3+C2</div>
+            </div>
+            <div class="excel-grid-scroll">
+              <table class="excel-grid" id="q13-grid">
+                <thead>
+                  <tr>
+                    <th class="row-num"></th>
+                    <th id="q13-ch-A">A</th>
+                    <th id="q13-ch-B">B</th>
+                    <th id="q13-ch-C" class="is-col-active">C</th>
+                    <th id="q13-ch-D">D</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="row-num" id="q13-rh-1">1</td>
+                    <td class="cell is-header-cell" id="q13-c-A1" onclick="q13SelectCell('A1')">Item</td>
+                    <td class="cell is-header-cell" id="q13-c-B1" onclick="q13SelectCell('B1')">Term 1</td>
+                    <td class="cell is-header-cell" id="q13-c-C1" onclick="q13SelectCell('C1')">Term 2</td>
+                    <td class="cell is-header-cell" id="q13-c-D1" onclick="q13SelectCell('D1')">Total</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num" id="q13-rh-2">2</td>
+                    <td class="cell" id="q13-c-A2" onclick="q13SelectCell('A2')">Maths</td>
+                    <td class="cell is-num" id="q13-c-B2" onclick="q13SelectCell('B2')">42</td>
+                    <td class="cell is-num" id="q13-c-C2" onclick="q13SelectCell('C2')">45</td>
+                    <td class="cell is-num" id="q13-c-D2" onclick="q13SelectCell('D2')">87</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num is-row-active" id="q13-rh-3">3</td>
+                    <td class="cell" id="q13-c-A3" onclick="q13SelectCell('A3')">Science</td>
+                    <td class="cell is-num" id="q13-c-B3" onclick="q13SelectCell('B3')">38</td>
+                    <td class="cell is-num is-active" id="q13-c-C3" onclick="q13SelectCell('C3')">40</td>
+                    <td class="cell is-num" id="q13-c-D3" onclick="q13SelectCell('D3')">78</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num" id="q13-rh-4">4</td>
+                    <td class="cell" id="q13-c-A4" onclick="q13SelectCell('A4')">Computer</td>
+                    <td class="cell is-num" id="q13-c-B4" onclick="q13SelectCell('B4')">48</td>
+                    <td class="cell is-num" id="q13-c-C4" onclick="q13SelectCell('C4')">50</td>
+                    <td class="cell is-num" id="q13-c-D4" onclick="q13SelectCell('D4')">98</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="excel-statusbar" id="q13-el-statusbar">
+              <span>Ready • Click any cell or type A1..D4 in Name Box</span>
+              <span id="q13-status-stats">Average: 40 | Count: 1 | Sum: 40</span>
+            </div>
+          </div>
+
+          <div class="inset" id="q13-anatomy-info">
+            <strong>Click any numbered button above or any cell in the grid:</strong> Notice how clicking a cell updates both the <strong>Name Box</strong> (address) and the <strong>Formula Bar</strong> (actual value or formula)!
+          </div>
+        </div>
+      </div>
+
+      <!-- Q13 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q13 OR</span>
+            <div>
+              <h3>Save vs Save As, Close vs Exit &amp; Using the Fill Handle</h3>
+              <span class="muted">3 Marks • Book p. 119–122 | MG p. 7–9, 13</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q13-or" class="check-btn" onclick="toggleDone('q13-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question (OR):</strong> Differentiate between (a) <code>Save</code> and <code>Save As</code>, (b) Closing a Worksheet (<code>Ctrl+W</code>) and Exiting Excel (<code>Alt+F4</code>), and (c) Explain the use of the <strong>Fill Handle</strong>.</p>
+          <p class="hi hi-block"><strong>प्रश्न (अथवा):</strong> अंतर स्पष्ट कीजिए: (a) <code>Save</code> और <code>Save As</code>, (b) वर्कशीट बंद करना (<code>Ctrl+W</code>) और एक्सेल से बाहर निकलना (<code>Alt+F4</code>), तथा (c) <strong>फ़िल हैंडल (Fill Handle)</strong> का उपयोग समझाइए।</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="handbook-table">
+            <thead>
+              <tr>
+                <th>Pair / Topic</th>
+                <th>Simple English Difference</th>
+                <th>सरल हिन्दी अंतर</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Save</strong> (<span class="kbd">Ctrl</span>+<span class="kbd">S</span>) vs<br><strong>Save As</strong> (<span class="kbd">F12</span>)</td>
+                <td><strong>Save</strong> updates changes in the existing file. <strong>Save As</strong> saves a copy with a <em>new file name, location, or format</em>.</td>
+                <td class="hi"><strong>Save</strong> मौजूदा फ़ाइल में बदलाव सुरक्षित करता है। <strong>Save As</strong> उसी फ़ाइल की कॉपी <em>नए नाम या स्थान</em> पर सेव करता है।</td>
+              </tr>
+              <tr>
+                <td><strong>Close</strong> (<span class="kbd">Ctrl</span>+<span class="kbd">W</span>) vs<br><strong>Exit</strong> (<span class="kbd">Alt</span>+<span class="kbd">F4</span>)</td>
+                <td><strong>Close</strong> (<code>File &rarr; Close</code>) closes only the current workbook while Excel stays open. <strong>Exit</strong> (<code>File &rarr; Exit</code>) shuts down the entire MS Excel program.</td>
+                <td class="hi"><strong>Close</strong> से केवल खुली हुई वर्कबुक बंद होती है, एक्सेल खुला रहता है। <strong>Exit</strong> से पूरा एमएस एक्सेल प्रोग्राम बंद हो जाता है।</td>
+              </tr>
+              <tr>
+                <td><strong>Fill Handle (+)</strong></td>
+                <td>The tiny square at the bottom-right corner of the selected cell. Dragging it copies values/formulas or auto-fills series like <code>1, 2, 3…</code> or <code>Jan, Feb, Mar…</code>.</td>
+                <td class="hi">चुने हुए सेल के निचले-दाएँ कोने पर छोटा-सा चौकोर बिंदु। इसे खींचकर डेटा/फ़ॉर्मूला कॉपी होता है या <code>1, 2, 3…</code> / <code>Jan, Feb…</code> जैसी श्रृंखला अपने-आप भरती है।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Q13 OR FILL HANDLE PERMUTATIONS LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself: Fill Handle (+) Auto-Fill Permutations</span>
+            <div class="btn-row">
+              <button type="button" class="button button--excel" onclick="q13OrFill()">Drag Fill Handle Down</button>
+              <button type="button" class="button button--secondary" onclick="q13OrClear()">Clear Filled Cells</button>
+            </div>
+          </div>
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q13or-pattern">Choose Starting Pattern in A1 (or A1:A2)</label>
+              <select class="select-input" id="q13or-pattern" onchange="q13OrClear()">
+                <option value="nums">1, 2 (Linear Series: 1, 2, 3, 4, 5)</option>
+                <option value="months">Jan (Month Series: Jan, Feb, Mar, Apr, May)</option>
+                <option value="days">Monday (Weekday Series)</option>
+                <option value="single">100 (Single Number Copy: 100, 100, 100…)</option>
+                <option value="formula">=B1+C1 (Formula Copy: updates row numbers!)</option>
+              </select>
+            </div>
+          </div>
+          <div class="excel-grid-scroll">
+            <table class="excel-grid" style="max-width: 520px;">
+              <thead>
+                <tr><th class="row-num"></th><th>A (Auto-Filled)</th><th>Explanation</th></tr>
+              </thead>
+              <tbody id="q13or-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================= Q14 ========================= -->
+    <article class="question-block" id="q14">
+      <!-- Q14 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q14</span>
+            <div>
+              <h3>Wrap Text &amp; Fitting Long Text Inside a Single Cell</h3>
+              <span class="muted">3 Marks • Book p. 131–133 | MG p. 14</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q14-main" class="check-btn" onclick="toggleDone('q14-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question:</strong> What is <strong>Wrap Text</strong> in MS Excel? Write the steps to apply Wrap Text to a cell, and explain what happens to long text if the next cell is not empty.</p>
+          <p class="hi hi-block"><strong>प्रश्न:</strong> एमएस एक्सेल में <strong>Wrap Text</strong> क्या है? किसी सेल पर Wrap Text लागू करने के चरण लिखिए, और बताइए कि यदि बगल वाला सेल खाली न हो तो लंबे टेक्स्ट का क्या होता है?</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <ul>
+              <li><strong>Meaning:</strong> <strong>Wrap Text</strong> displays long text on <strong>multiple lines inside the same cell</strong> by increasing the row height automatically, without widening the column.</li>
+              <li><strong>What happens without Wrap Text:</strong> If the neighbouring right cell is empty, long text spills over; if the right cell contains data, the long text gets <strong>cut off (clipped)</strong> from view.</li>
+              <li><strong>Steps to Apply:</strong> (1) Select the cell(s) &rarr; (2) Click the <strong>Home</strong> tab &rarr; (3) In the <strong>Alignment</strong> group, click <strong>Wrap Text</strong>.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>अर्थ:</strong> <strong>Wrap Text</strong> लंबे टेक्स्ट को कॉलम की चौड़ाई बढ़ाए बिना <strong>उसी सेल के अंदर कई पंक्तियों में</strong> दिखाता है (रो की ऊँचाई अपने-आप बढ़ जाती है)।</li>
+              <li><strong>बिना Wrap Text के क्या होता है:</strong> यदि बगल वाला सेल खाली है तो टेक्स्ट बाहर फैल जाता है; यदि बगल वाले सेल में कोई डेटा है तो लंबा टेक्स्ट <strong>कटा हुआ (Hidden/Clipped)</strong> दिखता है।</li>
+              <li><strong>लागू करने के चरण:</strong> (1) सेल चुनें &rarr; (2) <strong>Home</strong> टैब पर जाएँ &rarr; (3) <strong>Alignment</strong> ग्रुप में <strong>Wrap Text</strong> बटन दबाएँ।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q14 MAIN WRAP TEXT LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself Lab: Wrap Text &amp; Neighbour Cell Spillover</span>
+          </div>
+          <div class="excel-window">
+            <div class="excel-ribbon-tabs">
+              <span class="excel-tab-btn is-active">Home</span>
+              <span class="excel-tab-btn">Insert</span>
+            </div>
+            <div class="excel-ribbon-strip">
+              <div class="excel-ribbon-group">
+                <strong>Alignment Group:</strong>
+                <button type="button" id="q14-wrap-btn" class="button button--secondary" onclick="q14ToggleWrap()">Wrap Text: OFF</button>
+              </div>
+              <div class="excel-ribbon-group">
+                <strong>Cell C2 Status:</strong>
+                <button type="button" id="q14-c2-btn" class="button button--secondary" onclick="q14ToggleC2()">Put Data in C2 (“40 Marks”)</button>
+              </div>
+            </div>
+            <div style="padding: var(--space-md);">
+              <table class="wrap-demo-table">
+                <thead>
+                  <tr>
+                    <th style="width: 44px;"></th>
+                    <th style="width: 170px;">A</th>
+                    <th style="width: 160px;">B (Width Fixed)</th>
+                    <th style="width: 130px;">C</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th style="text-align:center;">1</th>
+                    <td>Subject</td>
+                    <td>Topic Name</td>
+                    <td>Marks</td>
+                  </tr>
+                  <tr>
+                    <th style="text-align:center;">2</th>
+                    <td>CS-204</td>
+                    <td id="q14-cell-b2" class="wrap-cell-spill" style="outline: 2px solid var(--excel-select-ring);">HPBOSE Class 10 Unit 4 Spreadsheet</td>
+                    <td id="q14-cell-c2"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="inset" id="q14-wrap-explain">
+            <strong>Current State (Wrap OFF, C2 Empty):</strong> Text in B2 spills visually across the border into C2. Click <strong>Put Data in C2</strong> to see how B2 gets cut off, then click <strong>Wrap Text</strong> to fix it cleanly!
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q14 OR</span>
+            <div>
+              <h3>3 Ways to Edit Existing Cell Data &amp; Backspace vs Delete</h3>
+              <span class="muted">3 Marks • Book p. 117–118 | MG p. 7</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q14-or" class="check-btn" onclick="toggleDone('q14-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question (OR):</strong> Explain three different ways to edit existing data in an MS Excel cell. How is <code>Backspace</code> different from the <code>Delete</code> key?</p>
+          <p class="hi hi-block"><strong>प्रश्न (अथवा):</strong> एमएस एक्सेल सेल में मौजूद डेटा को संपादित (Edit) करने के तीन अलग-अलग तरीके समझाइए। <code>Backspace</code> कुंजी, <code>Delete</code> कुंजी से किस प्रकार भिन्न है?</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <p><strong>Three Ways to Edit an Existing Cell:</strong></p>
+            <ol>
+              <li>Select the cell and press the <span class="kbd">F2</span> key (opens Edit Mode at the end of text).</li>
+              <li><strong>Double-click</strong> directly inside the cell.</li>
+              <li>Select the cell and click inside the <strong>Formula Bar</strong> at the top to edit.</li>
+            </ol>
+            <p><strong>Backspace vs Delete Key:</strong></p>
+            <ul>
+              <li><strong>Backspace:</strong> While editing inside a cell, it erases <strong>one character at a time</strong> to the left of the cursor. (On a selected cell without F2, it clears and starts typing mode.)</li>
+              <li><strong>Delete:</strong> On a selected cell, it clears the <strong>entire cell content at once</strong> without opening Edit Mode.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <p class="hi"><strong>सेल संपादित (Edit) करने के 3 तरीके:</strong></p>
+            <ol class="hi">
+              <li>सेल चुनकर कीबोर्ड पर <span class="kbd">F2</span> कुंजी दबाएँ।</li>
+              <li>सेल पर माउस से <strong>डबल-क्लिक (Double-click)</strong> करें।</li>
+              <li>सेल चुनकर ऊपर <strong>Formula Bar</strong> में क्लिक करके बदलाव करें।</li>
+            </ol>
+            <p class="hi"><strong>Backspace बनाम Delete कुंजी:</strong></p>
+            <ul class="hi">
+              <li><strong>Backspace:</strong> संपादन मोड में एक बार में <strong>एक अक्षर (character)</strong> बाईं ओर से मिटाता है।</li>
+              <li><strong>Delete:</strong> चुने हुए पूरे सेल का <strong>सारा डेटा एक साथ साफ़</strong> कर देता है।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q14 OR CELL EDITING LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself Lab: F2 / Double-Click / Formula Bar &amp; Backspace vs Delete</span>
+            <button type="button" class="button button--secondary" onclick="q14OrReset()">Restore “Computer”</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="button button--excel" onclick="q14OrStartEdit('F2')">1. Press F2 (Edit Mode)</button>
+            <button type="button" class="button button--secondary" onclick="q14OrStartEdit('Double-Click')">2. Double-Click B4</button>
+            <button type="button" class="button button--secondary" onclick="q14OrStartEdit('Formula Bar')">3. Click Formula Bar</button>
+            <button type="button" class="button button--secondary" onclick="q14OrBackspace()">Press Backspace (&larr;)</button>
+            <button type="button" class="button button--secondary" onclick="q14OrDelete()">Press Delete Key</button>
+          </div>
+
+          <div class="excel-window">
+            <div class="excel-formula-row">
+              <div class="excel-namebox">B4</div>
+              <div class="excel-fx">fx</div>
+              <div class="excel-formulabar" id="q14or-fx">Computer</div>
+            </div>
+            <div class="excel-grid-scroll">
+              <table class="excel-grid" style="max-width: 440px;">
+                <thead><tr><th class="row-num"></th><th>A</th><th class="is-col-active">B</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="row-num is-row-active">4</td>
+                    <td class="cell">Subject</td>
+                    <td class="cell is-active" id="q14or-cell" ondblclick="q14OrStartEdit('Double-Click')">Computer</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="excel-statusbar">
+              <span id="q14or-mode-badge">Mode: Ready (Not Editing)</span>
+              <span>Double-click B4 or use buttons above</span>
+            </div>
+          </div>
+          <div class="inset" id="q14or-feedback">
+            Click <strong>Press Backspace</strong> (erases one letter: <code>Compute</code>) vs <strong>Press Delete Key</strong> (wipes the entire cell at once!).
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================= Q15 ========================= -->
+    <article class="question-block" id="q15">
+      <!-- Q15 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q15</span>
+            <div>
+              <h3>Assertion–Reason: Electronic Spreadsheet vs Paper &amp; Calculator</h3>
+              <span class="muted">3 Marks • Book p. 110, 112 | MG p. 3–4</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q15-main" class="check-btn" onclick="toggleDone('q15-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question:</strong> Choose: (A) Both A &amp; R true and R explains A; (B) Both true but R does not explain A; (C) A true, R false; (D) A false, R true. Justify briefly.<br>
+          <strong>Assertion (A):</strong> With an electronic spreadsheet like MS Excel, users do not need paper, pen, eraser, or a manual calculator for tabular calculations.<br>
+          <strong>Reason (R):</strong> MS Excel automatically computes mathematical, statistical, and financial formulas with high accuracy and updates answers when numbers change.</p>
+          <p class="hi hi-block"><strong>प्रश्न (कथन–कारण):</strong><br>
+          <strong>कथन (A):</strong> एमएस एक्सेल जैसी इलेक्ट्रॉनिक स्प्रेडशीट में तालिका गणना के लिए कागज़, पेन, रबर या अलग कैलकुलेटर की आवश्यकता नहीं होती।<br>
+          <strong>कारण (R):</strong> एमएस एक्सेल गणितीय, सांख्यिकीय और वित्तीय फ़ॉर्मूलों की गणना उच्च सटीकता से अपने-आप करता है और मान बदलने पर उत्तर स्वतः अपडेट करता है।</p>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Test Yourself First: Which Option (A, B, C, or D) Is Correct?</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="button button--secondary" onclick="q15Check('main', 'A')">Option (A)</button>
+            <button type="button" class="button button--secondary" onclick="q15Check('main', 'B')">Option (B)</button>
+            <button type="button" class="button button--secondary" onclick="q15Check('main', 'C')">Option (C)</button>
+            <button type="button" class="button button--secondary" onclick="q15Check('main', 'D')">Option (D)</button>
+          </div>
+          <div class="inset" id="q15-main-feedback">
+            Select an option above to check your logic and view the 3-mark justification.
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Exam-Ready Justification (English)</span>
+            <p><strong>Correct Option: (A) Both A and R are true, and R is the correct explanation of A.</strong></p>
+            <p>Because MS Excel calculates mathematical, statistical, and financial formulas automatically with high accuracy (R), users do not need paper, pen, eraser, or a manual calculator (A).</p>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">परीक्षा हेतु उत्तर (हिन्दी)</span>
+            <p class="hi"><strong>सही विकल्प: (A) दोनों A और R सत्य हैं तथा R, A की सही व्याख्या है।</strong></p>
+            <p class="hi">चूँकि एमएस एक्सेल गणितीय, सांख्यिकीय और वित्तीय फ़ॉर्मूले उच्च सटीकता के साथ अपने-आप हल करता है (R), इसलिए उपयोगकर्ता को कागज़, पेन, रबर या कैलकुलेटर की ज़रूरत नहीं पड़ती (A)।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q15 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q15 OR</span>
+            <div>
+              <h3>Assertion–Reason: Exiting Excel &amp; The Confirm Save Dialog Box</h3>
+              <span class="muted">3 Marks • Book p. 122 | MG p. 8</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q15-or" class="check-btn" onclick="toggleDone('q15-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question (OR):</strong><br>
+          <strong>Assertion (A):</strong> Clicking <code>File &rarr; Exit</code> or pressing <span class="kbd">Alt</span> + <span class="kbd">F4</span> always saves your workbook silently without prompting.<br>
+          <strong>Reason (R):</strong> If a workbook has unsaved edits, MS Excel displays a <em>Confirm Save</em> dialog box asking <strong>Save</strong>, <strong>Don't Save</strong>, or <strong>Cancel</strong>.</p>
+          <p class="hi hi-block"><strong>प्रश्न (अथवा):</strong><br>
+          <strong>कथन (A):</strong> <code>File &rarr; Exit</code> पर क्लिक करने या <code>Alt + F4</code> दबाने से वर्कबुक बिना पूछे चुपचाप सहेजी जाती है।<br>
+          <strong>कारण (R):</strong> यदि वर्कबुक में बिना सहेजे बदलाव हैं, तो एक्सेल Save, Don't Save या Cancel पूछने वाला संवाद बॉक्स दिखाता है।</p>
+        </div>
+
+        <!-- Q15 OR INTERACTIVE CONFIRM SAVE DIALOG -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself: Simulate Alt + F4 / File &rarr; Exit &amp; Check Option (A–D)</span>
+          </div>
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q15or-dirty">Workbook Status</label>
+              <select class="select-input" id="q15or-dirty" onchange="q15OrResetDialog()">
+                <option value="unsaved">Has Unsaved Edits (e.g., typed new marks)</option>
+                <option value="saved">Already Saved (No new edits)</option>
+              </select>
+            </div>
+            <button type="button" class="button button--excel" onclick="q15OrTriggerExit()">Click File &rarr; Exit / Alt + F4</button>
+          </div>
+
+          <div id="q15or-dialog-area" style="display:none;">
+            <div class="excel-dialog">
+              <div class="excel-dialog-title">
+                <span>Microsoft Excel</span>
+                <span>[ × ]</span>
+              </div>
+              <div class="excel-dialog-body">
+                <div class="warn-badge">!</div>
+                <div>
+                  <strong>Do you want to save the changes you made to ‘Book1’?</strong>
+                  <p class="muted" style="margin-top: var(--space-xs);">Excel pauses and asks before closing so your work is never lost accidentally.</p>
+                </div>
+              </div>
+              <div class="excel-dialog-actions">
+                <button type="button" class="button" onclick="q15OrDialogChoice('Save')">Save</button>
+                <button type="button" class="button button--secondary" onclick="q15OrDialogChoice('Don’t Save')">Don't Save</button>
+                <button type="button" class="button button--secondary" onclick="q15OrDialogChoice('Cancel')">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inset" id="q15or-exit-status">
+            Click <strong>File &rarr; Exit / Alt + F4</strong> above to watch what Excel actually does when unsaved edits exist.
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="button button--secondary" onclick="q15Check('or', 'A')">Option (A)</button>
+            <button type="button" class="button button--secondary" onclick="q15Check('or', 'B')">Option (B)</button>
+            <button type="button" class="button button--secondary" onclick="q15Check('or', 'C')">Option (C)</button>
+            <button type="button" class="button button--secondary" onclick="q15Check('or', 'D')">Option (D)</button>
+          </div>
+          <div class="inset" id="q15-or-feedback">
+            Choose the correct Assertion–Reason option (A, B, C, or D).
+          </div>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Exam-Ready Justification (English)</span>
+            <p><strong>Correct Option: (D) A is false, but R is true.</strong></p>
+            <p>Assertion (A) is false because Excel never saves silently on exit when changes are unsaved. Reason (R) is true because Excel opens the Confirm Save dialog with <em>Save</em>, <em>Don't Save</em>, and <em>Cancel</em>.</p>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">परीक्षा हेतु उत्तर (हिन्दी)</span>
+            <p class="hi"><strong>सही विकल्प: (D) A असत्य है, परंतु R सत्य है।</strong></p>
+            <p class="hi">कथन (A) गलत है क्योंकि एक्सेल बंद होते समय बिना पूछे फ़ाइल सेव नहीं करता। कारण (R) सही है क्योंकि वह <strong>Confirm Save</strong> बॉक्स में <em>Save, Don't Save</em> या <em>Cancel</em> पूछता है।</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================= Q16 ========================= -->
+    <article class="question-block" id="q16">
+      <!-- Q16 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q16</span>
+            <div>
+              <h3>Two Methods to Open MS Excel (Start Menu &amp; Search Box)</h3>
+              <span class="muted">3 Marks • Book p. 110–111 | MG p. 3</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q16-main" class="check-btn" onclick="toggleDone('q16-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question:</strong> Write the step-by-step procedure to open MS Excel using two different methods (Start Menu path and Search Box).</p>
+          <p class="hi hi-block"><strong>प्रश्न:</strong> दो अलग-अलग तरीकों (Start मेनू पथ और Search बॉक्स) का उपयोग करके एमएस एक्सेल खोलने की चरणबद्ध प्रक्रिया लिखिए।</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <p><strong>Method 1: Start Menu Path (1.5 Marks)</strong></p>
+            <ol>
+              <li>Click the <strong>Start</strong> button at the bottom-left corner of the desktop.</li>
+              <li>Click <strong>All Programs</strong>.</li>
+              <li>Click the <strong>Microsoft Office</strong> folder.</li>
+              <li>Click <strong>Microsoft Excel 2010</strong> to open it.</li>
+            </ol>
+            <p><strong>Method 2: Search Box Method (1.5 Marks)</strong></p>
+            <ol>
+              <li>Click the <strong>Start</strong> button (or press the <span class="kbd">Windows</span> key).</li>
+              <li>Click inside the <strong>Search programs and files</strong> box and type <code>Excel</code>.</li>
+              <li>Click <strong>Microsoft Excel 2010</strong> from the results (or press <span class="kbd">Enter</span>).</li>
+            </ol>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <p class="hi"><strong>विधि 1: Start मेनू पथ (1.5 अंक)</strong></p>
+            <ol class="hi">
+              <li>डेस्कटॉप के निचले-बाएँ कोने में <strong>Start</strong> बटन पर क्लिक करें।</li>
+              <li><strong>All Programs</strong> चुनें।</li>
+              <li><strong>Microsoft Office</strong> फ़ोल्डर खोलें।</li>
+              <li><strong>Microsoft Excel 2010</strong> पर क्लिक करें।</li>
+            </ol>
+            <p class="hi"><strong>विधि 2: Search बॉक्स द्वारा (1.5 अंक)</strong></p>
+            <ol class="hi">
+              <li><strong>Start</strong> बटन दबाएँ (या कीबोर्ड पर <span class="kbd">Windows</span> कुंजी दबाएँ)।</li>
+              <li>सर्च बॉक्स में <code>Excel</code> टाइप करें।</li>
+              <li>परिणामों में <strong>Microsoft Excel 2010</strong> पर क्लिक करें (या <span class="kbd">Enter</span> दबाएँ)।</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Q16 MAIN INTERACTIVE START MENU WALKTHROUGH -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Step-Through Mockup: Start Menu vs Search Box</span>
+            <div class="btn-row">
+              <button type="button" class="button" onclick="q16SetMode('menu')">Method 1: Start Menu</button>
+              <button type="button" class="button button--secondary" onclick="q16SetMode('search')">Method 2: Search Box</button>
+              <button type="button" class="button button--excel" onclick="q16NextStep()">Next Step &rarr;</button>
+            </div>
+          </div>
+          <div class="win-menu" id="q16-win-menu">
+            <!-- Populated by JS -->
+          </div>
+          <div class="inset" id="q16-step-note">
+            Click <strong>Next Step &rarr;</strong> to walk through opening MS Excel 2010 step by step.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q16 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q16 OR</span>
+            <div>
+              <h3>Print Preview, Printing Specific Pages (1 to 3) &amp; Collate</h3>
+              <span class="muted">3 Marks • Book p. 123 | MG p. 8</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q16-or" class="check-btn" onclick="toggleDone('q16-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Question (OR):</strong> Write the steps to preview and print specific pages (e.g., pages 1 to 3) of a worksheet in MS Excel, explaining the <strong>Collate</strong> option.</p>
+          <p class="hi hi-block"><strong>प्रश्न (अथवा):</strong> एमएस एक्सेल में वर्कशीट के विशिष्ट पृष्ठों (जैसे पृष्ठ 1 से 3) का प्रिंट प्रीव्यू देखने और प्रिंट करने के चरण लिखिए तथा <strong>Collate</strong> विकल्प समझाइए।</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Answer</span>
+            <ol>
+              <li>Click <code>File &rarr; Print</code> (or press <span class="kbd">Ctrl</span> + <span class="kbd">P</span>) to see the live <strong>Print Preview</strong> on the right.</li>
+              <li>Under <strong>Settings</strong>, enter <strong>Pages:</strong> <code>1</code> to <code>3</code> (and set desired <strong>Copies</strong>).</li>
+              <li>Choose <strong>Collated</strong> or <strong>Uncollated</strong>, then click <strong>Print</strong>.</li>
+            </ol>
+            <p><strong>What Collate Means (for 2 copies of pages 1–3):</strong></p>
+            <ul>
+              <li><strong>Collated (<code>1, 2, 3 | 1, 2, 3</code>):</strong> Prints one complete set first, then the second complete set.</li>
+              <li><strong>Uncollated (<code>1, 1 | 2, 2 | 3, 3</code>):</strong> Prints all copies of page 1 first, then all copies of page 2, then page 3.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ol class="hi">
+              <li><code>File &rarr; Print</code> पर क्लिक करें (या <span class="kbd">Ctrl</span> + <span class="kbd">P</span> दबाएँ) — दाईं ओर <strong>Print Preview</strong> दिखेगा।</li>
+              <li><strong>Pages</strong> बॉक्स में <code>1</code> से <code>3</code> लिखें और <strong>Copies</strong> की संख्या चुनें।</li>
+              <li><strong>Collated</strong> या <strong>Uncollated</strong> चुनकर <strong>Print</strong> बटन दबाएँ।</li>
+            </ol>
+            <p class="hi"><strong>Collate का अर्थ (यदि पेज 1–3 की 2 प्रतियाँ प्रिंट करनी हों):</strong></p>
+            <ul class="hi">
+              <li><strong>Collated (<code>1, 2, 3 | 1, 2, 3</code>):</strong> पहले पूरा एक सेट (पेज 1, 2, 3) निकलता है, फिर दूसरा पूरा सेट।</li>
+              <li><strong>Uncollated (<code>1, 1 | 2, 2 | 3, 3</code>):</strong> पहले पेज 1 की दोनों प्रतियाँ, फिर पेज 2 की, फिर पेज 3 की निकलती हैं।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q16 OR PRINT & COLLATE PERMUTATION SIMULATOR -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Try-It-Yourself Lab: Print Settings &amp; Collate Paper Output Simulator</span>
+          </div>
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q16or-from">Pages From</label>
+              <input class="text-input" id="q16or-from" type="number" min="1" max="5" value="1" style="width:84px" oninput="q16OrRender()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q16or-to">To</label>
+              <input class="text-input" id="q16or-to" type="number" min="1" max="5" value="3" style="width:84px" oninput="q16OrRender()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q16or-copies">Copies</label>
+              <select class="select-input" id="q16or-copies" onchange="q16OrRender()">
+                <option value="2" selected>2 Copies</option>
+                <option value="3">3 Copies</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q16or-collate">Collate Option</label>
+              <select class="select-input" id="q16or-collate" onchange="q16OrRender()">
+                <option value="collated">Collated (1, 2, 3 | 1, 2, 3)</option>
+                <option value="uncollated">Uncollated (1, 1 | 2, 2 | 3, 3)</option>
+              </select>
+            </div>
+          </div>
+          <div class="inset" id="q16or-summary"></div>
+          <div class="paper-stack" id="q16or-papers"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==========================================================
+         SECTION D: CASE-STUDY QUESTIONS (Q17 - Q18)
+         ========================================================== -->
+    <section class="section-banner" id="section-d">
+      <span class="status-tag">Section D • 2 Case Studies × 5 Marks = 10 Marks</span>
+      <h2>Case-Study Based Long Answers (Q17–Q18) | खंड D — केस-स्टडी प्रश्न</h2>
+      <p class="muted">Real-life school, office, and household Excel tasks—test every formula, shortcut, and error trigger interactively.</p>
+    </section>
+
+    <!-- ========================= Q17 ========================= -->
+    <article class="question-block" id="q17">
+      <!-- Q17 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q17</span>
+            <div>
+              <h3>Case Study: School Clerk’s Daily Attendance Register (45 Students)</h3>
+              <span class="muted">5 Marks • Book p. 117–122, 143 | MG p. 7–8, 24</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q17-main" class="check-btn" onclick="toggleDone('q17-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Case Study:</strong> A school clerk maintains a daily Attendance Register in MS Excel. The sheet contains <em>Roll No.</em>, <em>Student Name</em>, <em>Days Present</em>, and <em>Days Absent</em> for 45 students (out of 25 working days in the month). Answer:<br>
+          (a) Write the formula to calculate <em>Days Absent</em> in D2 if Days Present is in C2. How can the clerk count how many numeric attendance entries exist in C2:C46? (2M)<br>
+          (b) Which shortcut key combination saves the Attendance Register file? (1.5M)<br>
+          (c) How will the clerk close the worksheet/workbook without closing Excel, vs closing MS Excel completely? (1.5M)</p>
+          <p class="hi hi-block"><strong>केस स्टडी:</strong> एक स्कूल क्लर्क एमएस एक्सेल में 45 छात्रों का दैनिक हाज़िरी रजिस्टर बनाता है जिसमें <em>Roll No., Student Name, Days Present</em> और <em>Days Absent</em> (कुल 25 कार्य दिवसों में से) दर्ज हैं। उत्तर दें:<br>
+          (क) यदि Days Present सेल C2 में है, तो D2 में Days Absent निकालने का फ़ॉर्मूला लिखें और संख्यात्मक प्रविष्टियाँ गिनने का फ़ंक्शन बताएँ।<br>
+          (ख) फ़ाइल सेव करने के लिए कौन-सी शॉर्टकट कुंजी उपयोग होगी?<br>
+          (ग) क्लर्क केवल वर्कबुक कैसे बंद करेगा और पूरा एमएस एक्सेल कैसे बंद करेगा?</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Solution</span>
+            <ul>
+              <li><strong>(a) Days Absent &amp; Counting Numbers:</strong> Formula in D2: <code>=25-C2</code> (Total Working Days minus Days Present), then drag the Fill Handle down to D46. Function to count numeric cells: <code>=COUNT(C2:C46)</code> (note: <code>COUNT()</code> counts only numbers and skips text names!).</li>
+              <li><strong>(b) Save Shortcut:</strong> Press <span class="kbd">Ctrl</span> + <span class="kbd">S</span> (or click the Save button on the Quick Access Toolbar).</li>
+              <li><strong>(c) Closing Worksheet vs Excel:</strong> To close only the workbook while keeping Excel open, click <code>File &rarr; Close</code> or press <span class="kbd">Ctrl</span> + <span class="kbd">W</span>. To exit MS Excel completely, click <code>File &rarr; Exit</code> or press <span class="kbd">Alt</span> + <span class="kbd">F4</span>.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>(क) अनुपस्थिति फ़ॉर्मूला व गिनती:</strong> D2 में फ़ॉर्मूला: <code>=25-C2</code> (कुल कार्य दिवस घटा उपस्थित दिन)। संख्या वाले सेल गिनने का फ़ंक्शन: <code>=COUNT(C2:C46)</code>।</li>
+              <li><strong>(ख) सेव शॉर्टकट:</strong> <span class="kbd">Ctrl</span> + <span class="kbd">S</span> दबाएँ।</li>
+              <li><strong>(ग) वर्कबुक बंद करना बनाम एक्सेल बंद करना:</strong> केवल वर्कबुक बंद करने के लिए <code>File &rarr; Close</code> या <span class="kbd">Ctrl</span> + <span class="kbd">W</span>; पूरा एमएस एक्सेल बंद करने के लिए <code>File &rarr; Exit</code> या <span class="kbd">Alt</span> + <span class="kbd">F4</span> दबाएँ।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q17 MAIN INTERACTIVE ATTENDANCE REGISTER -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Interactive Case Study: Attendance Register (Edit Days Present &amp; Test Functions)</span>
+            <div class="btn-row">
+              <button type="button" class="button button--excel" onclick="q17Action('save')">Ctrl + S (Save)</button>
+              <button type="button" class="button button--secondary" onclick="q17Action('count')">Test =COUNT(C2:C6)</button>
+              <button type="button" class="button button--secondary" onclick="q17Action('countName')">Test =COUNT(B2:B6) on Names!</button>
+              <button type="button" class="button button--secondary" onclick="q17Action('close')">Ctrl + W vs Alt + F4</button>
+            </div>
+          </div>
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q17-total-days">Total Working Days in Month</label>
+              <input class="text-input" id="q17-total-days" type="number" min="1" max="31" value="25" style="width:110px" oninput="q17Recalc()">
+            </div>
+          </div>
+          <div class="excel-window">
+            <div class="excel-titlebar">
+              <span>Attendance_Register_45_Students.xlsx - Microsoft Excel</span>
+              <span id="q17-save-badge">Saved</span>
+            </div>
+            <div class="excel-formula-row">
+              <div class="excel-namebox">D2</div>
+              <div class="excel-fx">fx</div>
+              <div class="excel-formulabar" id="q17-fx">=25-C2</div>
+            </div>
+            <div class="excel-grid-scroll">
+              <table class="excel-grid">
+                <thead>
+                  <tr><th class="row-num"></th><th>A (Roll No.)</th><th>B (Student Name)</th><th>C (Days Present)</th><th class="is-col-active">D (Days Absent)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="row-num">1</td>
+                    <td class="cell is-header-cell">Roll No.</td>
+                    <td class="cell is-header-cell">Student Name</td>
+                    <td class="cell is-header-cell">Days Present</td>
+                    <td class="cell is-header-cell">Days Absent</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num is-row-active">2</td>
+                    <td class="cell is-num">101</td>
+                    <td class="cell">Aarav Thakur</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17-p2" type="number" min="0" max="31" value="22" aria-label="Aarav Days Present" oninput="q17Recalc()"></td>
+                    <td class="cell is-num is-active" id="q17-a2">3</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">3</td>
+                    <td class="cell is-num">102</td>
+                    <td class="cell">Priya Sharma</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17-p3" type="number" min="0" max="31" value="25" aria-label="Priya Days Present" oninput="q17Recalc()"></td>
+                    <td class="cell is-num" id="q17-a3">0</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">4</td>
+                    <td class="cell is-num">103</td>
+                    <td class="cell">Rohan Verma</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17-p4" type="number" min="0" max="31" value="19" aria-label="Rohan Days Present" oninput="q17Recalc()"></td>
+                    <td class="cell is-num" id="q17-a4">6</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">5</td>
+                    <td class="cell is-num">104</td>
+                    <td class="cell">Simran Kaur</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17-p5" type="number" min="0" max="31" value="24" aria-label="Simran Days Present" oninput="q17Recalc()"></td>
+                    <td class="cell is-num" id="q17-a5">1</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">6</td>
+                    <td class="cell is-num">105</td>
+                    <td class="cell">Vikram Negi</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17-p6" type="number" min="0" max="31" value="20" aria-label="Vikram Days Present" oninput="q17Recalc()"></td>
+                    <td class="cell is-num" id="q17-a6">5</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="excel-statusbar">
+              <span id="q17-status-msg">Showing first 5 of 45 rows</span>
+              <span id="q17-status-sum">Sum Present: 110 | Count: 5</span>
+            </div>
+          </div>
+          <div class="inset" id="q17-feedback">
+            Change any student’s <strong>Days Present</strong> above to see <code>=TotalDays - DaysPresent</code> update automatically!
+          </div>
+        </div>
+      </div>
+
+      <!-- Q17 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q17 OR</span>
+            <div>
+              <h3>Case Study: Office Electricity Bill Automatic Calculation</h3>
+              <span class="muted">5 Marks • Book p. 136–140 | MG p. 18–20</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q17-or" class="check-btn" onclick="toggleDone('q17-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Case Study (OR):</strong> An office prepares monthly Electricity Bills in MS Excel with columns: <em>Customer Name (Col A)</em>, <em>Units Consumed (Col B)</em>, <em>Rate per Unit (Col C)</em>, and <em>Total Bill (Col D)</em>. Answer:<br>
+          (a) Write the formula in cell D2 to calculate the Total Bill automatically. (2M)<br>
+          (b) How can the clerk copy this formula to D3:D5 quickly, and what referencing type makes B2*C2 change to B3*C3? (2M)<br>
+          (c) Which function in D6 gives the Grand Total of all customer bills? (1M)</p>
+          <p class="hi hi-block"><strong>केस स्टडी (अथवा):</strong> एक कार्यालय एक्सेल में बिजली के बिल बनाता है जिसमें <em>Customer Name (A), Units Consumed (B), Rate per Unit (C)</em> और <em>Total Bill (D)</em> हैं। उत्तर दें:<br>
+          (क) D2 में कुल बिल की स्वचालित गणना का फ़ॉर्मूला लिखें।<br>
+          (ख) फ़ॉर्मूले को D3:D5 तक तेज़ी से कैसे कॉपी करेंगे और कौन-सी रेफरेंसिंग <code>=B2*C2</code> को <code>=B3*C3</code> में बदलती है?<br>
+          (ग) D6 में सभी बिलों का कुल योग निकालने का फ़ंक्शन लिखें।</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Solution</span>
+            <ul>
+              <li><strong>(a) Formula in D2:</strong> <code>=B2*C2</code> (multiplies Units Consumed by Rate per Unit).</li>
+              <li><strong>(b) Quick Copy &amp; Referencing Type:</strong> Drag the <strong>Fill Handle (+)</strong> from D2 down to D5 (or select D2:D5 and press <span class="kbd">Ctrl</span>+<span class="kbd">D</span>). Because Excel uses <strong>Relative Reference</strong> by default, <code>=B2*C2</code> automatically becomes <code>=B3*C3</code>, <code>=B4*C4</code>, etc.</li>
+              <li><strong>(c) Grand Total Function:</strong> <code>=SUM(D2:D5)</code> (or click <strong>AutoSum (Σ)</strong>).</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>(क) D2 में फ़ॉर्मूला:</strong> <code>=B2*C2</code> (खपत यूनिट × प्रति यूनिट दर)।</li>
+              <li><strong>(ख) तेज़ कॉपी व रेफरेंसिंग:</strong> D2 के <strong>Fill Handle (+)</strong> को नीचे D5 तक खींचें। डिफ़ॉल्ट <strong>Relative Reference</strong> के कारण फ़ॉर्मूला अपने-आप <code>=B3*C3</code>, <code>=B4*C4</code> बन जाता है।</li>
+              <li><strong>(ग) महायोग फ़ंक्शन:</strong> <code>=SUM(D2:D5)</code> (या <strong>AutoSum Σ</strong> बटन)।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q17 OR ELECTRICITY BILL LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Interactive Case Study: Office Electricity Bill Sheet</span>
+            <div class="btn-row">
+              <button type="button" class="button button--excel" onclick="q17OrFill()">Fill Formula =B2*C2 Down + AutoSum</button>
+              <button type="button" class="button button--secondary" onclick="q17OrReset()">Reset Bill Table</button>
+            </div>
+          </div>
+          <div class="excel-window">
+            <div class="excel-titlebar">
+              <span>Electricity_Bills.xlsx - Microsoft Excel</span>
+              <span>Relative Reference: =B2*C2 &rarr; =B3*C3</span>
+            </div>
+            <div class="excel-grid-scroll">
+              <table class="excel-grid">
+                <thead>
+                  <tr><th class="row-num"></th><th>A (Customer)</th><th>B (Units)</th><th>C (Rate ₹)</th><th class="is-col-active">D (Total Bill ₹)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="row-num">1</td>
+                    <td class="cell is-header-cell">Customer Name</td>
+                    <td class="cell is-header-cell">Units Consumed</td>
+                    <td class="cell is-header-cell">Rate (₹)</td>
+                    <td class="cell is-header-cell">Total Bill (₹)</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">2</td>
+                    <td class="cell">Meena Devi</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17or-u2" type="number" min="0" value="120" aria-label="Meena Units" oninput="q17OrRecalc()"></td>
+                    <td class="cell"><input class="excel-cell-input" id="q17or-r2" type="number" min="0" value="6" aria-label="Meena Rate" oninput="q17OrRecalc()"></td>
+                    <td class="cell is-num is-active" id="q17or-t2">720</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">3</td>
+                    <td class="cell">Suresh Kumar</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17or-u3" type="number" min="0" value="200" aria-label="Suresh Units" oninput="q17OrRecalc()"></td>
+                    <td class="cell"><input class="excel-cell-input" id="q17or-r3" type="number" min="0" value="6" aria-label="Suresh Rate" oninput="q17OrRecalc()"></td>
+                    <td class="cell is-num" id="q17or-t3">—</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">4</td>
+                    <td class="cell">Anita Verma</td>
+                    <td class="cell"><input class="excel-cell-input" id="q17or-u4" type="number" min="0" value="85" aria-label="Anita Units" oninput="q17OrRecalc()"></td>
+                    <td class="cell"><input class="excel-cell-input" id="q17or-r4" type="number" min="0" value="5" aria-label="Anita Rate" oninput="q17OrRecalc()"></td>
+                    <td class="cell is-num" id="q17or-t4">—</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">5</td>
+                    <td class="cell is-header-cell">Grand Total</td>
+                    <td class="cell"></td>
+                    <td class="cell is-header-cell">=SUM(D2:D4)</td>
+                    <td class="cell is-num is-header-cell" id="q17or-sum">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="inset" id="q17or-feedback">
+            Notice D2 already has <code>=B2*C2</code> (720). Click <strong>Fill Formula =B2*C2 Down + AutoSum</strong> to watch Relative Referencing calculate D3, D4, and Grand Total D5!
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================= Q18 ========================= -->
+    <article class="question-block" id="q18">
+      <!-- Q18 MAIN -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge">Q18</span>
+            <div>
+              <h3>Case Study: Riya’s Monthly Household Budget &amp; #DIV/0! Error</h3>
+              <span class="muted">5 Marks • Book p. 117–119, 138–139 | MG p. 7, 13, 19</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <button type="button" id="chk-q18-main" class="check-btn" onclick="toggleDone('q18-main')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Case Study:</strong> Riya is creating a new monthly household budget workbook in MS Excel. She wants to copy her category list down column A, edit a wrong entry in <code>B4</code>, and divide <em>Total Expense (<code>C10</code>)</em> by <em>Family Members (<code>D10</code>)</em>.<br>
+          (a) How can Riya fill the value from <code>A1</code> down to <code>A8</code> using the keyboard shortcut instead of dragging the mouse? (1.5M)<br>
+          (b) Which function key lets Riya edit cell <code>B4</code> in place, and how does she clear cell <code>B5</code> completely? (1.5M)<br>
+          (c) Write the division formula for <code>E10</code>. What error will Excel show if <code>D10</code> is accidentally left blank or <code>0</code>? (2M)</p>
+          <p class="hi hi-block"><strong>केस स्टडी:</strong> रिया एमएस एक्सेल में मासिक घरेलू बजट वर्कबुक बना रही है। वह कॉलम A में श्रेणियाँ कॉपी करना, B4 की गलत प्रविष्टि सुधारना और कुल खर्च (<code>C10</code>) को सदस्य (<code>D10</code>) से भाग देना चाहती है।<br>
+          (क) माउस से खींचे बिना रिया कीबोर्ड शॉर्टकट से A1 का मान A8 तक कैसे भर सकती है?<br>
+          (ख) कौन-सी फ़ंक्शन कुंजी से रिया B4 को संपादित करेगी और B5 को पूरी तरह कैसे साफ़ करेगी?<br>
+          (ग) E10 के लिए विभाजन फ़ॉर्मूला लिखें। यदि D10 गलती से खाली या 0 छूट जाए, तो एक्सेल कौन-सी त्रुटि दिखाएगा?</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Solution</span>
+            <ul>
+              <li><strong>(a) Keyboard Fill Down (1.5M):</strong> Click <code>A1</code>, hold <span class="kbd">Shift</span> + <span class="kbd">Down Arrow</span> down to <code>A8</code> to select <code>A1:A8</code>, then press <span class="kbd">Ctrl</span> + <span class="kbd">D</span> (Fill Down).</li>
+              <li><strong>(b) Edit B4 &amp; Clear B5 (1.5M):</strong> Select <code>B4</code> and press <span class="kbd">F2</span> to edit in place. Select <code>B5</code> and press the <span class="kbd">Delete</span> key to clear it completely.</li>
+              <li><strong>(c) Division Formula &amp; Error (2M):</strong> Formula in <code>E10</code>: <code>=C10/D10</code>. If <code>D10</code> is <code>0</code> or blank, Excel displays the <strong><code>#DIV/0!</code></strong> error (because dividing by zero is impossible).</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>(क) Fill Down शॉर्टकट:</strong> A1 पर क्लिक करें, <span class="kbd">Shift</span> + <span class="kbd">Down Arrow</span> से A8 तक चुनें, फिर नीचे भरने के लिए <span class="kbd">Ctrl</span> + <span class="kbd">D</span> दबाएँ।</li>
+              <li><strong>(ख) B4 संपादन व B5 साफ़ करना:</strong> B4 चुनकर संपादन के लिए <span class="kbd">F2</span> दबाएँ। B5 को पूरा साफ़ करने के लिए <span class="kbd">Delete</span> कुंजी दबाएँ।</li>
+              <li><strong>(ग) विभाजन फ़ॉर्मूला व त्रुटि:</strong> E10 में फ़ॉर्मूला: <code>=C10/D10</code>। यदि D10 खाली या 0 है, तो एक्सेल <strong><code>#DIV/0!</code></strong> त्रुटि दिखाएगा।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q18 MAIN INTERACTIVE LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Interactive Case Study: Test Riya’s Budget Sheet &amp; Trigger #DIV/0!</span>
+            <button type="button" class="button button--secondary" onclick="q18Reset()">Reset Riya’s Sheet</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="button button--excel" onclick="q18FillDown()">(a) Shift+Down &rarr; Ctrl+D (Fill A1:A8)</button>
+            <button type="button" class="button button--secondary" onclick="q18FixB4()">(b) Press F2 on B4 (Fix 45000 &rarr; 4500)</button>
+            <button type="button" class="button button--secondary" onclick="q18ClearB5()">(b) Press Delete on B5</button>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="q18-c10">C10 (Total Expense ₹)</label>
+              <input class="text-input" id="q18-c10" type="number" value="12000" style="width:130px" oninput="q18CalcDiv()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="q18-d10">D10 (Family Members — Try 0 or Blank!)</label>
+              <input class="text-input" id="q18-d10" type="text" value="4" style="width:150px" oninput="q18CalcDiv()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" onclick="q18SetMembers('4')">Set D10 = 4</button>
+              <button type="button" class="button button--secondary" onclick="q18SetMembers('0')">Set D10 = 0 (Trigger Error!)</button>
+              <button type="button" class="button button--secondary" onclick="q18SetMembers('')">Make D10 Blank (Trigger Error!)</button>
+            </div>
+          </div>
+
+          <div class="excel-window">
+            <div class="excel-titlebar">
+              <span>Riya_Household_Budget.xlsx - Microsoft Excel</span>
+              <span>Formula in E10: =C10/D10</span>
+            </div>
+            <div class="excel-grid-scroll">
+              <table class="excel-grid">
+                <thead>
+                  <tr><th class="row-num"></th><th>A (Category)</th><th>B (Amount ₹)</th><th>C (Total Exp)</th><th>D (Members)</th><th class="is-col-active">E (Per Person)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="row-num">1</td>
+                    <td class="cell is-range" id="q18-a1">Monthly Item</td>
+                    <td class="cell is-num">2000</td>
+                    <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">2–3</td>
+                    <td class="cell" id="q18-a23">(empty until Ctrl+D)</td>
+                    <td class="cell is-num">1500</td>
+                    <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">4</td>
+                    <td class="cell" id="q18-a4">(empty until Ctrl+D)</td>
+                    <td class="cell is-num" id="q18-b4">45000 (Typo!)</td>
+                    <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">5</td>
+                    <td class="cell" id="q18-a5">(empty until Ctrl+D)</td>
+                    <td class="cell" id="q18-b5">Old Note (Clear me)</td>
+                    <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">6–8</td>
+                    <td class="cell" id="q18-a68">(empty until Ctrl+D)</td>
+                    <td class="cell is-num">4000</td>
+                    <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+                  </tr>
+                  <tr>
+                    <td class="row-num is-row-active">10</td>
+                    <td class="cell is-header-cell">Summary</td>
+                    <td class="cell"></td>
+                    <td class="cell is-num" id="q18-cell-c10">12000</td>
+                    <td class="cell is-num" id="q18-cell-d10">4</td>
+                    <td class="cell is-num is-active" id="q18-cell-e10">3000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="inset inset--positive" id="q18-div-explain">
+            <strong>E10 = <code>=C10/D10</code> = 3000:</strong> Every family member’s share is ₹3,000. Try setting D10 to <strong>0</strong> or <strong>Blank</strong> to see Excel’s <code>#DIV/0!</code> error!
+          </div>
+        </div>
+      </div>
+
+      <!-- Q18 OR -->
+      <div class="variant-block">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="step-badge step-badge--or">Q18 OR</span>
+            <div>
+              <h3>Case Study: Missing Formula Bar in ‘Term1.xlsx’</h3>
+              <span class="muted">5 Marks • Book p. 114–116 | MG p. 5–6</span>
+            </div>
+          </div>
+          <div class="q-meta">
+            <span class="status-tag status-tag--or">Internal Choice (अथवा)</span>
+            <button type="button" id="chk-q18-or" class="check-btn" onclick="toggleDone('q18-or')">Mark Understood</button>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <p class="en-block"><strong>Case Study (OR):</strong> A student opens <code>Term1.xlsx</code> and notices that the <strong>Formula Bar</strong> at the top of the sheet is missing, so they cannot check the formula inside cell <code>D3</code>. Answer:<br>
+          (a) Write the exact Ribbon path to bring back the hidden Formula Bar. (2M)<br>
+          (b) Which shortcut jumps immediately from anywhere in the sheet back to cell <code>A1</code>? Name the box on the left of the Formula Bar that displays the active cell address. (1.5M)<br>
+          (c) Where at the bottom of the Excel window can the student quickly view the <em>Sum</em> and <em>Average</em> of selected marks without typing any formula? (1.5M)</p>
+          <p class="hi hi-block"><strong>केस स्टडी (अथवा):</strong> एक छात्र <code>Term1.xlsx</code> खोलता है और देखता है कि ऊपर <strong>Formula Bar</strong> गायब है, जिससे वह D3 का फ़ॉर्मूला नहीं देख पा रहा। उत्तर दें:<br>
+          (क) छिपे हुए Formula Bar को वापस लाने का सही रिबन पथ लिखें।<br>
+          (ख) शीट में कहीं से भी सीधे सेल A1 पर जाने का शॉर्टकट क्या है और सक्रिय सेल का पता दिखाने वाले बॉक्स का नाम लिखें।<br>
+          (ग) बिना कोई फ़ॉर्मूला लिखे चुने गए अंकों का <em>Sum</em> और <em>Average</em> विंडो में सबसे नीचे कहाँ दिखता है?</p>
+        </div>
+
+        <div class="bilingual-grid">
+          <div class="lang-card en-block">
+            <span class="lang-label">Simple English Solution</span>
+            <ul>
+              <li><strong>(a) Restore Formula Bar (2M):</strong> Click the <strong>View</strong> tab &rarr; go to the <strong>Show/Hide</strong> group &rarr; tick the <strong>Formula Bar</strong> checkbox.</li>
+              <li><strong>(b) Jump to A1 &amp; Address Box (1.5M):</strong> Press <span class="kbd">Ctrl</span> + <span class="kbd">Home</span> to jump straight to <code>A1</code>. The box showing the active cell address is the <strong>Name Box</strong>.</li>
+              <li><strong>(c) Instant Sum &amp; Average (1.5M):</strong> The <strong>Status Bar</strong> at the bottom of the Excel window displays live <em>Sum, Average, and Count</em> for selected numbers.</li>
+            </ul>
+          </div>
+          <div class="lang-card hi-block">
+            <span class="lang-label lang-label--hi">सरल हिन्दी उत्तर</span>
+            <ul class="hi">
+              <li><strong>(क) Formula Bar वापस लाना:</strong> <strong>View</strong> टैब पर क्लिक करें &rarr; <strong>Show/Hide</strong> ग्रुप में <strong>Formula Bar</strong> पर टिक (Check) करें।</li>
+              <li><strong>(ख) A1 शॉर्टकट व पता बॉक्स:</strong> सीधे सेल A1 पर जाने के लिए <span class="kbd">Ctrl</span> + <span class="kbd">Home</span> दबाएँ। सक्रिय सेल का पता दिखाने वाला बॉक्स <strong>Name Box</strong> कहलाता है।</li>
+              <li><strong>(ग) तुरंत Sum व Average:</strong> सबसे नीचे स्थित <strong>Status Bar</strong> पर चुने गए अंकों का Sum, Average और Count अपने-आप दिखता है।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q18 OR MISSING FORMULA BAR INTERACTIVE LAB -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Interactive Case Study: Restore the Hidden Formula Bar in ‘Term1.xlsx’</span>
+            <button type="button" class="button button--secondary" onclick="q18OrReset()">Hide Formula Bar Again</button>
+          </div>
+          <div class="excel-window">
+            <div class="excel-titlebar">
+              <span>Term1.xlsx - Microsoft Excel</span>
+              <span id="q18or-state-badge">Formula Bar: HIDDEN</span>
+            </div>
+            <div class="excel-ribbon-tabs">
+              <button type="button" class="excel-tab-btn" id="q18or-tab-home" onclick="q18OrSwitchTab('home')">Home</button>
+              <button type="button" class="excel-tab-btn is-active" id="q18or-tab-view" onclick="q18OrSwitchTab('view')">View</button>
+            </div>
+            <div class="excel-ribbon-strip" id="q18or-ribbon-view">
+              <div class="excel-ribbon-group">
+                <strong>Show/Hide Group:</strong>
+                <label style="display:inline-flex; align-items:center; gap:var(--space-xs); font-weight:700; cursor:pointer; min-height:36px;">
+                  <input type="checkbox" id="q18or-chk-fb" onchange="q18OrToggleFB(this.checked)">
+                  Formula Bar
+                </label>
+              </div>
+              <div class="excel-ribbon-group">
+                <button type="button" class="button button--secondary" onclick="q18OrJump('A1')">Press Ctrl + Home (Jump to A1)</button>
+                <button type="button" class="button button--secondary" onclick="q18OrJump('D3')">Select D3 (=B3+C3)</button>
+              </div>
+            </div>
+            <div class="excel-formula-row" id="q18or-fb-row" style="display:none;">
+              <div class="excel-namebox" id="q18or-nb">D3</div>
+              <div class="excel-fx">fx</div>
+              <div class="excel-formulabar" id="q18or-fb-text">=B3+C3</div>
+            </div>
+            <div class="excel-grid-scroll">
+              <table class="excel-grid">
+                <thead>
+                  <tr><th class="row-num"></th><th>A (Student)</th><th>B (Theory)</th><th>C (Practical)</th><th class="is-col-active">D (Total)</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="row-num" id="q18or-r1">1</td>
+                    <td class="cell is-header-cell" id="q18or-c-A1" onclick="q18OrJump('A1')">Student Name</td>
+                    <td class="cell is-header-cell">Theory (40)</td>
+                    <td class="cell is-header-cell">Practical (60)</td>
+                    <td class="cell is-header-cell">Total (100)</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num">2</td>
+                    <td class="cell">Anjali</td>
+                    <td class="cell is-num">34</td>
+                    <td class="cell is-num">52</td>
+                    <td class="cell is-num" id="q18or-c-D2" onclick="q18OrJump('D2')">86</td>
+                  </tr>
+                  <tr>
+                    <td class="row-num is-row-active" id="q18or-r3">3</td>
+                    <td class="cell">Karan</td>
+                    <td class="cell is-num">36</td>
+                    <td class="cell is-num">55</td>
+                    <td class="cell is-num is-active" id="q18or-c-D3" onclick="q18OrJump('D3')">91</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="excel-statusbar">
+              <span>Status Bar (Selected Totals):</span>
+              <span>Average: 88.5 | Count: 2 | Sum: 177</span>
+            </div>
+          </div>
+          <div class="inset" id="q18or-feedback">
+            Step 1: Tick the <strong>Formula Bar</strong> checkbox inside <strong>View &rarr; Show/Hide</strong> above to reveal the hidden formula <code>=B3+C3</code> in D3!
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==========================================================
+         QUICK CHEAT SHEET & SOURCE CREDIT
+         ========================================================== -->
+    <section class="question-block" aria-label="Quick Exam Cheat Sheet">
+      <div class="section-banner" style="border-top:0; padding-top:0;">
+        <span class="status-tag">Last-Minute Exam Revision</span>
+        <h2>Essential Shortcuts &amp; Error Codes from Sample Paper 1</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="handbook-table">
+          <thead>
+            <tr>
+              <th>Shortcut / Symbol</th>
+              <th>What It Does (English)</th>
+              <th>क्या करता है (सरल हिन्दी)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>=</code></td><td>Must start every formula in Excel</td><td class="hi">हर फ़ॉर्मूला <code>=</code> से शुरू होता है</td></tr>
+            <tr><td><span class="kbd">F2</span></td><td>Edit active cell in place</td><td class="hi">सेल के अंदर संपादन मोड खोलता है</td></tr>
+            <tr><td><span class="kbd">Ctrl</span> + <span class="kbd">D</span></td><td>Fill Down (copies top cell into selected cells below)</td><td class="hi">ऊपर के सेल का डेटा नीचे चुने हुए सेल में भरता है</td></tr>
+            <tr><td><span class="kbd">Ctrl</span> + <span class="kbd">Home</span></td><td>Jump directly to cell <code>A1</code></td><td class="hi">सीधे पहले सेल <code>A1</code> पर जाता है</td></tr>
+            <tr><td><span class="kbd">Ctrl</span> + <span class="kbd">N</span> / <span class="kbd">Ctrl</span> + <span class="kbd">S</span></td><td>New workbook / Save current workbook</td><td class="hi">नई वर्कबुक बनाना / वर्कबुक सेव करना</td></tr>
+            <tr><td><span class="kbd">Ctrl</span> + <span class="kbd">W</span> vs <span class="kbd">Alt</span> + <span class="kbd">F4</span></td><td>Close active workbook vs Exit MS Excel</td><td class="hi">केवल वर्कबुक बंद करना बनाम पूरा एक्सेल बंद करना</td></tr>
+            <tr><td><code>#DIV/0!</code></td><td>Error shown when dividing by <code>0</code> or an empty cell</td><td class="hi">0 या खाली सेल से भाग देने पर आने वाली त्रुटि</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <p><strong>Sources:</strong> Prepared from HPBOSE Class 10 Computer Science (CS-204) Unit 4: Digital Data Tabulation (Spreadsheet — MS Excel 2010) Sample Paper 1 and Bilingual Answer Key &amp; Marking Scheme.</p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // STATE MANAGEMENT (with Gemini Notebook App API Shim)
+    // =========================================================
+    const ALL_TOPICS = [
+      `q11-main`, `q11-or`, `q12-main`, `q12-or`,
+      `q13-main`, `q13-or`, `q14-main`, `q14-or`,
+      `q15-main`, `q15-or`, `q16-main`, `q16-or`,
+      `q17-main`, `q17-or`, `q18-main`, `q18-or`
+    ];
+
+    let appState = {
+      langMode: `both`,
+      completed: []
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            langMode: appState.langMode,
+            completed: appState.completed
+          });
+        } catch (e) {
+          // Ignore persistence errors in non-hosted previews
+        }
+      }
+    }
+
+    function applyStateToUI() {
+      setLangMode(appState.langMode, true);
+      for (let i = 0; i < ALL_TOPICS.length; i++) {
+        const id = ALL_TOPICS[i];
+        const btn = document.getElementById(`chk-` + id);
+        if (btn) {
+          const isDone = appState.completed.indexOf(id) !== -1;
+          if (isDone) {
+            btn.classList.add(`is-done`);
+            btn.textContent = `Understood (Done)`;
+          } else {
+            btn.classList.remove(`is-done`);
+            btn.textContent = `Mark Understood`;
+          }
+        }
+      }
+      const countEl = document.getElementById(`progress-count`);
+      if (countEl) {
+        countEl.textContent = String(appState.completed.length);
+      }
+    }
+
+    function toggleDone(topicId) {
+      const idx = appState.completed.indexOf(topicId);
+      if (idx === -1) {
+        appState.completed.push(topicId);
+      } else {
+        appState.completed.splice(idx, 1);
+      }
+      applyStateToUI();
+      persistState();
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset progress`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Revision Checklist`;
+      appState.completed = [];
+      applyStateToUI();
+      persistState();
+    }
+
+    function setLangMode(mode, skipSave) {
+      appState.langMode = mode || `both`;
+      document.body.classList.remove(`mode-en`, `mode-hi`);
+      if (appState.langMode === `en`) document.body.classList.add(`mode-en`);
+      if (appState.langMode === `hi`) document.body.classList.add(`mode-hi`);
+
+      const modes = [`both`, `en`, `hi`];
+      for (let i = 0; i < modes.length; i++) {
+        const m = modes[i];
+        const b = document.getElementById(`lang-btn-` + m);
+        if (b) {
+          if (m === appState.langMode) b.classList.add(`is-active`);
+          else b.classList.remove(`is-active`);
+        }
+      }
+      if (!skipSave) persistState();
+    }
+
+    // =========================================================
+    // Q11 MAIN LAB
+    // =========================================================
+    function q11Update() {
+      const a2El = document.getElementById(`q11-a2`);
+      const b2El = document.getElementById(`q11-b2`);
+      const a3El = document.getElementById(`q11-a3`);
+      const b3El = document.getElementById(`q11-b3`);
+      const modeEl = document.getElementById(`q11-mode`);
+      if (!a2El || !b2El || !a3El || !b3El || !modeEl) return;
+
+      const a2 = Number(a2El.value) || 0;
+      const b2 = Number(b2El.value) || 0;
+      const a3 = Number(a3El.value) || 0;
+      const b3 = Number(b3El.value) || 0;
+      const mode = modeEl.value;
+
+      const cA2 = document.getElementById(`q11-cell-a2`);
+      const cB2 = document.getElementById(`q11-cell-b2`);
+      const cC2 = document.getElementById(`q11-cell-c2`);
+      const cA3 = document.getElementById(`q11-cell-a3`);
+      const cB3 = document.getElementById(`q11-cell-b3`);
+      const cC3 = document.getElementById(`q11-cell-c3`);
+      const fx = document.getElementById(`q11-fx`);
+      const exp = document.getElementById(`q11-explain`);
+      if (!cA2 || !cB2 || !cC2 || !cA3 || !cB3 || !cC3 || !fx || !exp) return;
+
+      cA2.textContent = String(a2);
+      cB2.textContent = String(b2);
+      cC2.textContent = String(a2 + b2);
+      cA3.textContent = String(a3);
+      cB3.textContent = String(b3);
+
+      cC3.classList.remove(`is-error`);
+      exp.classList.remove(`inset--error`);
+
+      if (mode === `add`) {
+        fx.textContent = `=A3+B3`;
+        cC3.textContent = String(a3 + b3);
+        exp.innerHTML = `<strong>Live Takeaway:</strong> C3 shows <strong>${a3 + b3}</strong> because <code>=A3+B3</code> starts with <code>=</code>, telling Excel to add ${a3} + ${b3}.`;
+      } else if (mode === `noeq`) {
+        fx.textContent = `A3+B3`;
+        cC3.textContent = `A3+B3`;
+        exp.classList.add(`inset--error`);
+        exp.innerHTML = `<strong>Look at C3!</strong> Without the <code>=</code> sign, Excel thinks <code>A3+B3</code> is ordinary plain text and refuses to calculate! Always start with <code>=</code>.`;
+      } else if (mode === `sub`) {
+        fx.textContent = `=A3-B3`;
+        cC3.textContent = String(a3 - b3);
+        exp.innerHTML = `<strong>Subtraction:</strong> <code>=A3-B3</code> calculates ${a3} &minus; ${b3} = <strong>${a3 - b3}</strong>.`;
+      } else if (mode === `mul`) {
+        fx.textContent = `=A3*B3`;
+        cC3.textContent = String(a3 * b3);
+        exp.innerHTML = `<strong>Multiplication:</strong> Excel uses the asterisk <code>*</code> for multiply: ${a3} &times; ${b3} = <strong>${a3 * b3}</strong>.`;
+      } else if (mode === `div`) {
+        fx.textContent = `=A3/B3`;
+        if (b3 === 0) {
+          cC3.textContent = `#DIV/0!`;
+          cC3.classList.add(`is-error`);
+          exp.classList.add(`inset--error`);
+          exp.innerHTML = `<strong>Division by Zero!</strong> Because B3 is 0, <code>=A3/B3</code> shows <code>#DIV/0!</code>.`;
+        } else {
+          cC3.textContent = String(Number((a3 / b3).toFixed(2)));
+          exp.innerHTML = `<strong>Division:</strong> Excel uses forward slash <code>/</code> for divide: ${a3} / ${b3} = <strong>${Number((a3 / b3).toFixed(2))}</strong>.`;
+        }
+      }
+    }
+
+    function q11Reset() {
+      const a2 = document.getElementById(`q11-a2`);
+      const b2 = document.getElementById(`q11-b2`);
+      const a3 = document.getElementById(`q11-a3`);
+      const b3 = document.getElementById(`q11-b3`);
+      const mode = document.getElementById(`q11-mode`);
+      if (a2) a2.value = `35`;
+      if (b2) b2.value = `15`;
+      if (a3) a3.value = `60`;
+      if (b3) b3.value = `20`;
+      if (mode) mode.value = `add`;
+      q11Update();
+    }
+
+    // =========================================================
+    // Q11 OR LAB (BODMAS)
+    // =========================================================
+    function q11OrUpdate() {
+      const a1 = Number((document.getElementById(`q11or-a1`) || {}).value) || 0;
+      const a2 = Number((document.getElementById(`q11or-a2`) || {}).value) || 0;
+      const a3 = Number((document.getElementById(`q11or-a3`) || {}).value) || 0;
+      const b1 = Number((document.getElementById(`q11or-b1`) || {}).value) || 0;
+      const b2 = Number((document.getElementById(`q11or-b2`) || {}).value) || 0;
+      const sel = (document.getElementById(`q11or-formula`) || {}).value || `p1`;
+      const out = document.getElementById(`q11or-steps`);
+      if (!out) return;
+
+      if (sel === `p1`) {
+        const inner = a2 + a3;
+        const ans = a1 * inner;
+        out.innerHTML = `<div class="step-list">
+          <div class="step-row"><span class="step-badge">1</span><div><strong>Substitute cell values:</strong> <code>=${a1}*(${a2}+${a3})</code></div></div>
+          <div class="step-row"><span class="step-badge">2</span><div><strong>Brackets first (BODMAS):</strong> <code>(${a2}+${a3}) = ${inner}</code> &rarr; expression becomes <code>=${a1}*${inner}</code></div></div>
+          <div class="step-row"><span class="step-badge">3</span><div><strong>Multiply:</strong> <code>${a1} * ${inner} = <strong>${ans}</strong></code> (Result in Excel)</div></div>
+        </div>`;
+      } else if (sel === `nobrack`) {
+        const mul = a1 * a2;
+        const ans = mul + a3;
+        const withBrack = a1 * (a2 + a3);
+        out.innerHTML = `<div class="step-list">
+          <div class="step-row"><span class="step-badge">1</span><div><strong>Without brackets:</strong> <code>=${a1}*${a2}+${a3}</code></div></div>
+          <div class="step-row"><span class="step-badge">2</span><div><strong>Multiply comes before Add:</strong> <code>${a1}*${a2} = ${mul}</code> &rarr; <code>${mul}+${a3} = <strong>${ans}</strong></code></div></div>
+          <div class="step-row"><span class="step-badge">!</span><div><strong>Notice the difference!</strong> With brackets it gave <strong>${withBrack}</strong>, without brackets it gives <strong>${ans}</strong>.</div></div>
+        </div>`;
+      } else if (sel === `p2`) {
+        const res = b2 === 0 ? `#DIV/0!` : Number((b1 / b2).toFixed(2));
+        out.innerHTML = `<strong>Formula (ii) <code>=B1/B2</code>:</strong> <code>${b1} / ${b2} = <strong>${res}</strong></code>.`;
+      } else if (sel === `p3`) {
+        out.innerHTML = `<strong>Formula (iii) <code>=A1-A2</code>:</strong> <code>${a1} - ${a2} = <strong>${a1 - a2}</strong></code>.`;
+      } else if (sel === `mix`) {
+        const div = b2 === 0 ? `#DIV/0!` : Number((b1 / b2).toFixed(2));
+        const finalVal = b2 === 0 ? `#DIV/0!` : Number((a1 + b1 / b2).toFixed(2));
+        out.innerHTML = `<div class="step-list">
+          <div class="step-row"><span class="step-badge">1</span><div><strong>Division beats Addition:</strong> First compute <code>B1/B2 = ${b1}/${b2} = ${div}</code>.</div></div>
+          <div class="step-row"><span class="step-badge">2</span><div><strong>Then Add A1:</strong> <code>${a1} + ${div} = <strong>${finalVal}</strong></code>.</div></div>
+        </div>`;
+      }
+    }
+
+    function q11OrReset() {
+      const ids = [`q11or-a1`, `q11or-a2`, `q11or-a3`, `q11or-b1`, `q11or-b2`];
+      const vals = [`2`, `2`, `1`, `40`, `8`];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.value = vals[i];
+      }
+      const f = document.getElementById(`q11or-formula`);
+      if (f) f.value = `p1`;
+      q11OrUpdate();
+    }
+
+    // =========================================================
+    // Q12 MAIN LAB
+    // =========================================================
+    function q12SwitchSheet(num) {
+      const labels = {
+        1: `<strong>Sheet1 (Page 1 of Workbook):</strong> Student Marks Table — Rows: 1 to 1,048,576 | Columns: A to XFD.`,
+        2: `<strong>Sheet2 (Page 2 of Workbook):</strong> Daily Attendance Register — still inside the SAME file <code>Maths_Register_Book1.xlsx</code>!`,
+        3: `<strong>Sheet3 (Page 3 of Workbook):</strong> School Budget Sheet — one Workbook file holds multiple Worksheets like pages in a register.`
+      };
+      for (let i = 1; i <= 3; i++) {
+        const tab = document.getElementById(`q12-tab-` + i);
+        if (tab) {
+          if (i === num) tab.classList.add(`is-active`);
+          else tab.classList.remove(`is-active`);
+        }
+      }
+      const content = document.getElementById(`q12-sheet-content`);
+      const ind = document.getElementById(`q12-sheet-indicator`);
+      if (content) content.innerHTML = labels[num] || labels[1];
+      if (ind) ind.textContent = `Viewing: Sheet` + num;
+    }
+
+    function colLettersToNum(letters) {
+      let n = 0;
+      for (let i = 0; i < letters.length; i++) {
+        n = n * 26 + (letters.charCodeAt(i) - 64);
+      }
+      return n;
+    }
+
+    function q12SetAddr(addr) {
+      const inp = document.getElementById(`q12-cell-test`);
+      if (inp) inp.value = addr;
+      q12CheckAddress();
+    }
+
+    function q12CheckAddress() {
+      const inp = document.getElementById(`q12-cell-test`);
+      const out = document.getElementById(`q12-addr-result`);
+      if (!inp || !out) return;
+      const raw = inp.value.trim().toUpperCase();
+      const m = /^([A-Z]+)([0-9]+)$/.exec(raw);
+      out.classList.remove(`inset--error`, `inset--positive`);
+      if (!m) {
+        out.classList.add(`inset--error`);
+        out.innerHTML = `<strong>Invalid Format:</strong> An Excel cell address always starts with Column letters (e.g., <code>A</code>) followed by a Row number (e.g., <code>1</code>).`;
+        return;
+      }
+      const colNum = colLettersToNum(m[1]);
+      const rowNum = Number(m[2]);
+      if (colNum < 1 || colNum > 16384) {
+        out.classList.add(`inset--error`);
+        out.innerHTML = `<strong>Out of Column Limit!</strong> <code>${m[1]}</code> is Column #${colNum}, which exceeds Excel’s <strong>16,384</strong> column limit (<code>A</code> to <code>XFD</code>).`;
+      } else if (rowNum < 1 || rowNum > 1048576) {
+        out.classList.add(`inset--error`);
+        out.innerHTML = `<strong>Out of Row Limit!</strong> Row <code>${rowNum.toLocaleString()}</code> exceeds Excel’s <strong>1,048,576</strong> row limit.`;
+      } else {
+        out.classList.add(`inset--positive`);
+        out.innerHTML = `<strong>Valid Cell!</strong> <code>${raw}</code> is Column #${colNum.toLocaleString()} (<code>${m[1]}</code>) and Row #${rowNum.toLocaleString()} — inside Excel’s 1,048,576 × 16,384 grid.`;
+      }
+    }
+
+    // =========================================================
+    // Q12 OR LAB
+    // =========================================================
+    let q12BookCounter = 1;
+    function q12OrCreate(method) {
+      q12BookCounter += 1;
+      const out = document.getElementById(`q12or-output`);
+      if (!out) return;
+      if (method === `ctrl`) {
+        out.innerHTML = `<strong>Keyboard Method (<span class="kbd">Ctrl</span> + <span class="kbd">N</span>):</strong> Instantly created <code>Book${q12BookCounter}.xlsx</code> with fresh sheets (<code>Sheet1, Sheet2, Sheet3</code>).`;
+      } else {
+        out.innerHTML = `<strong>Menu Method (<code>File &rarr; New &rarr; Blank workbook &rarr; Create</code>):</strong> Opened Backstage view, selected Blank workbook, and created <code>Book${q12BookCounter}.xlsx</code>.`;
+      }
+    }
+
+    // =========================================================
+    // Q13 MAIN ANATOMY & NAVIGATION LAB
+    // =========================================================
+    const q13CellData = {
+      A1: { val: `Item`, fx: `Item`, num: null },
+      B1: { val: `Term 1`, fx: `Term 1`, num: null },
+      C1: { val: `Term 2`, fx: `Term 2`, num: null },
+      D1: { val: `Total`, fx: `Total`, num: null },
+      A2: { val: `Maths`, fx: `Maths`, num: null },
+      B2: { val: `42`, fx: `42`, num: 42 },
+      C2: { val: `45`, fx: `45`, num: 45 },
+      D2: { val: `87`, fx: `=B2+C2`, num: 87 },
+      A3: { val: `Science`, fx: `Science`, num: null },
+      B3: { val: `38`, fx: `38`, num: 38 },
+      C3: { val: `40`, fx: `40`, num: 40 },
+      D3: { val: `78`, fx: `=B3+C3`, num: 78 },
+      A4: { val: `Computer`, fx: `Computer`, num: null },
+      B4: { val: `48`, fx: `48`, num: 48 },
+      C4: { val: `50`, fx: `50`, num: 50 },
+      D4: { val: `98`, fx: `=B4+C4`, num: 98 }
+    };
+
+    function q13Highlight(part) {
+      const ids = [`q13-el-title`, `q13-el-qat`, `q13-el-namebox`, `q13-el-formulabar`, `q13-el-statusbar`];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.classList.remove(`anatomy-highlight`);
+      }
+      const target = document.getElementById(`q13-el-` + part);
+      if (target) target.classList.add(`anatomy-highlight`);
+
+      const notes = {
+        title: `<strong>Title Bar:</strong> Shows the file name (<code>Book1 - Microsoft Excel</code>) and window controls (Minimize, Maximize, Close).`,
+        qat: `<strong>Quick Access Toolbar (QAT):</strong> Holds one-click buttons for <code>Save</code>, <code>Undo</code>, and <code>Redo</code> at the top-left.`,
+        namebox: `<strong>Name Box:</strong> Shows the address of the active cell (try typing <code>D4</code> or <code>A1</code> and pressing Enter!).`,
+        formulabar: `<strong>Formula Bar (<code>fx</code>):</strong> Shows the hidden formula (try clicking <code>D2</code>, <code>D3</code>, or <code>D4</code> to see <code>=B2+C2</code>!).`,
+        statusbar: `<strong>Status Bar:</strong> Bottom bar showing live <code>Average</code>, <code>Count</code>, and <code>Sum</code> of selected numbers.`
+      };
+      const info = document.getElementById(`q13-anatomy-info`);
+      if (info && notes[part]) info.innerHTML = notes[part];
+    }
+
+    function q13SelectCell(addr) {
+      const clean = String(addr || ``).trim().toUpperCase();
+      if (!q13CellData[clean]) {
+        const info = document.getElementById(`q13-anatomy-info`);
+        if (info) info.innerHTML = `In this sample 4×4 preview grid, try any cell from <code>A1</code> to <code>D4</code> (for example, <code>D4</code> or <code>A1</code>).`;
+        return;
+      }
+      const cols = [`A`, `B`, `C`, `D`];
+      for (let c = 0; c < cols.length; c++) {
+        const ch = document.getElementById(`q13-ch-` + cols[c]);
+        if (ch) ch.classList.remove(`is-col-active`);
+        for (let r = 1; r <= 4; r++) {
+          const rh = document.getElementById(`q13-rh-` + r);
+          if (rh) rh.classList.remove(`is-row-active`);
+          const cell = document.getElementById(`q13-c-` + cols[c] + r);
+          if (cell) cell.classList.remove(`is-active`);
+        }
+      }
+      const colLetter = clean.charAt(0);
+      const rowDigit = clean.charAt(1);
+      const chActive = document.getElementById(`q13-ch-` + colLetter);
+      const rhActive = document.getElementById(`q13-rh-` + rowDigit);
+      const cellActive = document.getElementById(`q13-c-` + clean);
+      if (chActive) chActive.classList.add(`is-col-active`);
+      if (rhActive) rhActive.classList.add(`is-row-active`);
+      if (cellActive) cellActive.classList.add(`is-active`);
+
+      const nb = document.getElementById(`q13-namebox-input`);
+      const fb = document.getElementById(`q13-el-formulabar`);
+      const st = document.getElementById(`q13-status-stats`);
+      const info = document.getElementById(`q13-anatomy-info`);
+      const data = q13CellData[clean];
+
+      if (nb) nb.value = clean;
+      if (fb) fb.textContent = data.fx;
+      if (st) {
+        if (data.num !== null) {
+          st.textContent = `Average: ${data.num} | Count: 1 | Sum: ${data.num}`;
+        } else {
+          st.textContent = `Count: 1 (Text Cell)`;
+        }
+      }
+      if (info) {
+        info.innerHTML = `<strong>Selected ${clean}:</strong> Cell displays <strong>${data.val}</strong>, while the Formula Bar shows <code>${data.fx}</code>.`;
+      }
+    }
+
+    function q13Jump(addr) {
+      q13SelectCell(addr);
+      if (addr === `A1`) q13Highlight(`namebox`);
+    }
+
+    // =========================================================
+    // Q13 OR FILL HANDLE LAB
+    // =========================================================
+    const q13FillData = {
+      nums: [
+        [`1`, `Seed value 1`],
+        [`2`, `Seed value 2 (Excel sees +1 step)`],
+        [`3`, `Auto-filled: 2 + 1 = 3`],
+        [`4`, `Auto-filled: 3 + 1 = 4`],
+        [`5`, `Auto-filled: 4 + 1 = 5`]
+      ],
+      months: [
+        [`Jan`, `Starting month`],
+        [`Feb`, `Auto-filled next month`],
+        [`Mar`, `Auto-filled next month`],
+        [`Apr`, `Auto-filled next month`],
+        [`May`, `Auto-filled next month`]
+      ],
+      days: [
+        [`Monday`, `Starting weekday`],
+        [`Tuesday`, `Auto-filled next weekday`],
+        [`Wednesday`, `Auto-filled next weekday`],
+        [`Thursday`, `Auto-filled next weekday`],
+        [`Friday`, `Auto-filled next weekday`]
+      ],
+      single: [
+        [`100`, `Single value selected`],
+        [`100`, `Copied down`],
+        [`100`, `Copied down`],
+        [`100`, `Copied down`],
+        [`100`, `Copied down`]
+      ],
+      formula: [
+        [`=B1+C1`, `Original formula in A1`],
+        [`=B2+C2`, `Relative Reference shifts to row 2`],
+        [`=B3+C3`, `Relative Reference shifts to row 3`],
+        [`=B4+C4`, `Relative Reference shifts to row 4`],
+        [`=B5+C5`, `Relative Reference shifts to row 5`]
+      ]
+    };
+
+    function q13OrRender(filled) {
+      const sel = (document.getElementById(`q13or-pattern`) || {}).value || `nums`;
+      const tbody = document.getElementById(`q13or-tbody`);
+      if (!tbody) return;
+      const rows = q13FillData[sel] || q13FillData.nums;
+      const seedCount = sel === `nums` ? 2 : 1;
+      let html = ``;
+      for (let i = 0; i < 5; i++) {
+        const show = filled || i < seedCount;
+        const val = show ? rows[i][0] : ``;
+        const exp = show ? rows[i][1] : `Click “Drag Fill Handle Down” to fill`;
+        const cls = i < seedCount ? `cell is-active` : (filled ? `cell is-range` : `cell`);
+        html += `<tr>
+          <td class="row-num">${i + 1}</td>
+          <td class="${cls} mono">${val}</td>
+          <td class="cell">${exp}</td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function q13OrFill() { q13OrRender(true); }
+    function q13OrClear() { q13OrRender(false); }
+
+    // =========================================================
+    // Q14 MAIN WRAP TEXT LAB
+    // =========================================================
+    let q14WrapOn = false;
+    let q14C2Full = false;
+
+    function q14Render() {
+      const b2 = document.getElementById(`q14-cell-b2`);
+      const c2 = document.getElementById(`q14-cell-c2`);
+      const wBtn = document.getElementById(`q14-wrap-btn`);
+      const cBtn = document.getElementById(`q14-c2-btn`);
+      const exp = document.getElementById(`q14-wrap-explain`);
+      if (!b2 || !c2 || !wBtn || !cBtn || !exp) return;
+
+      b2.classList.remove(`wrap-cell-nowrap`, `wrap-cell-spill`, `wrap-cell-wrapped`);
+      c2.textContent = q14C2Full ? `40 Marks` : ``;
+      cBtn.textContent = q14C2Full ? `Clear C2 (Make Empty)` : `Put Data in C2 (“40 Marks”)`;
+      wBtn.textContent = q14WrapOn ? `Wrap Text: ON` : `Wrap Text: OFF`;
+      if (q14WrapOn) wBtn.classList.add(`is-active`);
+      else wBtn.classList.remove(`is-active`);
+
+      if (q14WrapOn) {
+        b2.classList.add(`wrap-cell-wrapped`);
+        exp.innerHTML = `<strong>Wrap Text ON:</strong> Row 2 automatically grows taller so the full sentence wraps cleanly onto multiple lines inside B2—even though C2 ${q14C2Full ? `contains “40 Marks”` : `is empty`}!`;
+      } else if (q14C2Full) {
+        b2.classList.add(`wrap-cell-nowrap`);
+        exp.innerHTML = `<strong>Clipped (Wrap OFF + C2 Filled):</strong> Because C2 holds “40 Marks”, Excel cuts off the end of B2’s text! Click <strong>Wrap Text</strong> to reveal all of B2.`;
+      } else {
+        b2.classList.add(`wrap-cell-spill`);
+        exp.innerHTML = `<strong>Spilling Over (Wrap OFF + C2 Empty):</strong> Text in B2 spills visually across the border into C2. Click <strong>Put Data in C2</strong> to see the cutoff problem.`;
+      }
+    }
+
+    function q14ToggleWrap() { q14WrapOn = !q14WrapOn; q14Render(); }
+    function q14ToggleC2() { q14C2Full = !q14C2Full; q14Render(); }
+
+    // =========================================================
+    // Q14 OR CELL EDITING LAB
+    // =========================================================
+    let q14OrText = `Computer`;
+    let q14OrEditing = false;
+
+    function q14OrSync(msg) {
+      const cell = document.getElementById(`q14or-cell`);
+      const fx = document.getElementById(`q14or-fx`);
+      const mode = document.getElementById(`q14or-mode-badge`);
+      const fb = document.getElementById(`q14or-feedback`);
+      if (cell) cell.textContent = q14OrEditing ? q14OrText + `|` : q14OrText;
+      if (fx) fx.textContent = q14OrEditing ? q14OrText + `|` : q14OrText;
+      if (mode) mode.textContent = q14OrEditing ? `Mode: Edit (Cursor at end)` : `Mode: Ready`;
+      if (fb && msg) fb.innerHTML = msg;
+    }
+
+    function q14OrStartEdit(method) {
+      q14OrEditing = true;
+      q14OrSync(`<strong>Opened Edit Mode via ${method}:</strong> Notice the blinking cursor <code>|</code> at the end of “${q14OrText}”. Now click <strong>Backspace</strong> to erase one letter at a time.`);
+    }
+
+    function q14OrBackspace() {
+      if (!q14OrEditing) q14OrEditing = true;
+      if (q14OrText.length > 0) {
+        q14OrText = q14OrText.slice(0, -1);
+      }
+      q14OrSync(`<strong>Backspace Pressed:</strong> Erased only <strong>1 character</strong> from the right. Remaining text: <code>${q14OrText || `(empty)`}</code>.`);
+    }
+
+    function q14OrDelete() {
+      q14OrText = ``;
+      q14OrEditing = false;
+      q14OrSync(`<strong>Delete Key Pressed:</strong> Cleared the <strong>entire cell B4 at once</strong> without needing Edit Mode!`);
+    }
+
+    function q14OrReset() {
+      q14OrText = `Computer`;
+      q14OrEditing = false;
+      q14OrSync(`Restored <strong>“Computer”</strong> in B4. Try F2, Double-Click, Backspace, or Delete!`);
+    }
+
+    // =========================================================
+    // Q15 MAIN & OR CHECKER
+    // =========================================================
+    function q15Check(part, choice) {
+      if (part === `main`) {
+        const box = document.getElementById(`q15-main-feedback`);
+        if (!box) return;
+        box.classList.remove(`inset--error`, `inset--positive`);
+        if (choice === `A`) {
+          box.classList.add(`inset--positive`);
+          box.innerHTML = `<strong>Correct — Option (A)!</strong> Both statements are true, and automatic formula calculation (R) directly explains why paper, pen, and manual calculators aren’t needed (A).`;
+        } else {
+          box.classList.add(`inset--error`);
+          box.innerHTML = `<strong>Not quite (${choice}):</strong> Check again—both statements are true, AND Reason (R) explains <em>why</em> Assertion (A) happens. That makes <strong>(A)</strong> right.`;
+        }
+      } else {
+        const box = document.getElementById(`q15-or-feedback`);
+        if (!box) return;
+        box.classList.remove(`inset--error`, `inset--positive`);
+        if (choice === `D`) {
+          box.classList.add(`inset--positive`);
+          box.innerHTML = `<strong>Correct — Option (D)!</strong> Assertion (A) is <strong>false</strong> (Excel never saves silently on exit with unsaved edits) and Reason (R) is <strong>true</strong> (it shows the Confirm Save dialog).`;
+        } else {
+          box.classList.add(`inset--error`);
+          box.innerHTML = `<strong>Not quite (${choice}):</strong> Remember what happened when you clicked <em>Alt + F4</em> above! Assertion (A) claims Excel saves silently, which is <strong>false</strong>. So <strong>(D) A is false, R is true</strong> is correct.`;
+        }
+      }
+    }
+
+    function q15OrResetDialog() {
+      const dlg = document.getElementById(`q15or-dialog-area`);
+      const st = document.getElementById(`q15or-exit-status`);
+      if (dlg) dlg.style.display = `none`;
+      if (st) st.innerHTML = `Click <strong>File &rarr; Exit / Alt + F4</strong> above to test what Excel does.`;
+    }
+
+    function q15OrTriggerExit() {
+      const dirty = (document.getElementById(`q15or-dirty`) || {}).value || `unsaved`;
+      const dlg = document.getElementById(`q15or-dialog-area`);
+      const st = document.getElementById(`q15or-exit-status`);
+      if (!dlg || !st) return;
+      if (dirty === `unsaved`) {
+        dlg.style.display = `block`;
+        st.innerHTML = `<strong>Confirm Save Dialog Appeared!</strong> Excel stopped and asked: <em>Save</em>, <em>Don't Save</em>, or <em>Cancel</em>—proving Assertion (A) is FALSE.`;
+      } else {
+        dlg.style.display = `none`;
+        st.innerHTML = `Because there were no new unsaved changes, Excel closed directly.`;
+      }
+    }
+
+    function q15OrDialogChoice(btnLabel) {
+      const dlg = document.getElementById(`q15or-dialog-area`);
+      const st = document.getElementById(`q15or-exit-status`);
+      if (dlg) dlg.style.display = `none`;
+      if (!st) return;
+      if (btnLabel === `Save`) {
+        st.innerHTML = `You clicked <strong>Save</strong>: Excel saves ‘Book1’ first and then exits safely.`;
+      } else if (btnLabel === `Don’t Save`) {
+        st.innerHTML = `You clicked <strong>Don’t Save</strong>: Excel discards unsaved edits and exits.`;
+      } else {
+        st.innerHTML = `You clicked <strong>Cancel</strong>: Excel stays open so you can keep working!`;
+      }
+    }
+
+    // =========================================================
+    // Q16 MAIN (OPENING EXCEL)
+    // =========================================================
+    let q16Mode = `menu`;
+    let q16Step = 1;
+
+    function q16Render() {
+      const box = document.getElementById(`q16-win-menu`);
+      const note = document.getElementById(`q16-step-note`);
+      if (!box || !note) return;
+
+      if (q16Mode === `menu`) {
+        const steps = [
+          `Step 1 of 4: Click the Windows <strong>Start</strong> button at the bottom-left.`,
+          `Step 2 of 4: Click <strong>All Programs</strong>.`,
+          `Step 3 of 4: Open the <strong>Microsoft Office</strong> folder.`,
+          `Step 4 of 4: Click <strong>Microsoft Excel 2010</strong> — Excel launches!`
+        ];
+        box.innerHTML = `<div class="win-menu-list">
+          <div class="win-item ${q16Step === 1 ? `is-active` : ``}">1. Start Button</div>
+          <div class="win-item ${q16Step === 2 ? `is-active` : ``}">2. All Programs</div>
+          <div class="win-item ${q16Step === 3 ? `is-active` : ``}">3. Microsoft Office (Folder)</div>
+          <div class="win-item ${q16Step === 4 ? `is-active` : ``}">4. Microsoft Excel 2010</div>
+        </div>`;
+        note.innerHTML = steps[q16Step - 1];
+      } else {
+        const steps = [
+          `Step 1 of 3: Click <strong>Start</strong> (or press the <span class="kbd">Windows</span> key).`,
+          `Step 2 of 3: Type <code>Excel</code> inside the Search box.`,
+          `Step 3 of 3: Click <strong>Microsoft Excel 2010</strong> in results (or press <span class="kbd">Enter</span>) — Excel launches!`
+        ];
+        const query = q16Step >= 2 ? `Excel` : `(click here to type…)`;
+        box.innerHTML = `<div class="win-menu-list">
+          <div class="win-item ${q16Step === 1 ? `is-active` : ``}">1. Open Start / Press Windows Key</div>
+          <div class="win-item ${q16Step === 3 ? `is-active` : ``}">${q16Step >= 2 ? `Program Result: Microsoft Excel 2010` : `Results appear after typing…`}</div>
+        </div>
+        <div class="win-search-bar">
+          <span>Search:</span>
+          <div class="win-search-box">${query}</div>
+        </div>`;
+        note.innerHTML = steps[q16Step - 1];
+      }
+    }
+
+    function q16SetMode(m) {
+      q16Mode = m;
+      q16Step = 1;
+      q16Render();
+    }
+
+    function q16NextStep() {
+      const maxSteps = q16Mode === `menu` ? 4 : 3;
+      q16Step = q16Step >= maxSteps ? 1 : q16Step + 1;
+      q16Render();
+    }
+
+    // =========================================================
+    // Q16 OR (PRINT PREVIEW & COLLATE)
+    // =========================================================
+    function q16OrRender() {
+      const fromEl = document.getElementById(`q16or-from`);
+      const toEl = document.getElementById(`q16or-to`);
+      const copiesEl = document.getElementById(`q16or-copies`);
+      const colEl = document.getElementById(`q16or-collate`);
+      const sumEl = document.getElementById(`q16or-summary`);
+      const papersEl = document.getElementById(`q16or-papers`);
+      if (!fromEl || !toEl || !copiesEl || !colEl || !sumEl || !papersEl) return;
+
+      let from = Math.max(1, Math.min(5, Number(fromEl.value) || 1));
+      let to = Math.max(from, Math.min(5, Number(toEl.value) || 3));
+      const copies = Number(copiesEl.value) || 2;
+      const mode = colEl.value;
+
+      const pages = [];
+      for (let p = from; p <= to; p++) pages.push(p);
+
+      let html = ``;
+      const seq = [];
+
+      if (mode === `collated`) {
+        for (let c = 1; c <= copies; c++) {
+          let sheets = ``;
+          for (let i = 0; i < pages.length; i++) {
+            seq.push(pages[i]);
+            sheets += `<div class="paper-sheet"><small>Copy ${c}</small>P.${pages[i]}</div>`;
+          }
+          html += `<div class="copy-group"><strong>Set ${c}</strong><div class="sheet-pages">${sheets}</div></div>`;
+        }
+        sumEl.innerHTML = `<strong>Collated Output (${copies} complete sets):</strong> Printer outputs pages in order <code>${seq.join(`, `)}</code> — ready to staple each set immediately!`;
+      } else {
+        for (let i = 0; i < pages.length; i++) {
+          let sheets = ``;
+          for (let c = 1; c <= copies; c++) {
+            seq.push(pages[i]);
+            sheets += `<div class="paper-sheet"><small>Copy ${c}</small>P.${pages[i]}</div>`;
+          }
+          html += `<div class="copy-group"><strong>All Page ${pages[i]}s</strong><div class="sheet-pages">${sheets}</div></div>`;
+        }
+        sumEl.innerHTML = `<strong>Uncollated Output (grouped by page):</strong> Printer outputs pages in order <code>${seq.join(`, `)}</code>.`;
+      }
+      papersEl.innerHTML = html;
+    }
+
+    // =========================================================
+    // Q17 MAIN (ATTENDANCE REGISTER)
+    // =========================================================
+    function q17Recalc() {
+      const totEl = document.getElementById(`q17-total-days`);
+      if (!totEl) return;
+      const tot = Math.max(1, Number(totEl.value) || 25);
+      const fx = document.getElementById(`q17-fx`);
+      if (fx) fx.textContent = `=${tot}-C2`;
+
+      let sumPresent = 0;
+      for (let r = 2; r <= 6; r++) {
+        const pIn = document.getElementById(`q17-p` + r);
+        const aCell = document.getElementById(`q17-a` + r);
+        if (pIn && aCell) {
+          const present = Math.max(0, Math.min(tot, Number(pIn.value) || 0));
+          sumPresent += present;
+          aCell.textContent = String(tot - present);
+        }
+      }
+      const badge = document.getElementById(`q17-save-badge`);
+      if (badge) badge.textContent = `Unsaved Edits*`;
+      const sumEl = document.getElementById(`q17-status-sum`);
+      if (sumEl) sumEl.textContent = `Sum Present: ${sumPresent} | Count: 5`;
+    }
+
+    function q17Action(act) {
+      const fb = document.getElementById(`q17-feedback`);
+      const badge = document.getElementById(`q17-save-badge`);
+      if (!fb) return;
+      if (act === `save`) {
+        if (badge) badge.textContent = `Saved (Ctrl + S)`;
+        fb.innerHTML = `<strong>Saved (<span class="kbd">Ctrl</span> + <span class="kbd">S</span>):</strong> Attendance Register changes are saved safely.`;
+      } else if (act === `count`) {
+        fb.innerHTML = `<strong><code>=COUNT(C2:C6)</code> returns 5:</strong> It counts how many cells contain <strong>numbers</strong> in the Days Present column (on a full 45-student sheet, <code>=COUNT(C2:C46)</code> returns <strong>45</strong>).`;
+      } else if (act === `countName`) {
+        fb.innerHTML = `<strong><code>=COUNT(B2:B6)</code> returns 0!</strong> Why? Because <code>COUNT()</code> only counts <em>numbers</em>, and Column B holds text names! (To count text names, Excel uses <code>COUNTA()</code>.)`;
+      } else if (act === `close`) {
+        fb.innerHTML = `<strong>Closing Safely:</strong> Press <span class="kbd">Ctrl</span>+<span class="kbd">W</span> (or <code>File &rarr; Close</code>) to close only the Attendance Register workbook while leaving Excel open; press <span class="kbd">Alt</span>+<span class="kbd">F4</span> to exit MS Excel completely.`;
+      }
+    }
+
+    // =========================================================
+    // Q17 OR (ELECTRICITY BILL)
+    // =========================================================
+    let q17OrFilled = false;
+
+    function q17OrRecalc() {
+      let grand = 0;
+      for (let r = 2; r <= 4; r++) {
+        const u = Number((document.getElementById(`q17or-u` + r) || {}).value) || 0;
+        const rate = Number((document.getElementById(`q17or-r` + r) || {}).value) || 0;
+        const cell = document.getElementById(`q17or-t` + r);
+        const total = u * rate;
+        if (r === 2 || q17OrFilled) {
+          if (cell) cell.textContent = String(total);
+          grand += total;
+        } else {
+          if (cell) cell.textContent = `—`;
+        }
+      }
+      const sumCell = document.getElementById(`q17or-sum`);
+      if (sumCell) sumCell.textContent = q17OrFilled ? String(grand) : `—`;
+    }
+
+    function q17OrFill() {
+      q17OrFilled = true;
+      q17OrRecalc();
+      const fb = document.getElementById(`q17or-feedback`);
+      if (fb) fb.innerHTML = `<strong>Relative Reference Applied!</strong> D2 (<code>=B2*C2</code>) copied down to D3 (<code>=B3*C3</code>) and D4 (<code>=B4*C4</code>), and <code>=SUM(D2:D4)</code> calculated the Grand Total in D5 automatically!`;
+    }
+
+    function q17OrReset() {
+      q17OrFilled = false;
+      const defaults = [
+        [`q17or-u2`, `120`], [`q17or-r2`, `6`],
+        [`q17or-u3`, `200`], [`q17or-r3`, `6`],
+        [`q17or-u4`, `85`], [`q17or-r4`, `5`]
+      ];
+      for (let i = 0; i < defaults.length; i++) {
+        const el = document.getElementById(defaults[i][0]);
+        if (el) el.value = defaults[i][1];
+      }
+      q17OrRecalc();
+      const fb = document.getElementById(`q17or-feedback`);
+      if (fb) fb.innerHTML = `Reset! Click <strong>Fill Formula =B2*C2 Down + AutoSum</strong> to watch Relative Referencing work.`;
+    }
+
+    // =========================================================
+    // Q18 MAIN (RIYA BUDGET & #DIV/0!)
+    // =========================================================
+    function q18FillDown() {
+      const ids = [`q18-a23`, `q18-a4`, `q18-a5`, `q18-a68`];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) {
+          el.textContent = `Monthly Item`;
+          el.classList.add(`is-range`);
+        }
+      }
+    }
+
+    function q18FixB4() {
+      const b4 = document.getElementById(`q18-b4`);
+      if (b4) {
+        b4.textContent = `4500`;
+        b4.classList.add(`is-active`);
+      }
+    }
+
+    function q18ClearB5() {
+      const b5 = document.getElementById(`q18-b5`);
+      if (b5) {
+        b5.textContent = ``;
+        b5.classList.add(`is-active`);
+      }
+    }
+
+    function q18SetMembers(val) {
+      const inp = document.getElementById(`q18-d10`);
+      if (inp) inp.value = val;
+      q18CalcDiv();
+    }
+
+    function q18CalcDiv() {
+      const c10El = document.getElementById(`q18-c10`);
+      const d10El = document.getElementById(`q18-d10`);
+      const cellC = document.getElementById(`q18-cell-c10`);
+      const cellD = document.getElementById(`q18-cell-d10`);
+      const cellE = document.getElementById(`q18-cell-e10`);
+      const exp = document.getElementById(`q18-div-explain`);
+      if (!c10El || !d10El || !cellC || !cellD || !cellE || !exp) return;
+
+      const c10 = Number(c10El.value) || 0;
+      const d10Raw = d10El.value.trim();
+      const d10Num = Number(d10Raw);
+
+      cellC.textContent = String(c10);
+      cellD.textContent = d10Raw === `` ? `(blank)` : d10Raw;
+
+      cellE.classList.remove(`is-error`);
+      exp.classList.remove(`inset--error`, `inset--positive`);
+
+      if (d10Raw === `` || d10Num === 0) {
+        cellE.textContent = `#DIV/0!`;
+        cellE.classList.add(`is-error`);
+        exp.classList.add(`inset--error`);
+        exp.innerHTML = `<strong>Error Triggered: <code>#DIV/0!</code></strong> Because D10 is <strong>${d10Raw === `` ? `blank (treated as 0)` : `0`}</strong>, Excel cannot evaluate <code>=C10/D10</code> (division by zero is mathematically impossible).`;
+      } else if (isNaN(d10Num)) {
+        cellE.textContent = `#VALUE!`;
+        cellE.classList.add(`is-error`);
+        exp.classList.add(`inset--error`);
+        exp.innerHTML = `<strong>Text Error <code>#VALUE!</code>:</strong> D10 contains text instead of a number! Put <code>0</code> or leave it blank to see <code>#DIV/0!</code>.`;
+      } else {
+        const res = Number((c10 / d10Num).toFixed(2));
+        cellE.textContent = String(res);
+        exp.classList.add(`inset--positive`);
+        exp.innerHTML = `<strong>E10 = <code>=C10/D10</code> = ${res}:</strong> Each member’s expense share is ₹${res}. Try setting D10 to <strong>0</strong> or <strong>Blank</strong> to trigger <code>#DIV/0!</code>.`;
+      }
+    }
+
+    function q18Reset() {
+      const aIds = [`q18-a23`, `q18-a4`, `q18-a5`, `q18-a68`];
+      for (let i = 0; i < aIds.length; i++) {
+        const el = document.getElementById(aIds[i]);
+        if (el) {
+          el.textContent = `(empty until Ctrl+D)`;
+          el.classList.remove(`is-range`);
+        }
+      }
+      const b4 = document.getElementById(`q18-b4`);
+      if (b4) { b4.textContent = `45000 (Typo!)`; b4.classList.remove(`is-active`); }
+      const b5 = document.getElementById(`q18-b5`);
+      if (b5) { b5.textContent = `Old Note (Clear me)`; b5.classList.remove(`is-active`); }
+      const c10 = document.getElementById(`q18-c10`);
+      const d10 = document.getElementById(`q18-d10`);
+      if (c10) c10.value = `12000`;
+      if (d10) d10.value = `4`;
+      q18CalcDiv();
+    }
+
+    // =========================================================
+    // Q18 OR (MISSING FORMULA BAR)
+    // =========================================================
+    function q18OrSwitchTab(tab) {
+      const tHome = document.getElementById(`q18or-tab-home`);
+      const tView = document.getElementById(`q18or-tab-view`);
+      const rView = document.getElementById(`q18or-ribbon-view`);
+      const fb = document.getElementById(`q18or-feedback`);
+      if (tHome) tHome.classList.toggle(`is-active`, tab === `home`);
+      if (tView) tView.classList.toggle(`is-active`, tab === `view`);
+      if (rView) rView.style.display = tab === `view` ? `flex` : `none`;
+      if (fb && tab === `home`) {
+        fb.innerHTML = `The Formula Bar checkbox isn’t on the Home tab! Click the <strong>View</strong> tab to find <strong>Show/Hide &rarr; Formula Bar</strong>.`;
+      }
+    }
+
+    function q18OrToggleFB(checked) {
+      const row = document.getElementById(`q18or-fb-row`);
+      const badge = document.getElementById(`q18or-state-badge`);
+      const fb = document.getElementById(`q18or-feedback`);
+      if (row) row.style.display = checked ? `grid` : `none`;
+      if (badge) badge.textContent = checked ? `Formula Bar: VISIBLE` : `Formula Bar: HIDDEN`;
+      if (fb) {
+        fb.innerHTML = checked
+          ? `<strong>Formula Bar Restored!</strong> Now you can see both the <strong>Name Box</strong> (<code>D3</code>) and the formula <code>=B3+C3</code> inside the Formula Bar. Try pressing <strong>Ctrl + Home</strong> to jump to <code>A1</code>!`
+          : `Formula Bar is hidden again. Tick <strong>View &rarr; Show/Hide &rarr; Formula Bar</strong> to bring it back.`;
+      }
+    }
+
+    function q18OrJump(addr) {
+      const a1 = document.getElementById(`q18or-c-A1`);
+      const d2 = document.getElementById(`q18or-c-D2`);
+      const d3 = document.getElementById(`q18or-c-D3`);
+      const r1 = document.getElementById(`q18or-r1`);
+      const r3 = document.getElementById(`q18or-r3`);
+      if (a1) a1.classList.toggle(`is-active`, addr === `A1`);
+      if (d2) d2.classList.toggle(`is-active`, addr === `D2`);
+      if (d3) d3.classList.toggle(`is-active`, addr === `D3`);
+      if (r1) r1.classList.toggle(`is-row-active`, addr === `A1`);
+      if (r3) r3.classList.toggle(`is-row-active`, addr === `D3`);
+
+      const nb = document.getElementById(`q18or-nb`);
+      const fbt = document.getElementById(`q18or-fb-text`);
+      const map = {
+        A1: `Student Name`,
+        D2: `=B2+C2`,
+        D3: `=B3+C3`
+      };
+      if (nb) nb.textContent = addr;
+      if (fbt) fbt.textContent = map[addr] || ``;
+    }
+
+    function q18OrReset() {
+      q18OrSwitchTab(`view`);
+      const chk = document.getElementById(`q18or-chk-fb`);
+      if (chk) chk.checked = false;
+      q18OrToggleFB(false);
+      q18OrJump(`D3`);
+    }
+
+    // =========================================================
+    // INITIALIZE ON LOAD
+    // =========================================================
+    async function initApp() {
+      q11Update();
+      q11OrUpdate();
+      q12CheckAddress();
+      q13OrRender(false);
+      q14Render();
+      q16Render();
+      q16OrRender();
+      q17Recalc();
+      const q17Badge = document.getElementById(`q17-save-badge`);
+      if (q17Badge) q17Badge.textContent = `Saved`;
+      q17OrRecalc();
+      q18CalcDiv();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.langMode) appState.langMode = saved.langMode;
+            if (Array.isArray(saved.completed)) appState.completed = saved.completed;
+          }
+        } catch (e) {
+          // Ignore if no saved state
+        }
+      }
+      applyStateToUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

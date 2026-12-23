@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="handbook">
+  <title>HPBOSE Class 10 Computer Science — Bilingual Explainer Portal (GSSS Khalyani)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Public+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (Devanagari paired with Public Sans + monospace for filenames/keys) */
+      --font-headline: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Public Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-done: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 3. Shared tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --on-positive-container: #004d29;
+      --warning: #9a4700;
+      --warning-container: #fff3e0;
+      --focus: var(--focus-yellow);
+
+      /* Dashboard / Data Explorer type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Handbook Defining Treatment 1: Heavy top index rule & square step badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-top: var(--space-md);
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .hero-lede {
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      font-weight: 400;
+    }
+
+    .hero-lede-hi {
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      letter-spacing: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Handbook Defining Treatment 2: Inset blue rule */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-rule-done);
+    }
+
+    /* Key figures strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--outline-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Handbook Defining Treatment 3: Grounded action buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font: 600 1rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover {
+      background: var(--tertiary);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button--small {
+      min-height: 44px;
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .button[aria-pressed="true"] {
+      background: var(--on-surface);
+      color: var(--background);
+      box-shadow: none;
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Handbook links */
+    a.handbook-link {
+      color: var(--tertiary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+    }
+
+    a.handbook-link:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    a.handbook-link:visited {
+      color: var(--secondary);
+    }
+
+    /* Handbook Defining Treatment 4: Yellow focus */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Filter & Control Toolbar */
+    .toolbar {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      width: 100%;
+    }
+
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Status Tags */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .status-tag--optional {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Explainer Cards Section */
+    .unit-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .unit-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .unit-meta {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+      display: flex;
+    }
+
+    .explainer-card {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .explainer-card.is-revised {
+      border-left: var(--inset-rule-done);
+      background: var(--surface-container-low);
+    }
+
+    .explainer-card.is-optional {
+      border-left: 5px solid var(--warning);
+    }
+
+    .card-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .card-code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      word-break: break-all;
+    }
+
+    .card-desc-en {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .card-desc-hi {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      letter-spacing: 0;
+    }
+
+    .topic-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+
+    .topic-list li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .card-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Custom accessible checkbox (44px touch target) */
+    .revise-check {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .revise-check input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--positive);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .copy-feedback {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Language visibility toggles */
+    body[data-lang="en"] .lang-hi { display: none; }
+    body[data-lang="hi"] .lang-en-sub { display: none; }
+
+    /* Empty search state */
+    .empty-state {
+      border-left: 5px solid var(--warning);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: none;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    /* Tables (Handbook style: no vertical lines, no zebra stripes, grey row rules) */
+    .table-scroll {
+      overflow-x: auto;
+      border-top: 2px solid var(--on-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      white-space: nowrap;
+    }
+
+    td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: middle;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+    }
+
+    .mono-file {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Repo tree & Upload steps */
+    .two-col-guide {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .step-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .repo-tree {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.7;
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--on-surface);
+    }
+
+    .footer-note {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 440px) {
+      .card-action-row {
+        flex-wrap: nowrap;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .two-col-guide {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <main class="page-grid">
+    <!-- Top Index Header & Title -->
+    <header>
+      <div class="index-header">
+        <span>HPBOSE Class 10 • Computer Science (CS-203 &amp; CS-204)</span>
+        <span>GSSS Khalyani • Bilingual Revision Portal</span>
+      </div>
+
+      <h1>Class 10 Computer Science — Bilingual Explainer Portal</h1>
+      <p class="hero-lede">
+        Open any interactive English &amp; Hindi explainer below to revise <strong>Section C (3 Marks)</strong> and <strong>Section D (5 Marks)</strong> board questions for Unit 3 (MS Word) and Unit 4 (MS Excel).
+      </p>
+      <p class="hero-lede-hi lang-hi">
+        कक्षा 10 कंप्यूटर विज्ञान (GSSS खल्यानी) — यूनिट 3 (MS Word) और यूनिट 4 (MS Excel) के 3 व 5 अंकों वाले प्रश्नों (खंड C व D) के इंटरैक्टिव द्विभाषी वेब एक्सप्लेनर यहाँ से खोलें।
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="button" onclick="scrollToUploadGuide()">
+          Teacher GitHub Upload &amp; Filename Guide
+        </button>
+        <button type="button" id="reset-progress-btn" class="button button--secondary" onclick="handleResetProgress(this)">
+          Reset Revision Progress
+        </button>
+      </div>
+    </header>
+
+    <!-- Key Figures Strip -->
+    <section aria-label="Portal summary metrics" class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Explainers Hosted</span>
+        <span class="kpi-value">6 Core + 1 Visual</span>
+        <span class="kpi-note">3 Unit 3 papers • 3 Unit 4 papers • 1 Excel guide</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Board Exam Weightage</span>
+        <span class="kpi-value">24 / 40 Marks</span>
+        <span class="kpi-note">Unit 3: 12 Marks • Unit 4: 12 Marks (60% of paper)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Sections Covered</span>
+        <span class="kpi-value">Sec C &amp; Sec D</span>
+        <span class="kpi-note">3M Short Answers, Diagrams, Assertions &amp; 5M Case Studies</span>
+      </div>
+      <div class="kpi-card" id="kpi-progress-card">
+        <span class="kpi-label">Your Revision Checklist</span>
+        <span class="kpi-value" id="progress-count">0 / 7 Revised</span>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <span class="kpi-note" id="progress-note">Tick any paper card as you finish revising it.</span>
+      </div>
+    </section>
+
+    <!-- Filter, Search & Language Controls -->
+    <section aria-label="Filter and language controls" class="toolbar">
+      <div class="field-group">
+        <span class="field-label">Filter by Unit / इकाई चुनें</span>
+        <div class="segmented-row" role="group" aria-label="Filter by Unit">
+          <button type="button" class="button button--secondary button--small" id="filter-all" aria-pressed="true" onclick="setUnitFilter('all')">All (7)</button>
+          <button type="button" class="button button--secondary button--small" id="filter-unit3" aria-pressed="false" onclick="setUnitFilter('unit3')">Unit 3: Word (3)</button>
+          <button type="button" class="button button--secondary button--small" id="filter-unit4" aria-pressed="false" onclick="setUnitFilter('unit4')">Unit 4: Excel (4)</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="topic-search">Search Topic or Filename / विषय खोजें</label>
+        <input type="search" id="topic-search" class="text-input" placeholder="e.g. Mail Merge, #DIV/0!, Macro, Border" oninput="applyFilters()">
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Language Display / भाषा चुनें</span>
+        <div class="segmented-row" role="group" aria-label="Language Display">
+          <button type="button" class="button button--secondary button--small" id="lang-both" aria-pressed="true" onclick="setLanguageMode('both')">EN + हिन्दी</button>
+          <button type="button" class="button button--secondary button--small" id="lang-en" aria-pressed="false" onclick="setLanguageMode('en')">English</button>
+          <button type="button" class="button button--secondary button--small" id="lang-hi" aria-pressed="false" onclick="setLanguageMode('hi')">हिन्दी</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-search-state" class="empty-state" role="status">
+      <h3>No matching explainer found / कोई मिलता एक्सप्लेनर नहीं मिला</h3>
+      <p>No sample paper matched your filter or search keyword. Clear the search box or switch back to <strong>All (7)</strong> to view every explainer.</p>
+      <button type="button" class="button button--secondary" onclick="clearSearchAndFilters()">Show All 7 Explainers</button>
+    </div>
+
+    <!-- UNIT 3 SECTION -->
+    <section class="unit-section" id="section-unit3" aria-labelledby="heading-unit3">
+      <div class="unit-header-row">
+        <h2 id="heading-unit3">Unit 3 (CS-203): Digital Documentation — Word Processing (MS Word)</h2>
+        <span class="unit-meta">12 Marks Total • Sections C (3M) &amp; D (5M)</span>
+      </div>
+
+      <div class="card-grid" id="grid-unit3">
+        <!-- Card 1 -->
+        <div class="card-wrapper" data-unit="unit3" data-id="u3p1" data-keywords="unit 3 sample paper 1 print preview quick print bullets numbering symbols omega euro pi subscript superscript h2so4">
+          <article class="explainer-card" id="card-u3p1">
+            <div>
+              <div class="card-top-row">
+                <span class="status-tag">Unit 3 • Paper 1</span>
+                <span class="card-code">unit3-sample-paper-1.html</span>
+              </div>
+              <h3 style="margin-top: var(--space-sm);">Sample Paper 1: Lists, Symbols &amp; Print Preview</h3>
+              <p class="card-desc-en lang-en-sub">
+                Master Print Preview vs Quick Print (Assertion–Reason), unmixed Bullets &amp; Numbering rules, inserting Special Symbols (Ω, €, π), and Subscript/Superscript formulas.
+              </p>
+              <p class="card-desc-hi lang-hi">
+                <strong>सरल हिन्दी:</strong> Print Preview बनाम Quick Print (कथन–कारण), Bullets व Numbering की सही सूची, विशेष चिह्न (Ω, €, π) और H₂SO₄ / a²+b² सूत्र।
+              </p>
+              <ul class="topic-list">
+                <li><strong>Sec C (3M):</strong> Unmixed Bullets &amp; Numbering steps + UI layout</li>
+                <li><strong>Sec C/D:</strong> Special Symbols path &amp; Print Preview inspection</li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <a class="handbook-link" href="unit3-sample-paper-1.html">Open Sample Paper 1 — पेपर 1 खोलें →</a>
+              <div class="card-action-row">
+                <label class="revise-check">
+                  <input type="checkbox" id="chk-u3p1" onchange="toggleRevised('u3p1', this.checked)">
+                  <span>Mark Revised / पूर्ण</span>
+                </label>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit3-sample-paper-1.html', 'copy-msg-u3p1')">Copy Filename</button>
+              </div>
+              <span class="copy-feedback" id="copy-msg-u3p1" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-wrapper" data-unit="unit3" data-id="u3p2" data-keywords="unit 3 sample paper 2 wordart 3d table insert draw autofit rows columns alignment watermark page border split cells marks register book catalog">
+          <article class="explainer-card" id="card-u3p2">
+            <div>
+              <div class="card-top-row">
+                <span class="status-tag">Unit 3 • Paper 2</span>
+                <span class="card-code">unit3-sample-paper-2.html</span>
+              </div>
+              <h3 style="margin-top: var(--space-sm);">Sample Paper 2: WordArt, Tables &amp; Page Design</h3>
+              <p class="card-desc-en lang-en-sub">
+                Step-by-step guide to 3D WordArt, 3 methods to insert a Table &amp; AutoFit, Ribbon/Right-Click row &amp; column insertion, plus Book Catalog &amp; Marks Register case studies.
+              </p>
+              <p class="card-desc-hi lang-hi">
+                <strong>सरल हिन्दी:</strong> 3D WordArt, टेबल बनाने के 3 तरीके व AutoFit, नई पंक्ति/कॉलम जोड़ना, Diagonal Watermark, Page Border व Split Cells केस स्टडी।
+              </p>
+              <ul class="topic-list">
+                <li><strong>Sec C (3M):</strong> Table insertion methods, AutoFit &amp; Table Alignment</li>
+                <li><strong>Sec D (5M):</strong> Book Catalog Watermark &amp; Neha's Split Cells Case Study</li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <a class="handbook-link" href="unit3-sample-paper-2.html">Open Sample Paper 2 — पेपर 2 खोलें →</a>
+              <div class="card-action-row">
+                <label class="revise-check">
+                  <input type="checkbox" id="chk-u3p2" onchange="toggleRevised('u3p2', this.checked)">
+                  <span>Mark Revised / पूर्ण</span>
+                </label>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit3-sample-paper-2.html', 'copy-msg-u3p2')">Copy Filename</button>
+              </div>
+              <span class="copy-feedback" id="copy-msg-u3p2" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-wrapper" data-unit="unit3" data-id="u3p3" data-keywords="unit 3 sample paper 3 page border shading navigation pane ctrl f print dialog collate mail merge data binding customize columns thesis watermark alt f4">
+          <article class="explainer-card" id="card-u3p3">
+            <div>
+              <div class="card-top-row">
+                <span class="status-tag">Unit 3 • Paper 3</span>
+                <span class="card-code">unit3-sample-paper-3.html</span>
+              </div>
+              <h3 style="margin-top: var(--space-sm);">Sample Paper 3: Navigation, Print &amp; Mail Merge</h3>
+              <p class="card-desc-en lang-en-sub">
+                Compare Page Borders vs Shading, search with Navigation Pane (Ctrl+F), configure Print Collate, draw the Mail Merge pipeline, and solve Riya's Draft Thesis case study.
+              </p>
+              <p class="card-desc-hi lang-hi">
+                <strong>सरल हिन्दी:</strong> Page Border बनाम Shading, Ctrl+F नेविगेशन, Print Collate, Mail Merge डेटा-बाइंडिंग आरेख तथा Riya की थीसिस केस स्टडी।
+              </p>
+              <ul class="topic-list">
+                <li><strong>Sec C (3M):</strong> Mail Merge Data-Binding Pipeline &amp; Customize Columns</li>
+                <li><strong>Sec D (5M):</strong> Picture Watermark, Double Spacing &amp; Collate Case Study</li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <a class="handbook-link" href="unit3-sample-paper-3.html">Open Sample Paper 3 — पेपर 3 खोलें →</a>
+              <div class="card-action-row">
+                <label class="revise-check">
+                  <input type="checkbox" id="chk-u3p3" onchange="toggleRevised('u3p3', this.checked)">
+                  <span>Mark Revised / पूर्ण</span>
+                </label>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit3-sample-paper-3.html', 'copy-msg-u3p3')">Copy Filename</button>
+              </div>
+              <span class="copy-feedback" id="copy-msg-u3p3" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 SECTION -->
+    <section class="unit-section" id="section-unit4" aria-labelledby="heading-unit4">
+      <div class="unit-header-row">
+        <h2 id="heading-unit4">Unit 4 (CS-204): Digital Data Tabulation — Spreadsheet (MS Excel)</h2>
+        <span class="unit-meta">12 Marks Total • Sections C (3M) &amp; D (5M) + Visual Guide</span>
+      </div>
+
+      <div class="card-grid" id="grid-unit4">
+        <!-- Card 4 -->
+        <div class="card-wrapper" data-unit="unit4" data-id="u4p1" data-keywords="unit 4 sample paper 1 excel edit cell f2 formula bar backspace delete div/0 error term1.xlsx ctrl home name box k25">
+          <article class="explainer-card" id="card-u4p1">
+            <div>
+              <div class="card-top-row">
+                <span class="status-tag">Unit 4 • Paper 1</span>
+                <span class="card-code">unit4-sample-paper-1.html</span>
+              </div>
+              <h3 style="margin-top: var(--space-sm);">Sample Paper 1: Cell Editing, Errors &amp; Navigation</h3>
+              <p class="card-desc-en lang-en-sub">
+                Learn 3 ways to edit cells (F2, Double-click, Formula Bar), Backspace vs Delete, Electronic vs Manual spreadsheets, #DIV/0! error fixing, and the Term1.xlsx case study.
+              </p>
+              <p class="card-desc-hi lang-hi">
+                <strong>सरल हिन्दी:</strong> सेल बदलने के 3 तरीके (F2, डबल-क्लिक, फ़ॉर्मूला बार), Backspace बनाम Delete, #DIV/0! त्रुटि तथा 'Term1.xlsx' केस स्टडी।
+              </p>
+              <ul class="topic-list">
+                <li><strong>Sec C (3M):</strong> Spreadsheet Assertion–Reason &amp; Editing shortcuts</li>
+                <li><strong>Sec D (5M):</strong> #DIV/0! division error &amp; Show Formula Bar / Name Box</li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <a class="handbook-link" href="unit4-sample-paper-1.html">Open Sample Paper 1 — पेपर 1 खोलें →</a>
+              <div class="card-action-row">
+                <label class="revise-check">
+                  <input type="checkbox" id="chk-u4p1" onchange="toggleRevised('u4p1', this.checked)">
+                  <span>Mark Revised / पूर्ण</span>
+                </label>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-sample-paper-1.html', 'copy-msg-u4p1')">Copy Filename</button>
+              </div>
+              <span class="copy-feedback" id="copy-msg-u4p1" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-wrapper" data-unit="unit4" data-id="u4p2" data-keywords="unit 4 sample paper 2 now date time autofill growth trend formatting middle align center relative absolute reference $b$1 sales bonus table ctrl t">
+          <article class="explainer-card" id="card-u4p2">
+            <div>
+              <div class="card-top-row">
+                <span class="status-tag">Unit 4 • Paper 2</span>
+                <span class="card-code">unit4-sample-paper-2.html</span>
+              </div>
+              <h3 style="margin-top: var(--space-sm);">Sample Paper 2: Formulas, Referencing &amp; Tables</h3>
+              <p class="card-desc-en lang-en-sub">
+                Explore =NOW() Date/Time, Auto Fill trends, Middle Align &amp; Center formatting, Relative vs Absolute ($B$1) referencing, and the Sales Bonus Sheet + Excel Table (Ctrl+T) case study.
+              </p>
+              <p class="card-desc-hi lang-hi">
+                <strong>सरल हिन्दी:</strong> =NOW() फ़ंक्शन, Auto Fill श्रृंखला, अलाइनमेंट, Relative बनाम Absolute ($B$1) रेफ़रेंसिंग तथा Sales Bonus टेबल (Ctrl+T) केस स्टडी।
+              </p>
+              <ul class="topic-list">
+                <li><strong>Sec C (3M):</strong> Cell Formatting, Insert/Delete Cells &amp; Auto Fill</li>
+                <li><strong>Sec D (5M):</strong> Locking ₹500 Bonus with =A3+$B$1 &amp; Convert to Table</li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <a class="handbook-link" href="unit4-sample-paper-2.html">Open Sample Paper 2 — पेपर 2 खोलें →</a>
+              <div class="card-action-row">
+                <label class="revise-check">
+                  <input type="checkbox" id="chk-u4p2" onchange="toggleRevised('u4p2', this.checked)">
+                  <span>Mark Revised / पूर्ण</span>
+                </label>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-sample-paper-2.html', 'copy-msg-u4p2')">Copy Filename</button>
+              </div>
+              <span class="copy-feedback" id="copy-msg-u4p2" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card-wrapper" data-unit="unit4" data-id="u4p3" data-keywords="unit 4 sample paper 3 chart area plot area legend data marker column bar line area scatter macro developer tab store macro in personal workbook">
+          <article class="explainer-card" id="card-u4p3">
+            <div>
+              <div class="card-top-row">
+                <span class="status-tag">Unit 4 • Paper 3</span>
+                <span class="card-code">unit4-sample-paper-3.html</span>
+              </div>
+              <h3 style="margin-top: var(--space-sm);">Sample Paper 3: Excel Charts &amp; Macros</h3>
+              <p class="card-desc-en lang-en-sub">
+                Draw and label Excel Chart anatomy (Plot Area, Legend, Data Marker), compare Column vs Bar &amp; Line vs Area charts, enable the Developer tab, and master Macro storage options.
+              </p>
+              <p class="card-desc-hi lang-hi">
+                <strong>सरल हिन्दी:</strong> Excel चार्ट का नामांकित चित्र (Plot Area, Legend), चार्ट प्रकारों में अंतर, Developer टैब चालू करना तथा Macro सेव करने के 3 विकल्प।
+              </p>
+              <ul class="topic-list">
+                <li><strong>Sec C (3M):</strong> Labelled Chart Diagram &amp; Record Macro storage options</li>
+                <li><strong>Sec D (5M):</strong> Wildlife Trend Line/Scatter Chart &amp; Weekly Sales Macro</li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <a class="handbook-link" href="unit4-sample-paper-3.html">Open Sample Paper 3 — पेपर 3 खोलें →</a>
+              <div class="card-action-row">
+                <label class="revise-check">
+                  <input type="checkbox" id="chk-u4p3" onchange="toggleRevised('u4p3', this.checked)">
+                  <span>Mark Revised / पूर्ण</span>
+                </label>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-sample-paper-3.html', 'copy-msg-u4p3')">Copy Filename</button>
+              </div>
+              <span class="copy-feedback" id="copy-msg-u4p3" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 7 (Optional Visual Explainer) -->
+        <div class="card-wrapper" data-unit="unit4" data-id="u4vis" data-keywords="unit 4 excel interactive visual explainer optional workbook formula referencing sum avg max min if chart macro">
+          <article class="explainer-card is-optional" id="card-u4vis">
+            <div>
+              <div class="card-top-row">
+                <span class="status-tag status-tag--optional">Optional Visual Guide</span>
+                <span class="card-code">unit4-excel-visual-explainer.html</span>
+              </div>
+              <h3 style="margin-top: var(--space-sm);">Unit 4: MS Excel Interactive Visual Explainer</h3>
+              <p class="card-desc-en lang-en-sub">
+                Optional interactive visual companion covering Excel worksheet concepts, cell referencing ($B$1 vs B1), statistical functions (SUM, AVG, MAX, MIN, IF), charts, and macros.
+              </p>
+              <p class="card-desc-hi lang-hi">
+                <strong>वैकल्पिक विज़ुअल गाइड:</strong> वर्कशीट संरचना, सेल रेफ़रेंसिंग, SUM/MAX/MIN/IF सूत्र, चार्ट और मैक्रो का इंटरैक्टिव विज़ुअल अभ्यास।
+              </p>
+              <ul class="topic-list">
+                <li><strong>Bonus Tool:</strong> Upload alongside the 6 papers if hosting the visual guide</li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <a class="handbook-link" href="unit4-excel-visual-explainer.html">Open Visual Explainer — विज़ुअल गाइड खोलें →</a>
+              <div class="card-action-row">
+                <label class="revise-check">
+                  <input type="checkbox" id="chk-u4vis" onchange="toggleRevised('u4vis', this.checked)">
+                  <span>Mark Revised / पूर्ण</span>
+                </label>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-excel-visual-explainer.html', 'copy-msg-u4vis')">Copy Filename</button>
+              </div>
+              <span class="copy-feedback" id="copy-msg-u4vis" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exact Filename Reference & GitHub Pages Upload Guide -->
+    <section id="upload-guide" aria-labelledby="heading-upload">
+      <div class="unit-header-row" style="margin-bottom: var(--space-md);">
+        <h2 id="heading-upload">GitHub Pages Upload &amp; Exact Filename Reference / अपलोड व फ़ाइल नाम गाइड</h2>
+        <span class="unit-meta">For Teachers &amp; Repository Maintainers</span>
+      </div>
+
+      <div class="inset" style="margin-bottom: var(--space-lg);">
+        <strong>Important Naming Rule / महत्वपूर्ण नियम:</strong> All links on this portal use clean relative paths in the repository root directory. Save and upload each downloaded explainer HTML file using the <strong>exact lowercase filename</strong> below (with hyphens, no spaces).
+      </div>
+
+      <div class="table-scroll" style="margin-bottom: var(--space-xl);">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Explainer Module (English &amp; Hindi)</th>
+              <th>Exact Expected Filename (Root)</th>
+              <th>Type</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>00</td>
+              <td>This Portal Landing Page / मुख्य पोर्टल पृष्ठ</td>
+              <td class="mono-file">index.html</td>
+              <td><span class="status-tag">Required</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('index.html', 'tbl-msg-0')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-0" aria-live="polite"></span>
+              </td>
+            </tr>
+            <tr>
+              <td>01</td>
+              <td>Unit 3 (MS Word) — Sample Paper 1 / यूनिट 3 पेपर 1</td>
+              <td class="mono-file">unit3-sample-paper-1.html</td>
+              <td><span class="status-tag">Core 1 of 6</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit3-sample-paper-1.html', 'tbl-msg-1')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-1" aria-live="polite"></span>
+              </td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td>Unit 3 (MS Word) — Sample Paper 2 / यूनिट 3 पेपर 2</td>
+              <td class="mono-file">unit3-sample-paper-2.html</td>
+              <td><span class="status-tag">Core 2 of 6</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit3-sample-paper-2.html', 'tbl-msg-2')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-2" aria-live="polite"></span>
+              </td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td>Unit 3 (MS Word) — Sample Paper 3 / यूनिट 3 पेपर 3</td>
+              <td class="mono-file">unit3-sample-paper-3.html</td>
+              <td><span class="status-tag">Core 3 of 6</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit3-sample-paper-3.html', 'tbl-msg-3')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-3" aria-live="polite"></span>
+              </td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>Unit 4 (MS Excel) — Sample Paper 1 / यूनिट 4 पेपर 1</td>
+              <td class="mono-file">unit4-sample-paper-1.html</td>
+              <td><span class="status-tag">Core 4 of 6</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-sample-paper-1.html', 'tbl-msg-4')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-4" aria-live="polite"></span>
+              </td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td>Unit 4 (MS Excel) — Sample Paper 2 / यूनिट 4 पेपर 2</td>
+              <td class="mono-file">unit4-sample-paper-2.html</td>
+              <td><span class="status-tag">Core 5 of 6</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-sample-paper-2.html', 'tbl-msg-5')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-5" aria-live="polite"></span>
+              </td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td>Unit 4 (MS Excel) — Sample Paper 3 / यूनिट 4 पेपर 3</td>
+              <td class="mono-file">unit4-sample-paper-3.html</td>
+              <td><span class="status-tag">Core 6 of 6</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-sample-paper-3.html', 'tbl-msg-6')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-6" aria-live="polite"></span>
+              </td>
+            </tr>
+            <tr>
+              <td>07</td>
+              <td>Unit 4 (MS Excel) — Interactive Visual Explainer / विज़ुअल गाइड</td>
+              <td class="mono-file">unit4-excel-visual-explainer.html</td>
+              <td><span class="status-tag status-tag--optional">Optional</span></td>
+              <td>
+                <button type="button" class="button button--secondary button--small" onclick="copyFilename('unit4-excel-visual-explainer.html', 'tbl-msg-7')">Copy</button>
+                <span class="copy-feedback" id="tbl-msg-7" aria-live="polite"></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-guide">
+        <div>
+          <h3 style="margin-bottom: var(--space-md);">Step-by-Step GitHub Pages Deployment / अपलोड करने के 4 सरल चरण</h3>
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-badge">1</span>
+              <div>
+                <strong>Rename each downloaded file / फ़ाइलों का सही नाम रखें</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">Click <em>Copy</em> in the table above and rename each downloaded explainer HTML file to the exact lowercase filename (for example, <code>unit3-sample-paper-1.html</code>).</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">2</span>
+              <div>
+                <strong>Upload all files to the repository root / रूट फ़ोल्डर में अपलोड करें</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">In your GitHub repository, click <strong>Add file → Upload files</strong> and place <code>index.html</code> and all explainer files directly in the root folder, then commit changes.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">3</span>
+              <div>
+                <strong>Turn on GitHub Pages / GitHub Pages चालू करें</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">Open <strong>Settings → Pages</strong>. Under <em>Build and deployment</em>, choose <strong>Deploy from a branch</strong>, select branch <code>main</code> and folder <code>/ (root)</code>, then click <strong>Save</strong>.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">4</span>
+              <div>
+                <strong>Share the live portal URL / विद्यार्थियों के साथ लिंक साझा करें</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">Wait 1–2 minutes and open your repository's Pages address (<code>username.github.io/repo-name/</code>). Test each link on mobile and desktop.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: var(--space-md);">Expected Repository Root Layout</h3>
+          <pre class="repo-tree">your-github-repo/ (root)
+├── index.html
+├── unit3-sample-paper-1.html
+├── unit3-sample-paper-2.html
+├── unit3-sample-paper-3.html
+├── unit4-sample-paper-1.html
+├── unit4-sample-paper-2.html
+├── unit4-sample-paper-3.html
+└── unit4-excel-visual-explainer.html  (optional)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- HPBOSE Exam Blueprint Quick Reference -->
+    <section aria-labelledby="heading-blueprint">
+      <div class="unit-header-row" style="margin-bottom: var(--space-md);">
+        <h2 id="heading-blueprint">HPBOSE Class 10 Question Paper Blueprint (2026–27) / परीक्षा अंक विभाजन</h2>
+        <span class="unit-meta">Maximum Marks: 40 • Time: 3 Hours</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Section / Unit</th>
+              <th>Question Pattern</th>
+              <th class="num">Questions</th>
+              <th class="num">Marks Each</th>
+              <th class="num">Total Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Section A — Objective</td>
+              <td>Multiple Choice Questions (All 4 Units)</td>
+              <td class="num">8</td>
+              <td class="num">1</td>
+              <td class="num">8</td>
+            </tr>
+            <tr>
+              <td>Section B — Very Short</td>
+              <td>Match Making / Very Short Answer (Internal Choice)</td>
+              <td class="num">2</td>
+              <td class="num">2</td>
+              <td class="num">4</td>
+            </tr>
+            <tr>
+              <td><strong>Section C — Short Answer (Covered Here)</strong></td>
+              <td>Apply, Assertion–Reason &amp; Diagram Questions</td>
+              <td class="num">6</td>
+              <td class="num">3</td>
+              <td class="num">18</td>
+            </tr>
+            <tr>
+              <td><strong>Section D — Long / Case Study (Covered Here)</strong></td>
+              <td>Source-based &amp; Application Case Studies</td>
+              <td class="num">2</td>
+              <td class="num">5</td>
+              <td class="num">10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Sources: HPBOSE Class 10 Computer Science Syllabus (CS-201 to CS-204), 2026–27 Model Question Paper &amp; Blueprint, and Unit 3 &amp; Unit 4 Sample Papers 1–3.</span>
+      <span>GSSS Khalyani • Self-Contained Static Portal for GitHub Pages</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const ALL_EXPLAINER_IDS = [`u3p1`, `u3p2`, `u3p3`, `u4p1`, `u4p2`, `u4p3`, `u4vis`];
+    let currentUnitFilter = `all`;
+    let currentLangMode = `both`;
+    let revisedMap = {};
+
+    function setUnitFilter(unit) {
+      currentUnitFilter = unit;
+      const buttons = {
+        all: document.getElementById(`filter-all`),
+        unit3: document.getElementById(`filter-unit3`),
+        unit4: document.getElementById(`filter-unit4`)
+      };
+      Object.keys(buttons).forEach(function(key) {
+        const btn = buttons[key];
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, key === unit ? `true` : `false`);
+        }
+      });
+      applyFilters();
+    }
+
+    function setLanguageMode(mode) {
+      currentLangMode = mode;
+      document.body.setAttribute(`data-lang`, mode);
+      const buttons = {
+        both: document.getElementById(`lang-both`),
+        en: document.getElementById(`lang-en`),
+        hi: document.getElementById(`lang-hi`)
+      };
+      Object.keys(buttons).forEach(function(key) {
+        const btn = buttons[key];
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, key === mode ? `true` : `false`);
+        }
+      });
+      persistState();
+    }
+
+    function applyFilters() {
+      const searchInput = document.getElementById(`topic-search`);
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+
+      const wrappers = document.querySelectorAll(`.card-wrapper`);
+      let unit3Visible = 0;
+      let unit4Visible = 0;
+
+      wrappers.forEach(function(wrapper) {
+        const unit = wrapper.getAttribute(`data-unit`) || ``;
+        const keywords = (wrapper.getAttribute(`data-keywords`) || ``).toLowerCase();
+        const textContent = (wrapper.textContent || ``).toLowerCase();
+
+        const matchesUnit = currentUnitFilter === `all` || currentUnitFilter === unit;
+        const matchesQuery = !query || keywords.indexOf(query) !== -1 || textContent.indexOf(query) !== -1;
+
+        if (matchesUnit && matchesQuery) {
+          wrapper.style.display = `flex`;
+          if (unit === `unit3`) unit3Visible += 1;
+          if (unit === `unit4`) unit4Visible += 1;
+        } else {
+          wrapper.style.display = `none`;
+        }
+      });
+
+      const sec3 = document.getElementById(`section-unit3`);
+      const sec4 = document.getElementById(`section-unit4`);
+      if (sec3) sec3.style.display = unit3Visible > 0 ? `grid` : `none`;
+      if (sec4) sec4.style.display = unit4Visible > 0 ? `grid` : `none`;
+
+      const emptyState = document.getElementById(`empty-search-state`);
+      if (emptyState) {
+        if (unit3Visible + unit4Visible === 0) {
+          emptyState.classList.add(`is-visible`);
+        } else {
+          emptyState.classList.remove(`is-visible`);
+        }
+      }
+    }
+
+    function clearSearchAndFilters() {
+      const searchInput = document.getElementById(`topic-search`);
+      if (searchInput) searchInput.value = ``;
+      setUnitFilter(`all`);
+    }
+
+    function scrollToUploadGuide() {
+      const guide = document.getElementById(`upload-guide`);
+      if (guide) {
+        guide.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function copyFilename(filename, feedbackId) {
+      const fb = document.getElementById(feedbackId);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(filename).then(function() {
+          if (fb) fb.textContent = `Copied: ` + filename;
+        }).catch(function() {
+          fallbackCopy(filename, fb);
+        });
+      } else {
+        fallbackCopy(filename, fb);
+      }
+    }
+
+    function fallbackCopy(filename, fb) {
+      const temp = document.createElement(`textarea`);
+      temp.value = filename;
+      temp.setAttribute(`readonly`, ``);
+      temp.style.position = `absolute`;
+      temp.style.left = `-9999px`;
+      document.body.appendChild(temp);
+      temp.select();
+      let ok = false;
+      try {
+        ok = document.execCommand(`copy`);
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(temp);
+      if (fb) {
+        fb.textContent = ok ? `Copied: ` + filename : `Filename: ` + filename;
+      }
+    }
+
+    function renderProgressUI() {
+      let doneCount = 0;
+      ALL_EXPLAINER_IDS.forEach(function(id) {
+        const isDone = Boolean(revisedMap[id]);
+        if (isDone) doneCount += 1;
+
+        const chk = document.getElementById(`chk-` + id);
+        if (chk) chk.checked = isDone;
+
+        const card = document.getElementById(`card-` + id);
+        if (card) {
+          if (isDone) {
+            card.classList.add(`is-revised`);
+          } else {
+            card.classList.remove(`is-revised`);
+          }
+        }
+      });
+
+      const countEl = document.getElementById(`progress-count`);
+      const barEl = document.getElementById(`progress-bar-fill`);
+      const noteEl = document.getElementById(`progress-note`);
+      const cardEl = document.getElementById(`kpi-progress-card`);
+
+      if (countEl) countEl.textContent = doneCount + ` / 7 Revised`;
+      if (barEl) barEl.style.width = Math.round((doneCount / ALL_EXPLAINER_IDS.length) * 100) + `%`;
+
+      if (noteEl) {
+        if (doneCount === 0) {
+          noteEl.textContent = `Tick any paper card as you finish revising it.`;
+        } else if (doneCount === ALL_EXPLAINER_IDS.length) {
+          noteEl.textContent = `All 7 explainers revised — ready for board exam!`;
+        } else {
+          noteEl.textContent = (ALL_EXPLAINER_IDS.length - doneCount) + ` explainer(s) remaining to review.`;
+        }
+      }
+
+      if (cardEl) {
+        if (doneCount === ALL_EXPLAINER_IDS.length) {
+          cardEl.classList.add(`inset--positive`);
+        } else {
+          cardEl.classList.remove(`inset--positive`);
+        }
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            revisedMap: revisedMap,
+            langMode: currentLangMode
+          });
+        } catch (err) {
+          // Ignore persistence errors when running outside Notebook host
+        }
+      }
+    }
+
+    function toggleRevised(id, checked) {
+      revisedMap[id] = Boolean(checked);
+      renderProgressUI();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Revision Progress`;
+      revisedMap = {};
+      renderProgressUI();
+      persistState();
+    }
+
+    async function initPortal() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.revisedMap && typeof saved.revisedMap === `object`) {
+              revisedMap = saved.revisedMap;
+            }
+            if (saved.langMode === `both` || saved.langMode === `en` || saved.langMode === `hi`) {
+              setLanguageMode(saved.langMode);
+            }
+          }
+        } catch (err) {
+          // Fallback to clean initial state
+        }
+      }
+      renderProgressUI();
+      applyFilters();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initPortal();
+  </script>
+</body>
+</html>
